@@ -15,7 +15,7 @@ from app.core.errors import error_response
 
 UNSAFE_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 # No session (and no CSRF cookie) exists yet on these: only the Origin is checked.
-CSRF_EXEMPT = frozenset({"/api/v1/auth/login", "/api/v1/auth/register"})
+CSRF_EXEMPT = frozenset({"/api/v1/auth/login", "/api/v1/auth/register", "/api/v1/demo/answer"})
 
 
 class CSRFMiddleware:

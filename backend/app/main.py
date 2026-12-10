@@ -16,7 +16,7 @@ from app.core.middleware import (
     inline_script_hashes,
 )
 from app.db.session import get_engine
-from app.routers import auth, health
+from app.routers import attempts, auth, demo, health, tests, words
 from app.services.rate_limit import LoginLimiter
 
 API_PREFIX = "/api/v1"
@@ -58,7 +58,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     install_error_handlers(app)
 
     app.include_router(health.router, prefix=API_PREFIX)
-    app.include_router(auth.router, prefix=API_PREFIX)
+    for module in (auth, tests, attempts, words, demo):
+        app.include_router(module.router, prefix=API_PREFIX)
+    # Keep this after every API router: unknown /api paths get a JSON 404.
 
     @app.api_route(
         "/api/{path:path}",

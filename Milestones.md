@@ -350,13 +350,13 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 **Amaç:** Bir test baştan sona yalnızca API ile çözülebilir.
 
-- [ ] **M3.1** `GET /tests` (filtreler: `level`, `kind`; kullanıcının en iyi skoru) ve `GET /tests/{slug}`
-- [ ] **M3.2** `POST /tests/{slug}/attempts`: çözüm başlatma, şık karıştırma, `option_order` kaydı
-- [ ] **M3.3** `GET /attempts/{id}`: yarım kalan çözüme aynı şık sırasıyla dönüş
-- [ ] **M3.4** `POST /attempts/{id}/answers`: cevap kaydı. Yanıtta doğru şık, `explanation`, seçilen şıkkın `why_wrong` metni, diğer şıkların `why_wrong` metinleri, kelime kartı ve Context Lens için sahnedeki hedef kelime aralıkları döner. Aynı soruya ikinci cevap 409 döner
-- [ ] **M3.5** `POST /attempts/{id}/finish`: skor hesabı, yanlış kelimelerin Lexicon'a eklenmesi, özet
-- [ ] **M3.6** `GET /demo/question` (girişsiz, tek soru) ve `GET /words/today`
-- [ ] **M3.7** **Sızıntı testi:** başlatma, `GET /attempts/{id}` ve demo yanıtlarında `is_correct`, `explanation` ve `why_wrong` bulunmaz
+- [x] **M3.1** `GET /tests` (filtreler: `level`, `kind`; kullanıcının en iyi skoru) ve `GET /tests/{slug}`
+- [x] **M3.2** `POST /tests/{slug}/attempts`: çözüm başlatma, şık karıştırma, `option_order` kaydı
+- [x] **M3.3** `GET /attempts/{id}`: yarım kalan çözüme aynı şık sırasıyla dönüş
+- [x] **M3.4** `POST /attempts/{id}/answers`: cevap kaydı. Yanıtta doğru şık, `explanation`, seçilen şıkkın `why_wrong` metni, diğer şıkların `why_wrong` metinleri, kelime kartı ve Context Lens için sahnedeki hedef kelime aralıkları döner. Aynı soruya ikinci cevap 409 döner
+- [x] **M3.5** `POST /attempts/{id}/finish`: skor hesabı, yanlış kelimelerin Lexicon'a eklenmesi, özet
+- [x] **M3.6** `GET /demo/question` (girişsiz, tek soru) ve `GET /words/today`
+- [x] **M3.7** **Sızıntı testi:** başlatma, `GET /attempts/{id}` ve demo yanıtlarında `is_correct`, `explanation` ve `why_wrong` bulunmaz
 
 **Kapı:** API ile uçtan uca çözüm testi ve sızıntı testi yeşildir.
 
