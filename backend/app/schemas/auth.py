@@ -53,4 +53,7 @@ class UserOut(BaseModel):
 class SessionOut(BaseModel):
     user: UserOut
     access_expires_at: datetime
+    # Seconds left on the access token. The browser times its refresh with this,
+    # so a wrong clock on the device cannot cause early or endless refreshes.
+    access_expires_in: int
     session_expires_at: datetime | None = None

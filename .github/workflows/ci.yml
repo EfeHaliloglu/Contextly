@@ -95,13 +95,31 @@ jobs:
       - run: pnpm build
 
   e2e:
-    name: e2e (axe, reduced motion, JS budget)
+    name: e2e (auth flow, axe, reduced motion, JS budget)
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: contextly
+          POSTGRES_PASSWORD: contextly
+          POSTGRES_DB: contextly
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U contextly"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      # scripts/e2e_server.py uses <this database>_e2e
+      DATABASE_URL: postgresql+asyncpg://contextly:contextly@localhost:5432/contextly
     defaults:
       run:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv sync --locked --project ../backend
       - uses: pnpm/action-setup@v6
         with:
           package_json_file: frontend/package.json
@@ -112,6 +130,10 @@ jobs:
           cache-dependency-path: frontend/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
+      - name: Generate throwaway JWT secrets
+        run: |
+          echo "JWT_ACCESS_SECRET=$(python3 -c 'import secrets;print(secrets.token_urlsafe(64))')" >> "$GITHUB_ENV"
+          echo "JWT_REFRESH_SECRET=$(python3 -c 'import secrets;print(secrets.token_urlsafe(64))')" >> "$GITHUB_ENV"
       - run: pnpm test:e2e
       - if: failure()
         uses: actions/upload-artifact@v7

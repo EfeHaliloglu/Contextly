@@ -80,6 +80,7 @@ async def test_register_sets_three_cookies_with_safe_flags(api: AsyncClient) -> 
     assert "path=/api/v1/auth" in cookies[REFRESH_COOKIE]
     assert "httponly" not in cookies[CSRF_COOKIE]  # the app must read it
     assert "max-age=604800" in cookies[REFRESH_COOKIE]  # 7 days
+    assert body["access_expires_in"] == 600  # the browser times its refresh with this
 
 
 async def test_secure_flag_follows_settings(db: AsyncSession) -> None:
@@ -156,7 +157,9 @@ async def test_access_token_is_rejected_after_ten_minutes(api: AsyncClient) -> N
         assert (await get_session(api, first[ACCESS_COOKIE])).status_code == 200
 
         traveller.shift(timedelta(minutes=9))
-        assert (await get_session(api, first[ACCESS_COOKIE])).status_code == 200
+        later = await get_session(api, first[ACCESS_COOKIE])
+        assert later.status_code == 200
+        assert later.json()["access_expires_in"] == 60
 
         traveller.shift(timedelta(minutes=2))  # 11 minutes after login
         expired = await get_session(api, first[ACCESS_COOKIE])

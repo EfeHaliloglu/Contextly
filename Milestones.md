@@ -383,13 +383,13 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 **Amaç:** Giriş yapılabilen, gezilebilen fütüristik bir uygulama kabuğu.
 
-- [ ] **M5.1** `copy/en.ts`: bütün arayüz metinleri tek yerde
-- [ ] **M5.2** API istemcisi: CSRF başlığı, 401'de tek seferlik yenileme ve tekrar, Web Locks ile sekmeler arası kilit, son kullanmadan 60 sn önce yenileyen zamanlayıcı. Vitest birim testleri
-- [ ] **M5.3** App shell: sol kenarda ince ikon rayı (masaüstü), alt navigasyon (mobil), Aurora arka planı, View Transitions ile sayfa geçişleri
-- [ ] **M5.4** `/signup` ve `/login`: cam panel, canlı şifre gücü göstergesi, "Session expired" bilgilendirme şeridi
-- [ ] **M5.5** Korumalı rotalar ve oturum store'u
-- [ ] **M5.6** Komut paleti (⌘K / Ctrl+K): sayfalar, test başlatma, (M8'den sonra) kelime arama
-- [ ] **M5.7** 404: "This page is out of context." Glitch tipografisiyle
+- [x] **M5.1** `copy/en.ts`: bütün arayüz metinleri tek yerde
+- [x] **M5.2** API istemcisi: CSRF başlığı, 401'de tek seferlik yenileme ve tekrar, Web Locks ile sekmeler arası kilit, son kullanmadan 60 sn önce yenileyen zamanlayıcı. Vitest birim testleri. (Eklendi: API `access_expires_in` döndürür; zamanlayıcı cihaz saatine göre kurulur, saat kayması erken/sonsuz yenilemeye yol açmaz.)
+- [x] **M5.3** App shell: sol kenarda ince ikon rayı (masaüstü), alt navigasyon (mobil), Aurora arka planı, View Transitions ile sayfa geçişleri
+- [x] **M5.4** `/signup` ve `/login`: cam panel, canlı şifre gücü göstergesi, "Session expired" bilgilendirme şeridi
+- [x] **M5.5** Korumalı rotalar ve oturum store'u
+- [x] **M5.6** Komut paleti (⌘K / Ctrl+K): sayfalar, test başlatma, (M8'den sonra) kelime arama
+- [x] **M5.7** 404: "This page is out of context." Glitch tipografisiyle
 
 **Kapı:** Kayıt → giriş → (saat ileri alınınca) sessiz yenileme → çıkış döngüsü tarayıcıda çalışır. İki sekme açıkken yenileme zinciri iptal olmaz.
 

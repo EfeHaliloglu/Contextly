@@ -1,5 +1,7 @@
 """/auth: register, login, refresh, logout, logout-all, session."""
 
+from datetime import datetime
+
 from fastapi import APIRouter, Request, Response, status
 
 from app.core.cookies import (
@@ -16,6 +18,10 @@ from app.services.auth import SessionTokens
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
+def _seconds_left(expires_at: datetime, now: datetime) -> int:
+    return max(0, int((expires_at - now).total_seconds()))
+
+
 def _start_session(settings: AppSettings, response: Response, tokens: SessionTokens) -> SessionOut:
     now = tokens.issued_at
     set_access_cookie(settings, response, tokens.access.token, tokens.access.expires_at, now)
@@ -23,6 +29,7 @@ def _start_session(settings: AppSettings, response: Response, tokens: SessionTok
     return SessionOut(
         user=UserOut.model_validate(tokens.user),
         access_expires_at=tokens.access.expires_at,
+        access_expires_in=_seconds_left(tokens.access.expires_at, now),
         session_expires_at=tokens.session_expires_at,
     )
 
@@ -96,5 +103,7 @@ async def logout_all(response: Response, db: DB, settings: AppSettings, auth: Cu
 @router.get("/session", response_model=SessionOut)
 async def session(auth: CurrentAuth) -> SessionOut:
     return SessionOut(
-        user=UserOut.model_validate(auth.user), access_expires_at=auth.access_expires_at
+        user=UserOut.model_validate(auth.user),
+        access_expires_at=auth.access_expires_at,
+        access_expires_in=_seconds_left(auth.access_expires_at, utcnow()),
     )

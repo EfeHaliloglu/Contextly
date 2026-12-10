@@ -53,3 +53,17 @@ export type Feedback = {
 
 export type OptionState = 'idle' | 'selected' | 'correct' | 'wrong' | 'dimmed';
 export type CellState = 'empty' | 'current' | 'correct' | 'wrong';
+
+export type TestSummary = {
+	slug: string;
+	title: string;
+	theme: string;
+	level: Level;
+	description: string | null;
+	question_count: number;
+	minutes: number;
+	kinds: QuestionKind[];
+	best_score: number | null;
+	best_total: number | null;
+	in_progress_attempt_id: string | null;
+};

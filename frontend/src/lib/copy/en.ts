@@ -73,6 +73,93 @@ export const copy = {
 		reduced: 'Reduced',
 		full: 'Full'
 	},
+	nav: {
+		label: 'Main',
+		hub: 'Hub',
+		tests: 'Tests',
+		lexicon: 'Lexicon',
+		profile: 'Profile',
+		search: 'Search',
+		skip: 'Skip to content'
+	},
+	auth: {
+		loginTitle: 'Welcome back',
+		loginLead: 'Log in to pick up where you left off.',
+		signupTitle: 'Start in context',
+		signupLead: 'Make a free account. It takes less than a minute.',
+		name: 'Your name',
+		nameHint: 'This is how we greet you.',
+		email: 'Email',
+		password: 'Password',
+		passwordHint: 'At least 10 characters. A short sentence works well.',
+		login: 'Log in',
+		signup: 'Create account',
+		toSignup: 'New here?',
+		toSignupLink: 'Create an account',
+		toLogin: 'Already have an account?',
+		toLoginLink: 'Log in',
+		expired: 'Your session has ended. Please log in again.',
+		missingName: 'Please write your name.',
+		badEmail: 'Please write a full email address, like name@example.com.',
+		shortPassword: (n: number) => `Your password needs ${n} more character${n === 1 ? '' : 's'}.`,
+		missingPassword: 'Please write your password.',
+		strength: ['Too short', 'Weak', 'Okay', 'Strong', 'Very strong'] as const,
+		strengthLabel: 'Password strength',
+		logout: 'Log out',
+		logoutAll: 'Log out on all devices',
+		loggedOut: 'You are logged out. See you soon.'
+	},
+	palette: {
+		open: 'Open command palette',
+		title: 'Command palette',
+		placeholder: 'Type a page, a test or an action…',
+		empty: 'Nothing matches. Try another word.',
+		pages: 'Pages',
+		tests: 'Tests',
+		actions: 'Actions',
+		themeDark: 'Switch to Deep Field (dark)',
+		themeLight: 'Switch to Daylight (light)',
+		motionReduce: 'Reduce motion',
+		motionFull: 'Allow full motion',
+		hint: 'Ctrl K'
+	},
+	notFound: {
+		title: 'This page is out of context.',
+		lead: 'The link may be old, or the address has a typo.',
+		home: 'Go to the start',
+		hub: 'Open your Hub'
+	},
+	error: {
+		title: 'Something went wrong.',
+		lead: 'Please try again in a moment.',
+		retry: 'Try again'
+	},
+	hub: {
+		greeting: (name: string) => `Hello, ${name}.`,
+		lead: 'A few questions a day keep new words in your head.',
+		wordOfDay: 'Word of the day',
+		start: 'Choose a test'
+	},
+	tests: {
+		title: 'Tests',
+		lead: 'Short tests built from real situations. Pick one and start.',
+		questions: (n: number) => `${n} questions`,
+		minutes: (n: number) => `about ${n} min`,
+		best: (score: number, total: number) => `Best ${score}/${total}`,
+		resume: 'Continue',
+		start: 'Start'
+	},
+	lexicon: {
+		title: 'Lexicon',
+		lead: 'Words you missed or saved come here. Review them before you forget.',
+		empty: 'Your Lexicon is empty for now. Answer a few questions and it will grow.'
+	},
+	profile: {
+		title: 'Profile',
+		account: 'Account',
+		appearance: 'Appearance',
+		session: 'Sessions'
+	},
 	common: {
 		close: 'Close',
 		showPassword: 'Show password',

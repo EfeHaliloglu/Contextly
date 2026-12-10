@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const CI = !!process.env.CI;
-const PORT = 4173;
+const PORT = 8100;
 
 export default defineConfig({
 	testDir: './e2e',
@@ -29,10 +29,13 @@ export default defineConfig({
 			use: { ...devices['Desktop Chrome'], ...(CI ? {} : { channel: 'chrome' }) }
 		}
 	],
+	// One origin, like production: FastAPI serves the built SPA and the API, with the real
+	// CSP and cookies. It uses its own database (<name>_e2e); see scripts/e2e_server.py.
 	webServer: {
-		command: `pnpm build && pnpm preview --port ${PORT} --strictPort --host 127.0.0.1`,
-		url: `http://127.0.0.1:${PORT}/_lab`,
+		command: `pnpm build && uv run --project ../backend python ../scripts/e2e_server.py`,
+		url: `http://127.0.0.1:${PORT}/api/v1/health`,
+		env: { E2E_PORT: String(PORT) },
 		reuseExistingServer: !CI,
-		timeout: 120_000
+		timeout: 180_000
 	}
 });

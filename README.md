@@ -54,9 +54,13 @@ API docs are at <http://localhost:8000/docs> in development only.
 
 The Signal design system lives in `frontend/src/lib` (tokens in `styles/tokens.css`,
 components in `components/`). Open <http://localhost:5173/_lab> to see every component
-in every state, in both themes, with the motion switch. Browser tests run first time with
-`pnpm exec playwright install chromium` (CI) or your installed Chrome (locally).
-Screenshot tests are opt-in: `cd frontend && pnpm test:visual` (baselines are per OS).
+in every state, in both themes, with the motion switch.
+
+Browser tests (`make e2e`) build the SPA and serve it with the API on one origin,
+<http://127.0.0.1:8100>, using a separate database (`<your database>_e2e`, created and
+migrated for you; Postgres must be running). Locally they use your installed Chrome; CI
+installs Playwright's Chromium. Screenshot tests are opt-in: `cd frontend && pnpm test:visual`
+(baselines are per OS).
 
 ## Content
 
