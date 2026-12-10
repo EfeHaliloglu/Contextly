@@ -1,6 +1,6 @@
 <!--
-	One answer option. Lives inside a role="radiogroup".
-	States: idle → selected → (after the answer) correct / wrong / dimmed.
+	One answer option: a button (choosing = answering). Put the five in a role="group".
+	States: idle → selected (checking) → correct / wrong / dimmed.
 	Never color alone: correct and wrong also get an icon and a word.
 -->
 <script lang="ts">
@@ -24,14 +24,12 @@
 		onselect?: () => void;
 	} = $props();
 
-	const checked = $derived(state === 'selected' || state === 'wrong' || state === 'correct');
 </script>
 
 <button
 	type="button"
-	role="radio"
-	aria-checked={checked}
 	aria-disabled={locked || undefined}
+	aria-busy={state === 'selected' || undefined}
 	class="option {state}"
 	use:spotlight
 	onclick={() => {

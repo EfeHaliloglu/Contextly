@@ -194,7 +194,7 @@
 	<section aria-labelledby="s-options">
 		<h2 id="s-options" class="mono section">Options · every state</h2>
 		<div class="grid">
-			<div class="stack tight" role="radiogroup" aria-label="Option states">
+			<div class="stack tight" role="group" aria-label="Option states">
 				{#each states as state, i (state)}
 					<OptionRow letter={LETTERS[i]} text="turn in ({state})" {state} locked={state !== 'idle'} />
 				{/each}
@@ -221,7 +221,7 @@
 				lens={sample.wrongFeedback.lens}
 				onword={(id) => toasts.push(`Word card ${id} would open here.`)}
 			/>
-			<div class="stack tight" role="radiogroup" aria-label={copy.question.options}>
+			<div class="stack tight" role="group" aria-label={copy.question.options}>
 				{#each sample.question.options as option, i (option.id)}
 					<OptionRow
 						letter={LETTERS[i]}

@@ -51,12 +51,14 @@
 	}
 	.track {
 		display: inline-flex;
+		flex-wrap: wrap;
 		gap: 2px;
 		padding: 3px;
 		border-radius: var(--radius);
 		border: 1px solid var(--line-strong);
 		background: var(--panel-glass);
 		width: fit-content;
+		max-width: 100%;
 	}
 	label {
 		position: relative;

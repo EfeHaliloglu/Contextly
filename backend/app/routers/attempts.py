@@ -21,6 +21,11 @@ async def answer(attempt_id: uuid.UUID, body: AnswerIn, db: DB, auth: CurrentAut
     return await quiz.answer(db, auth.user, attempt_id, body)
 
 
+@router.get("/{attempt_id}/summary", response_model=SummaryOut)
+async def summary(attempt_id: uuid.UUID, db: DB, auth: CurrentAuth) -> SummaryOut:
+    return await quiz.summary(db, auth.user, attempt_id)
+
+
 @router.post("/{attempt_id}/finish", response_model=SummaryOut)
 async def finish(attempt_id: uuid.UUID, db: DB, auth: CurrentAuth) -> SummaryOut:
     return await quiz.finish(db, auth.user, attempt_id, utcnow())

@@ -405,6 +405,7 @@ async def add_to_lexicon(
 
 
 async def finish(db: AsyncSession, user: User, attempt_id: uuid.UUID, now: datetime) -> SummaryOut:
+    """Finish the attempt and return its summary. Calling it again returns the same summary."""
     attempt = await _owned_attempt(db, user, attempt_id, lock=True)
     answers = {
         a.question_id: a
@@ -470,6 +471,15 @@ async def finish(db: AsyncSession, user: User, attempt_id: uuid.UUID, now: datet
         added_words=[word_card(w, w.id in in_lexicon) for w in wrong_words.values()],
         finished_at=attempt.finished_at,
     )
+
+
+async def summary(db: AsyncSession, user: User, attempt_id: uuid.UUID) -> SummaryOut:
+    """The summary of a finished attempt (the results page reads this)."""
+    attempt = await _owned_attempt(db, user, attempt_id)
+    if attempt.status != AttemptStatus.FINISHED:
+        raise AppError(409, "attempt_not_finished", "This test is not finished yet.")
+    assert attempt.finished_at is not None
+    return await finish(db, user, attempt_id, attempt.finished_at)
 
 
 # --------------------------------------------------------------------------- words and demo

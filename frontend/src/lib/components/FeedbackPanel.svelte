@@ -40,7 +40,8 @@
 	aria-labelledby="fb-{feedback.question_id}"
 	in:fly={{ y: 40, duration: dur(320) }}
 >
-	<h2 id="fb-{feedback.question_id}" class="verdict" aria-live="assertive" in:fly={step(0)}>
+	<!-- The page moves focus here after an answer, so screen readers start reading at the verdict. -->
+	<h2 id="fb-{feedback.question_id}" class="verdict" tabindex="-1" in:fly={step(0)}>
 		{#if feedback.is_correct}
 			<CheckCircle weight="fill" aria-hidden="true" />{copy.feedback.correct}
 		{:else}
@@ -116,6 +117,9 @@
 	}
 	.bad {
 		--accent: var(--flare);
+	}
+	.verdict:focus {
+		outline: none;
 	}
 	.verdict {
 		display: flex;

@@ -33,7 +33,7 @@
 		busy = true;
 		try {
 			await session.login(email, password);
-			await goto(safeNext(next), { replaceState: true });
+			await goto(safeNext(next), { replace: true });
 		} catch (error) {
 			serverError = (error as Error).message;
 			password = '';

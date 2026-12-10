@@ -36,7 +36,7 @@
 		busy = true;
 		try {
 			await session.register(name.trim(), email, password);
-			await goto(safeNext(next), { replaceState: true });
+			await goto(safeNext(next), { replace: true });
 		} catch (error) {
 			serverError = (error as Error).message;
 		} finally {

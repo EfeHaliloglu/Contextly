@@ -110,6 +110,9 @@ async def test_solve_a_whole_test_through_the_api(learner: AsyncClient, bank: As
     assert len(attempt["questions"]) == 8
     assert all(len(q["options"]) == 5 for q in attempt["questions"])
 
+    early = await learner.get(f"/api/v1/attempts/{attempt['id']}/summary")
+    assert early.status_code == 409 and code(early) == "attempt_not_finished"
+
     in_progress = (await learner.get(f"/api/v1/tests/{B1}")).json()
     assert in_progress["in_progress_attempt_id"] == attempt["id"]
 
@@ -142,6 +145,9 @@ async def test_solve_a_whole_test_through_the_api(learner: AsyncClient, bank: As
 
     again = await learner.post(f"/api/v1/attempts/{attempt['id']}/finish")
     assert again.status_code == 200 and again.json()["score"] == score
+
+    read = await learner.get(f"/api/v1/attempts/{attempt['id']}/summary")
+    assert read.status_code == 200 and read.json() == summary  # the results page reads this
 
 
 async def test_feedback_for_wrong_and_right_answers(

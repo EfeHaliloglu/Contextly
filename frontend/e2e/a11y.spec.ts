@@ -54,16 +54,33 @@ for (const theme of ['dark', 'light'] as const) {
 		await page.keyboard.press('Control+k');
 		await expect(page.getByRole('combobox', { name: 'Command palette' })).toBeFocused();
 		expect(await audit(page)).toEqual([]);
+		await page.keyboard.press('Escape');
+
+		// The test screen, before and after a (wrong or right) answer, desktop and phone.
+		for (const width of [1280, 375]) {
+			await page.setViewportSize({ width, height: 800 });
+			await page.goto('/test/a2-coffee-break');
+			await expect(page.getByRole('group', { name: 'Choose an answer' })).toBeVisible();
+			expect({ width, violations: await audit(page) }).toEqual({ width, violations: [] });
+			await page.keyboard.press('1');
+			await expect(page.getByRole('heading', { level: 2, name: /Correct\.|Not quite\./ })).toBeVisible();
+			expect({ width, violations: await audit(page) }).toEqual({ width, violations: [] });
+		}
+		await page.setViewportSize({ width: 1280, height: 800 });
+		await page.goto('/tests');
+		await page.getByRole('heading', { name: 'Coffee Break' }).waitFor();
+		expect(await audit(page)).toEqual([]);
 	});
 }
 
 test('answering in the lab shows feedback in the right order', async ({ page }) => {
 	await usePrefs(page, { motion: 'reduced' });
 	await page.goto('/_lab');
-	const group = page.getByRole('radiogroup', { name: 'Choose an answer' });
-	await group.getByRole('radio', { name: /turn up/ }).click();
+	const group = page.getByRole('group', { name: 'Choose an answer' });
+	await group.getByRole('button', { name: /turn up/ }).click();
 
-	await expect(group.getByRole('radio', { name: /turn up/ })).toHaveAttribute('aria-checked', 'true');
+	await expect(group.getByRole('button', { name: 'turn up Not quite' })).toBeVisible();
+	await expect(group.getByRole('button', { name: 'turn in Correct' })).toBeVisible();
 	const panel = page.getByRole('region', { name: 'Not quite.' }).first();
 	await expect(panel).toBeVisible();
 	const text = (await panel.textContent()) ?? "";

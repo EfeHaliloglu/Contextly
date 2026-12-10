@@ -8,8 +8,8 @@ test.describe('reduced motion', () => {
 		await page.goto('/_lab');
 		await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
 		await page
-			.getByRole('radiogroup', { name: 'Choose an answer' })
-			.getByRole('radio', { name: /turn up/ })
+			.getByRole('group', { name: 'Choose an answer' })
+			.getByRole('button', { name: /turn up/ })
 			.click();
 		await expect(page.getByRole('region', { name: 'Not quite.' }).first()).toBeVisible();
 

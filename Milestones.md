@@ -399,16 +399,16 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 **Amaç:** Bir test çözmek hızlı, öğretici ve gerçekten etkileyici hissettirir.
 
-- [ ] **M6.1** `/tests`: seviye ve tür filtreleri. Kartlarda soru sayısı, tahmini süre, en iyi skor ve spotlight hover
-- [ ] **M6.2** `/test/[slug]`: QuestionCard, 5 OptionRow, EnergyCells, scanline boşluk
-- [ ] **M6.3** Cevap anı: decode animasyonu, doğruda pulse, yanlışta glitch + strike
-- [ ] **M6.4** FeedbackPanel: §2.1'deki sıra ("Not quite." → seçimin neden uymuyor → doğrusu ve nedeni → örnek → diğer şıklar → kelime kartı)
-- [ ] **M6.5** Context Lens: cevaptan sonra sahnedeki hedef kelimeler signal rengiyle parlar, tıklanınca WordCard açılır
-- [ ] **M6.6** Klavye: 1–5 / A–E ile seçim, Enter ile ilerleme, Esc ile çıkış (ilerleme kaybolmaz), `?` ile kısayol listesi
-- [ ] **M6.7** Sesli okuma: Web Speech API, en-US/en-GB ses, 0.8× ve 1× hız
-- [ ] **M6.8** `/results/[id]`: sayarak yükselen skor halkası, soru soru özet, "3 words added to your Lexicon." ve "One more round?" / "Next test"
-- [ ] **M6.9** Yarım kalan test: Hub ve `/tests`'te "Resume" kartı
-- [ ] **M6.10** Mobil: şıklar başparmak bölgesinde, geri bildirim alttan açılan sayfa (bottom sheet)
+- [x] **M6.1** `/tests`: seviye ve tür filtreleri. Kartlarda soru sayısı, tahmini süre, en iyi skor ve spotlight hover
+- [x] **M6.2** `/test/[slug]`: QuestionCard, 5 OptionRow, EnergyCells, scanline boşluk
+- [x] **M6.3** Cevap anı: decode animasyonu, doğruda pulse, yanlışta glitch + strike
+- [x] **M6.4** FeedbackPanel: §2.1'deki sıra ("Not quite." → seçimin neden uymuyor → doğrusu ve nedeni → örnek → diğer şıklar → kelime kartı)
+- [x] **M6.5** Context Lens: cevaptan sonra sahnedeki hedef kelimeler signal rengiyle parlar, tıklanınca WordCard açılır
+- [x] **M6.6** Klavye: 1–5 / A–E ile seçim, Enter ile ilerleme, Esc ile çıkış (ilerleme kaybolmaz), `?` ile kısayol listesi
+- [x] **M6.7** Sesli okuma: Web Speech API, en-US/en-GB ses, 0.8× ve 1× hız
+- [x] **M6.8** `/results/[id]`: sayarak yükselen skor halkası, soru soru özet, "3 words added to your Lexicon." ve "One more round?" / "Next test" (Eklendi: `GET /attempts/{id}/summary`, bitmiş denemenin özetini okur)
+- [x] **M6.9** Yarım kalan test: Hub ve `/tests`'te "Resume" kartı
+- [x] **M6.10** Mobil: şıklar başparmak bölgesinde, geri bildirim alttan açılan sayfa (bottom sheet)
 
 **Kapı:** Bir test klavyeyle, fareyle ve 375 px genişlikte sorunsuz çözülür. Reduced-motion açıkken animasyon oynamaz. Yanlış cevapta açıklama paneli §2.1 sırasıyla görünür.
 

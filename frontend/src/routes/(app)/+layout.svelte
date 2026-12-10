@@ -41,7 +41,7 @@
 	$effect(() => {
 		if (session.status !== 'anonymous') return;
 		const next = encodeURIComponent(page.url.pathname + page.url.search);
-		void goto(session.expired ? `/login?next=${next}` : '/login', { replaceState: true });
+		void goto(session.expired ? `/login?next=${next}` : '/login', { replace: true });
 	});
 
 	let tests = $state<TestSummary[]>([]);

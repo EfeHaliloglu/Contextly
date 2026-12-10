@@ -149,6 +149,59 @@ export const copy = {
 		resume: 'Continue',
 		start: 'Start'
 	},
+	run: {
+		exit: 'Leave test',
+		exitTitle: 'Leave this test?',
+		exitBody: 'Your answers so far are saved. You can come back and finish later.',
+		stay: 'Stay',
+		leave: 'Leave',
+		listen: 'Listen',
+		listenSlow: 'Listen slowly',
+		shortcuts: 'Keyboard shortcuts',
+		shortcutsButton: 'Shortcuts',
+		keys: [
+			['1–5 or A–E', 'Choose an answer'],
+			['Enter', 'Next question'],
+			['L', 'Listen to the lines'],
+			['Esc', 'Leave the test (answers are saved)'],
+			['?', 'Show this list']
+		] as const,
+		loading: 'Getting your test ready…',
+		notFound: 'We could not find this test.',
+		finishing: 'Counting your answers…',
+		answering: 'Checking your answer…',
+		wordTitle: 'Word card'
+	},
+	results: {
+		title: 'Results',
+		score: (score: number, total: number) => `${score} out of ${total}`,
+		newBest: 'New best score',
+		best: (n: number, total: number) => `Your best before: ${n}/${total}`,
+		perfect: 'Every answer right. Well done.',
+		good: 'Good work. A few words to look at again.',
+		keepGoing: 'Every miss is a word you will remember better next time.',
+		questions: 'Question by question',
+		yourAnswer: 'Your answer',
+		answer: 'Answer',
+		added: (n: number) =>
+			n === 0
+				? 'No new words for your Lexicon this time.'
+				: `${n} word${n === 1 ? '' : 's'} added to your Lexicon.`,
+		again: 'One more round?',
+		next: 'Next test',
+		allTests: 'All tests'
+	},
+	filters: {
+		level: 'Level',
+		kind: 'Question type',
+		all: 'All',
+		none: 'No tests match these filters yet.'
+	},
+	resume: {
+		title: 'You have a test in progress',
+		body: (title: string) => `Pick up “${title}” where you stopped.`,
+		action: 'Resume'
+	},
 	lexicon: {
 		title: 'Lexicon',
 		lead: 'Words you missed or saved come here. Review them before you forget.',

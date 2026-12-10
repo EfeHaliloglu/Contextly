@@ -6,12 +6,18 @@
 	import Button from '#lib/components/Button.svelte';
 	import GlassPanel from '#lib/components/GlassPanel.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import ResumeCard from '#lib/components/quiz/ResumeCard.svelte';
 	import Skeleton from '#lib/components/Skeleton.svelte';
 	import WordCard from '#lib/components/WordCard.svelte';
 	import { copy } from '#lib/copy/en.ts';
-	import type { WordCard as Word } from '#lib/types/quiz.ts';
+	import type { TestSummary, WordCard as Word } from '#lib/types/quiz.ts';
 
 	const word = api.get<Word>('/words/today');
+	let inProgress = $state<TestSummary | null>(null);
+	api.get<TestSummary[]>('/tests').then(
+		(list) => (inProgress = list.find((t) => t.in_progress_attempt_id !== null) ?? null),
+		() => {}
+	);
 </script>
 
 <svelte:head><title>{copy.nav.hub} · {copy.app.name}</title></svelte:head>
@@ -26,6 +32,10 @@
 		<ArrowRight weight="bold" aria-hidden="true" />
 	</Button>
 </PageHeader>
+
+{#if inProgress}
+	<div class="resume"><ResumeCard test={inProgress} /></div>
+{/if}
 
 <section class="grid" aria-labelledby="wod">
 	<div>
@@ -48,6 +58,10 @@
 </section>
 
 <style>
+	.resume {
+		margin-bottom: var(--sp-6);
+		max-width: 760px;
+	}
 	.grid {
 		display: grid;
 		grid-template-columns: minmax(0, 560px);

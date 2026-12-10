@@ -67,3 +67,40 @@ export type TestSummary = {
 	best_total: number | null;
 	in_progress_attempt_id: string | null;
 };
+
+export type Answered = {
+	question_id: number;
+	option_id: number;
+	is_correct: boolean;
+	correct_option_id: number;
+};
+
+export type AttemptTest = { slug: string; title: string; level: Level };
+
+export type Attempt = {
+	id: string;
+	kind: 'normal' | 'placement' | 'review';
+	status: 'in_progress' | 'finished';
+	test: AttemptTest | null;
+	started_at: string;
+	questions: Question[];
+	answers: Answered[];
+};
+
+export type Summary = {
+	attempt_id: string;
+	kind: Attempt['kind'];
+	test: AttemptTest | null;
+	score: number;
+	total: number;
+	best_before: number | null;
+	questions: {
+		question_id: number;
+		kind: QuestionKind;
+		is_correct: boolean;
+		chosen_text: string;
+		correct_text: string;
+	}[];
+	added_words: WordCard[];
+	finished_at: string;
+};
