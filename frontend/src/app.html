@@ -1,9 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="text-scale" content="scale" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="color-scheme" content="dark light" />
+		<meta name="theme-color" content="#070a0f" />
+		<meta name="description" content="Learn English in context: short tests, clear explanations, and a Lexicon that remembers the words you miss." />
+		<script>
+			// Apply theme + motion before the first paint (no flash). Allowed by CSP hash.
+			(function () {
+				var d = document.documentElement, s = localStorage;
+				var t = s.getItem('ctx-theme'), m = s.getItem('ctx-motion');
+				if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+				if (m !== 'reduced' && m !== 'full') m = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full';
+				d.dataset.theme = t;
+				d.dataset.motion = m;
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

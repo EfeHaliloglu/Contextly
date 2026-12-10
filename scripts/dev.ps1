@@ -31,6 +31,6 @@ switch ($Target) {
     "format"         { Invoke-In "backend" { uv run ruff check --fix .; uv run ruff format . } }
     "content-check"  { Invoke-In "backend" { uv run contextly content check } }
     "content-import" { Invoke-In "backend" { uv run contextly content import } }
-    "e2e"            { Invoke-In "frontend" { pnpm e2e } }
+    "e2e"            { Invoke-In "frontend" { pnpm test:e2e } }
     default          { Write-Error "Unknown target: $Target" }
 }

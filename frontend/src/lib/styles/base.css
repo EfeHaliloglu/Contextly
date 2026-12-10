@@ -1,0 +1,161 @@
+/* Base layer: reset, typography, focus, grain, motion switch. */
+
+@font-face {
+	font-family: 'Charis IPA';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/charis-ipa.woff2') format('woff2');
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	background: var(--void);
+	scrollbar-color: var(--line-strong) transparent;
+}
+
+body {
+	margin: 0;
+	min-height: 100dvh;
+	background: var(--void);
+	color: var(--text);
+	font-family: var(--font-body);
+	font-size: var(--fs-md);
+	line-height: var(--lh-body);
+	font-optical-sizing: auto;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+/* Film grain over everything: kills gradient banding, adds texture. Never blocks input. */
+body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: var(--z-toast);
+	opacity: var(--grain-opacity);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	mix-blend-mode: overlay;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--font-display);
+	line-height: var(--lh-tight);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	margin: 0;
+	text-wrap: balance;
+}
+
+p {
+	margin: 0;
+	text-wrap: pretty;
+}
+
+a {
+	color: var(--ion);
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 1px;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+:focus-visible {
+	outline: 2px solid var(--ion);
+	outline-offset: 3px;
+	border-radius: var(--radius-sm);
+}
+
+::selection {
+	background: var(--signal);
+	color: #0b1220;
+}
+
+img,
+svg,
+canvas {
+	display: block;
+	max-width: 100%;
+}
+
+/* ---------- helpers ---------- */
+
+.visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.mono {
+	font-family: var(--font-mono);
+	font-size: var(--fs-xs);
+	letter-spacing: var(--tracking-mono);
+	text-transform: uppercase;
+}
+
+.ipa {
+	font-family: var(--font-ipa);
+	color: var(--ipa);
+	font-feature-settings: normal;
+}
+
+.muted {
+	color: var(--text-muted);
+}
+
+/* ---------- motion switch ----------
+ * Reduced motion = nothing animates. JS sets data-motion from the user's choice
+ * (System / Reduced / Full); before JS runs, the OS setting applies. */
+@media (prefers-reduced-motion: reduce) {
+	html:not([data-motion='full']) *,
+	html:not([data-motion='full']) *::before,
+	html:not([data-motion='full']) *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+html[data-motion='reduced'] *,
+html[data-motion='reduced'] *::before,
+html[data-motion='reduced'] *::after {
+	animation: none !important;
+	transition: none !important;
+	scroll-behavior: auto !important;
+}
+
+/* Glass is a luxury: give it up when asked. */
+@media (prefers-reduced-transparency: reduce) {
+	:root {
+		--panel-glass: var(--panel);
+		--panel-glass-strong: var(--panel);
+	}
+}

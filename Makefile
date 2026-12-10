@@ -37,4 +37,4 @@ content-import:
 	cd backend && uv run contextly content import
 
 e2e:
-	cd frontend && pnpm e2e
+	cd frontend && pnpm test:e2e

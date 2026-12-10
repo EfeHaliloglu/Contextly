@@ -1,0 +1,157 @@
+/*
+ * Signal design tokens (Milestones.md §3).
+ * "Context is signal": a deep, quiet field where light only marks meaning:
+ * focus, selected, correct, wrong, due. Every text pair passes WCAG AA.
+ *
+ * Theme: <html data-theme="dark|light">. Motion: <html data-motion="full|reduced">.
+ */
+
+:root {
+	/* ---------- type ---------- */
+	--font-display: 'Unbounded Variable', 'Segoe UI', system-ui, sans-serif;
+	--font-body: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', system-ui, sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Mono', monospace;
+	--font-ipa: 'Charis IPA', 'Charis SIL', 'Doulos SIL', 'Lucida Sans Unicode', serif;
+
+	/* 1.25 scale: 13 · 15 · 17 (body) · 21 · 27 · 34 · 42 · 64 */
+	--fs-xs: 0.8125rem;
+	--fs-sm: 0.9375rem;
+	--fs-md: 1.0625rem;
+	--fs-lg: 1.3125rem;
+	--fs-xl: 1.6875rem;
+	--fs-2xl: 2.125rem;
+	--fs-3xl: 2.625rem;
+	--fs-hero: clamp(2.625rem, 6vw, 4rem);
+	--lh-body: 1.6;
+	--lh-tight: 1.1;
+	--measure: 68ch;
+	--tracking-mono: 0.08em;
+
+	/* ---------- space (4 px base) ---------- */
+	--sp-1: 4px;
+	--sp-2: 8px;
+	--sp-3: 12px;
+	--sp-4: 16px;
+	--sp-5: 24px;
+	--sp-6: 32px;
+	--sp-7: 48px;
+	--sp-8: 64px;
+
+	/* ---------- shape ---------- */
+	--radius-sm: 6px;
+	--radius: 10px;
+	--radius-lg: 18px;
+	--radius-pill: 999px;
+
+	/* ---------- motion ---------- */
+	--dur-fast: 150ms;
+	--dur: 220ms;
+	--dur-page: 280ms;
+	--dur-decode: 350ms;
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+	--ease-spring: linear(
+		0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%,
+		1.108 26%, 1.104 28.1%, 1.049 33.9%, 1.016 38.3%, 0.994 44.5%, 0.998 55.6%, 1
+	);
+
+	/* ---------- layers ---------- */
+	--z-aurora: 0;
+	--z-content: 1;
+	--z-nav: 10;
+	--z-overlay: 50;
+	--z-toast: 60;
+}
+
+/* ============================== Deep Field (dark, default) ============================== */
+:root,
+[data-theme='dark'] {
+	color-scheme: dark;
+
+	--void: #070a0f;
+	--void-2: #0a0f16;
+	--panel: #101722;
+	--panel-2: #151e2b;
+	--panel-glass: rgb(16 23 34 / 0.62);
+	--panel-glass-strong: rgb(16 23 34 / 0.84);
+	--line: rgb(255 255 255 / 0.08);
+	--line-strong: rgb(255 255 255 / 0.16);
+
+	--text: #e8eef6; /* 17.0:1 on void */
+	--text-muted: #94a3b8; /* 7.7:1 */
+
+	--ion: #4fe3f0; /* primary accent, 12.8:1 */
+	--on-ion: #04121a;
+	--ion-soft: rgb(79 227 240 / 0.14);
+	--signal: #d4ff6a; /* word highlight, streak, mastery */
+	--signal-ink: #d4ff6a;
+	--signal-soft: rgb(212 255 106 / 0.14);
+	--pulse: #3ddc97; /* correct, 11.2:1 */
+	--pulse-soft: rgb(61 220 151 / 0.14);
+	--flare: #ff5c7a; /* wrong, 6.7:1 */
+	--flare-soft: rgb(255 92 122 / 0.14);
+	--ipa: #8fb8ff; /* pronunciation, listen */
+
+	--glow-ion: 0 0 0 1px rgb(79 227 240 / 0.55), 0 0 28px -4px rgb(79 227 240 / 0.45);
+	--glow-pulse: 0 0 0 1px rgb(61 220 151 / 0.6), 0 0 28px -4px rgb(61 220 151 / 0.5);
+	--glow-flare: 0 0 0 1px rgb(255 92 122 / 0.6), 0 0 28px -4px rgb(255 92 122 / 0.45);
+	--glow-signal: 0 0 24px -2px rgb(212 255 106 / 0.45);
+	--shadow-panel: 0 24px 64px -24px rgb(0 0 0 / 0.7);
+	--edge-light: linear-gradient(135deg, rgb(79 227 240 / 0.5), rgb(255 255 255 / 0.04) 40%);
+	--grain-opacity: 0.045;
+	--aurora-opacity: 0.38;
+	--aurora-a: 0.31, 0.89, 0.94; /* ion */
+	--aurora-b: 0.83, 1, 0.42; /* signal */
+	--aurora-c: 0.04, 0.32, 0.36; /* deep teal */
+	--heat-0: rgb(255 255 255 / 0.05);
+	--heat-1: rgb(212 255 106 / 0.22);
+	--heat-2: rgb(212 255 106 / 0.45);
+	--heat-3: rgb(212 255 106 / 0.7);
+	--heat-4: #d4ff6a;
+}
+
+/* ============================== Daylight (light) ============================== */
+[data-theme='light'] {
+	color-scheme: light;
+
+	--void: #f3f6fa;
+	--void-2: #eaf0f6;
+	--panel: #ffffff;
+	--panel-2: #f6f9fc;
+	--panel-glass: rgb(255 255 255 / 0.7);
+	--panel-glass-strong: rgb(255 255 255 / 0.9);
+	--line: rgb(11 18 32 / 0.1);
+	--line-strong: rgb(11 18 32 / 0.2);
+
+	--text: #0b1220; /* 17.3:1 */
+	--text-muted: #4a5668; /* 6.9:1 */
+
+	--ion: #0b7285; /* 5.2:1, white text on it 5.6:1 */
+	--on-ion: #ffffff;
+	--ion-soft: rgb(11 114 133 / 0.1);
+	--signal: #e3fa8c; /* highlight background, text on it 16.3:1 */
+	--signal-ink: #3f6212;
+	--signal-soft: rgb(132 204 22 / 0.16);
+	--pulse: #0f7a55; /* 4.9:1 */
+	--pulse-soft: rgb(15 122 85 / 0.1);
+	--flare: #c2253f; /* 5.3:1 */
+	--flare-soft: rgb(194 37 63 / 0.08);
+	--ipa: #2b4fa8; /* 7.0:1 */
+
+	--glow-ion: 0 0 0 1px rgb(11 114 133 / 0.55), 0 8px 24px -10px rgb(11 114 133 / 0.45);
+	--glow-pulse: 0 0 0 1px rgb(15 122 85 / 0.55), 0 8px 24px -10px rgb(15 122 85 / 0.4);
+	--glow-flare: 0 0 0 1px rgb(194 37 63 / 0.5), 0 8px 24px -10px rgb(194 37 63 / 0.35);
+	--glow-signal: 0 0 0 1px rgb(63 98 18 / 0.25);
+	--shadow-panel: 0 24px 48px -28px rgb(11 18 32 / 0.28);
+	--edge-light: linear-gradient(135deg, rgb(11 114 133 / 0.35), rgb(11 18 32 / 0.04) 40%);
+	--grain-opacity: 0.03;
+	--aurora-opacity: 0.5;
+	--aurora-a: 0.56, 0.9, 0.95;
+	--aurora-b: 0.86, 0.97, 0.6;
+	--aurora-c: 0.86, 0.93, 0.98;
+	--heat-0: rgb(11 18 32 / 0.06);
+	--heat-1: rgb(101 163 13 / 0.25);
+	--heat-2: rgb(101 163 13 / 0.45);
+	--heat-3: rgb(77 124 15 / 0.7);
+	--heat-4: #3f6212;
+}

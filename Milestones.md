@@ -366,14 +366,14 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 **Amaç:** Fütüristik kimliğin bütün yapı taşları tek bir vitrinde hazır olur.
 
-- [ ] **M4.1** `tokens.css`: §3.1–3.3'teki renkler, tipografi, boşluklar, yarıçaplar, gölge/glow belirteçleri. Deep Field ve Daylight temaları
-- [ ] **M4.2** Fontlar (Fontsource + yerel Charis SIL), `font-display: swap`, kritik fontlar için preload
-- [ ] **M4.3** `motion.ts`: süre/eğri belirteçleri, `reducedMotion` store, decode (text scramble) yardımcısı
-- [ ] **M4.4** `AuroraField`: WebGL2 shader, 30 fps sınırı, sekme gizlenince durma, WebGL yoksa veya reduced-motion açıksa CSS degrade yedeği
-- [ ] **M4.5** Temel bileşenler: Button, Input, Tag, Tooltip, Dialog, Toast, Skeleton, GlassPanel
-- [ ] **M4.6** İmza bileşenler: QuestionCard, OptionRow, EnergyCells, WordCard, FeedbackPanel, StreakOrb, Heatmap
-- [ ] **M4.7** `/_lab` sayfası: bütün bileşenler, bütün durumlar (boş, yükleniyor, seçili, doğru, yanlış, devre dışı), iki tema, reduced-motion anahtarı
-- [ ] **M4.8** Playwright + axe ile `/_lab` iki temada erişilebilirlik denetimi, ve ilk görsel regresyon ekran görüntüleri
+- [x] **M4.1** `tokens.css`: §3.1–3.3'teki renkler, tipografi, boşluklar, yarıçaplar, gölge/glow belirteçleri. Deep Field ve Daylight temaları
+- [x] **M4.2** Fontlar (Fontsource + yerel Charis SIL), `font-display: swap`, kritik fontlar için preload
+- [x] **M4.3** `motion.ts`: süre/eğri belirteçleri, `reducedMotion` store, decode (text scramble) yardımcısı
+- [x] **M4.4** `AuroraField`: WebGL2 shader, 30 fps sınırı, sekme gizlenince durma, WebGL yoksa veya reduced-motion açıksa CSS degrade yedeği
+- [x] **M4.5** Temel bileşenler: Button, Input, Tag, Tooltip, Dialog, Toast, Skeleton, GlassPanel
+- [x] **M4.6** İmza bileşenler: QuestionCard, OptionRow, EnergyCells, WordCard, FeedbackPanel, StreakOrb, Heatmap
+- [x] **M4.7** `/_lab` sayfası: bütün bileşenler, bütün durumlar (boş, yükleniyor, seçili, doğru, yanlış, devre dışı), iki tema, reduced-motion anahtarı
+- [x] **M4.8** Playwright + axe ile `/_lab` iki temada erişilebilirlik denetimi, ve ilk görsel regresyon ekran görüntüleri (görsel testler `pnpm test:visual` ile isteğe bağlı; font işleme işletim sistemine göre değiştiği için CI'da yalnızca axe, reduced-motion ve JS bütçesi koşar)
 
 **Kapı:** `/_lab` iki temada axe denetiminden hatasız geçer. Reduced-motion açıkken hiçbir animasyon oynamaz. `/_lab` ilk yükleme JS ≤ 160 KB gzip.
 

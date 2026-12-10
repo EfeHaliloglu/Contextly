@@ -46,8 +46,17 @@ into `.local/` (git-ignored) on first use. Nothing is installed system-wide.
 | Tests | `make test` | `./scripts/dev.ps1 test` |
 | Lint and type check | `make lint` | `./scripts/dev.ps1 lint` |
 | Check question content | `make content-check` | `./scripts/dev.ps1 content-check` |
+| Browser tests (axe, motion, JS budget) | `make e2e` | `./scripts/dev.ps1 e2e` |
 
 API docs are at <http://localhost:8000/docs> in development only.
+
+## Design system
+
+The Signal design system lives in `frontend/src/lib` (tokens in `styles/tokens.css`,
+components in `components/`). Open <http://localhost:5173/_lab> to see every component
+in every state, in both themes, with the motion switch. Browser tests run first time with
+`pnpm exec playwright install chromium` (CI) or your installed Chrome (locally).
+Screenshot tests are opt-in: `cd frontend && pnpm test:visual` (baselines are per OS).
 
 ## Content
 
