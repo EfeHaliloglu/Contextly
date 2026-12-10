@@ -1,0 +1,74 @@
+# Contextly
+
+Learn English in context. Short 5–10 question tests built from film scenes, everyday
+conversations and grammar patterns. Every answer teaches something: a plain-English
+explanation, an example and a word card. Words you miss go into your personal
+**Lexicon** and come back with spaced repetition.
+
+- Plan: [`Milestones.md`](Milestones.md) (the source of truth) and [`Contextly-RoadMap.md`](Contextly-RoadMap.md)
+- Stack: FastAPI + SQLAlchemy (async) + Postgres · SvelteKit (Svelte 5, SPA) · one service, one origin
+
+## Requirements
+
+| Tool | Version |
+| --- | --- |
+| Python | 3.12+ |
+| [uv](https://docs.astral.sh/uv/) | latest |
+| Node.js | 22+ |
+| [pnpm](https://pnpm.io/) | 12 (`npm i -g pnpm`) |
+| Postgres 16 | Docker **or** the portable Windows script below |
+
+## Quick start
+
+```bash
+make setup      # creates .env with fresh JWT secrets, installs backend + frontend
+make dev        # Postgres + API on :8000 + UI on :5173
+```
+
+Open <http://localhost:5173>. Vite proxies `/api` to the API, so the browser only ever
+talks to one origin (same as production, where FastAPI serves the built UI).
+
+### Windows without make or Docker
+
+```powershell
+./scripts/dev.ps1 setup
+./scripts/dev.ps1 dev       # starts a portable Postgres 16 in .local/ automatically
+```
+
+`scripts/local_postgres.py start|stop|status` downloads the official Postgres binaries
+into `.local/` (git-ignored) on first use. Nothing is installed system-wide.
+
+## Common tasks
+
+| Task | make | PowerShell |
+| --- | --- | --- |
+| Run everything | `make dev` | `./scripts/dev.ps1 dev` |
+| Tests | `make test` | `./scripts/dev.ps1 test` |
+| Lint and type check | `make lint` | `./scripts/dev.ps1 lint` |
+| Check question content | `make content-check` | `./scripts/dev.ps1 content-check` |
+
+API docs are at <http://localhost:8000/docs> in development only.
+
+## Configuration
+
+All settings live in `.env` (never committed). `python scripts/generate_secrets.py` creates
+it from `.env.example` and fills `JWT_ACCESS_SECRET` / `JWT_REFRESH_SECRET`; it never
+overwrites an existing secret. The API refuses to start if a secret is missing or shorter
+than 32 bytes.
+
+## Project layout
+
+```text
+backend/    FastAPI app (app/), tests, Alembic migrations
+frontend/   SvelteKit SPA
+content/en/ Questions as YAML (checked in CI, imported into Postgres)
+scripts/    secrets, dev runner, portable Postgres
+```
+
+## Git hooks
+
+```bash
+uv run --project backend pre-commit install     # from the repo root
+```
+
+Runs ruff, ruff-format and gitleaks on every commit.
