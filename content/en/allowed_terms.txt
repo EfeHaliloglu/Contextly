@@ -1,0 +1,16 @@
+# Words that are fine in feedback even though they are not very common.
+# One per line, lowercase. Keep this list short: prefer a simpler word.
+verb
+verbs
+noun
+nouns
+adjective
+adverb
+phrasal
+phrase
+informal
+ing
+er
+ier
+café
+cafe

@@ -70,13 +70,8 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --locked
-      - name: Check content
-        run: |
-          if [ -n "$(ls ../content/en 2>/dev/null | grep -v '^\.gitkeep$')" ]; then
-            uv run contextly content check
-          else
-            echo "No content yet (arrives in M1)."
-          fi
+      - name: Check content (option balance + plain English)
+        run: uv run contextly content check
 
   frontend:
     name: frontend (svelte-check, vitest, build)

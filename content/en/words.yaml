@@ -1,0 +1,248 @@
+# Dictionary entries. Definitions use plain English (checked by `contextly content check`).
+lang: en
+words:
+  - slug: could-i-have
+    headword: could I have
+    pos: phrase
+    ipa: /kʊd aɪ hæv/
+    definition: A nice way to ask for something, for example in a shop or a café.
+    example: Could I have a glass of water, please?
+    level: A1
+
+  - slug: there-are
+    headword: there are
+    pos: phrase
+    ipa: /ðeər ɑː/
+    definition: We say this to tell someone that two or more things are in a place.
+    example: There are three chairs in the room.
+    level: A1
+
+  - slug: tell
+    headword: tell
+    pos: verb
+    ipa: /tel/
+    definition: To give someone facts or a story by speaking.
+    example: Can you tell me the way to the station?
+    level: A1
+
+  - slug: get-off
+    headword: get off
+    pos: phrasal verb
+    ipa: /ɡet ˈɒf/
+    definition: To leave a bus, train or plane.
+    example: We get off at the next stop.
+    level: A2
+
+  - slug: go-off
+    headword: go off
+    pos: phrasal verb
+    ipa: /ɡəʊ ˈɒf/
+    definition: When an alarm goes off, it starts to ring.
+    example: My alarm went off at six.
+    level: A2
+
+  - slug: try-on
+    headword: try on
+    pos: phrasal verb
+    ipa: /traɪ ˈɒn/
+    definition: To put on clothes or shoes to see if they fit you.
+    example: Can I try on these jeans?
+    level: A2
+
+  - slug: awful
+    headword: awful
+    pos: adjective
+    ipa: /ˈɔːfəl/
+    definition: Very bad.
+    example: The weather was awful, so we stayed at home.
+    level: A2
+
+  - slug: nervous
+    headword: nervous
+    pos: adjective
+    ipa: /ˈnɜːvəs/
+    definition: A little afraid or worried about something that will happen.
+    example: I always feel nervous before a test.
+    level: A2
+
+  - slug: put-down
+    headword: put down
+    pos: phrasal verb
+    ipa: /pʊt ˈdaʊn/
+    definition: To stop holding something and leave it on a table or the floor.
+    example: Put down that bag and sit with us.
+    level: A2
+
+  - slug: expensive
+    headword: expensive
+    pos: adjective
+    ipa: /ɪkˈspensɪv/
+    definition: If something is expensive, it costs a lot of money.
+    example: This phone is too expensive for me.
+    level: A2
+
+  - slug: cheerful
+    headword: cheerful
+    pos: adjective
+    ipa: /ˈtʃɪəfəl/
+    definition: Happy, and showing it in your face or the way you talk.
+    example: She is always cheerful in the morning.
+    level: A2
+
+  - slug: turn-in
+    headword: turn in
+    pos: phrasal verb
+    ipa: /tɜːn ˈɪn/
+    definition: An informal way to say "go to bed".
+    example: It's late. I think I'll turn in.
+    level: B1
+
+  - slug: exhausted
+    headword: exhausted
+    pos: adjective
+    ipa: /ɪɡˈzɔːstɪd/
+    definition: Very, very tired.
+    example: After the long walk, we were exhausted.
+    level: B1
+
+  - slug: give-a-hand
+    headword: give someone a hand
+    pos: idiom
+    ipa: /ɡɪv ə ˈhænd/
+    definition: To help someone, often with something heavy or hard to do.
+    example: Can you give me a hand with these boxes?
+    level: B1
+
+  - slug: give-a-chance
+    headword: give someone a chance
+    pos: idiom
+    ipa: /ɡɪv ə ˈtʃɑːns/
+    definition: To let someone try to do something or show what they can do.
+    example: Give her a chance. She is new here.
+    level: B1
+
+  - slug: trust
+    headword: trust
+    pos: verb
+    ipa: /trʌst/
+    definition: To believe that someone is good and honest and will not hurt you.
+    example: I trust my sister with all my secrets.
+    level: B1
+
+  - slug: run-out-of
+    headword: run out of
+    pos: phrasal verb
+    ipa: /rʌn ˈaʊt əv/
+    definition: To use all of something, so there is none left.
+    example: We ran out of milk, so I had black coffee.
+    level: B1
+
+  - slug: fuel
+    headword: fuel
+    pos: noun
+    ipa: /ˈfjuːəl/
+    definition: Something like gas or oil that we burn to make a car, plane or ship move.
+    example: The plane needs more fuel before it can fly.
+    level: B1
+
+  - slug: if-i-had-known
+    headword: if I had known
+    pos: phrase
+    ipa: /ɪf aɪ həd ˈnəʊn/
+    definition: We use this to talk about a past that did not happen, because we did not know something.
+    example: If I had known it was your birthday, I would have bought a cake.
+    level: B1
+
+  - slug: look-forward-to
+    headword: look forward to
+    pos: phrasal verb
+    ipa: /lʊk ˈfɔːwəd tə/
+    definition: To feel happy and excited about something that will happen.
+    example: I'm looking forward to the holidays.
+    level: B1
+
+  - slug: anxious
+    headword: anxious
+    pos: adjective
+    ipa: /ˈæŋkʃəs/
+    definition: Worried, often about something that may happen in the future.
+    example: She was anxious about her first day at work.
+    level: B1
+
+  - slug: interview
+    headword: interview
+    pos: noun
+    ipa: /ˈɪntəvjuː/
+    definition: A meeting where someone asks you questions, for example to see if you are right for a job.
+    example: I have a job interview on Monday.
+    level: B1
+
+  - slug: give-up
+    headword: give up
+    pos: phrasal verb
+    ipa: /ɡɪv ˈʌp/
+    definition: To stop trying to do something.
+    example: Don't give up. You are almost there.
+    level: B1
+
+  - slug: bargain
+    headword: bargain
+    pos: noun
+    ipa: /ˈbɑːɡɪn/
+    definition: Something you buy for less money than it is really worth.
+    example: This coat was only ten pounds. What a bargain.
+    level: B1
+    origin_note: From Old French "bargaignier", to argue about a price.
+
+  - slug: commute
+    headword: commute
+    pos: verb
+    ipa: /kəˈmjuːt/
+    definition: To travel the same way to work or school and back every day.
+    example: I commute to the city by train.
+    level: B1
+    origin_note: From Latin "commutare", to change. Early train tickets for daily travel were called "commutation tickets".
+
+  - slug: deadline
+    headword: deadline
+    pos: noun
+    ipa: /ˈdedlaɪn/
+    definition: The time or day when you must finish something.
+    example: The deadline for the report is Friday.
+    level: B1
+    origin_note: First used in the 1860s for a line in a prison camp that prisoners must not cross.
+
+  - slug: awkward
+    headword: awkward
+    pos: adjective
+    ipa: /ˈɔːkwəd/
+    definition: Making you feel a little uncomfortable or not sure what to say or do.
+    example: There was an awkward silence after his joke.
+    level: B2
+    origin_note: From an old Norse word meaning "turned the wrong way", plus "-ward".
+
+  - slug: reluctant
+    headword: reluctant
+    pos: adjective
+    ipa: /rɪˈlʌktənt/
+    definition: Not wanting to do something, so you do it slowly or not at all.
+    example: He was reluctant to tell us the truth.
+    level: B2
+
+  - slug: meticulous
+    headword: meticulous
+    pos: adjective
+    ipa: /məˈtɪkjələs/
+    definition: Very careful about every small part of something.
+    example: She keeps meticulous notes in every class.
+    level: C1
+    origin_note: From Latin "meticulosus", fearful. Being afraid of mistakes makes you careful.
+
+  - slug: serendipity
+    headword: serendipity
+    pos: noun
+    ipa: /ˌserənˈdɪpəti/
+    definition: Finding something good or useful by chance, when you were not looking for it.
+    example: We met by pure serendipity, on a train in Rome.
+    level: C1
+    origin_note: Made up in 1754 by Horace Walpole, from an old story called "The Three Princes of Serendip".

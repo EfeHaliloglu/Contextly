@@ -1,0 +1,119 @@
+slug: a2-coffee-break
+lang: en
+level: A2
+version: 1
+title: Coffee Break
+theme: Everyday life
+description: Cafés, buses, shops and friends. Small words that make everyday English sound natural.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: Waiter, line: "Hi there. What can I get you?" }
+      - { speaker: You, line: "Could I ___ a large coffee, please?" }
+    options:
+      - { text: "have", correct: true }
+      - { text: "make", why_wrong: "You \"make\" coffee when you prepare it. Here you want to buy one." }
+      - { text: "bring", why_wrong: "\"Bring\" means to carry something to a place. You are not carrying a coffee." }
+      - { text: "give", why_wrong: "\"Could I give\" means you give the coffee to someone. You want to get it." }
+      - { text: "keep", why_wrong: "\"Keep\" means to have something for a long time. We don't use it to order." }
+    explanation: "\"Could I have ..., please?\" is a nice way to ask for something in a shop or a café."
+    words: [could-i-have]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Excuse me, does this bus go to the city centre?" }
+      - { speaker: B, line: "Yes. You need to get ___ at the next stop." }
+    options:
+      - { text: "off", correct: true }
+      - { text: "out", why_wrong: "We \"get out of\" a car or a taxi. For a bus, we say \"get off\"." }
+      - { text: "over", why_wrong: "\"Get over\" means to feel better after something bad." }
+      - { text: "away", why_wrong: "\"Get away\" means to leave a place to be safe from someone." }
+      - { text: "back", why_wrong: "\"Get back\" means to come back to a place." }
+    explanation: "We \"get off\" a bus, train or plane when we leave it. We \"get on\" when we go in."
+    words: [get-off]
+
+  - key: q3
+    kind: scene
+    scene: A train station in the morning. Sam runs in. His friend Kim has waited for twenty minutes.
+    context:
+      - { speaker: Kim, line: "Where were you? The train left ten minutes ago!" }
+      - { speaker: Sam, line: "I'm so sorry. My alarm didn't ___." }
+    options:
+      - { text: "go off", correct: true }
+      - { text: "come off", why_wrong: "\"Come off\" means a part falls away from something, like a button from a shirt." }
+      - { text: "get off", why_wrong: "\"Get off\" means to leave a bus or a train." }
+      - { text: "put off", why_wrong: "\"Put off\" means to move a plan to a later time." }
+      - { text: "take off", why_wrong: "\"Take off\" is for planes leaving the ground, or for clothes." }
+    explanation: "When an alarm \"goes off\", it starts to ring. Sam did not hear it, so he is late."
+    words: [go-off]
+
+  - key: q4
+    kind: scene
+    scene: A busy shoe shop on a Saturday. A man is looking at some red shoes.
+    context:
+      - { speaker: Assistant, line: "Do you like them? Do you want to try them ___?" }
+    options:
+      - { text: "on", correct: true }
+      - { text: "in", why_wrong: "We don't say \"try in\" for clothes. We say \"try on\"." }
+      - { text: "up", why_wrong: "\"Try up\" is not an English phrase." }
+      - { text: "at", why_wrong: "We don't say \"try at\" here. We \"try on\" clothes and shoes." }
+      - { text: "by", why_wrong: "\"Try by\" has no meaning in English." }
+    explanation: "To \"try on\" clothes or shoes means to put them on to see if they are right for you."
+    words: [try-on]
+
+  - key: q5
+    kind: grammar
+    prompt: "Look! There ___ two cats in the garden."
+    options:
+      - { text: "are", correct: true }
+      - { text: "is", why_wrong: "We use \"is\" for one thing. Here there are two cats." }
+      - { text: "be", why_wrong: "\"Be\" is not the right form here. We need \"are\"." }
+      - { text: "am", why_wrong: "We only use \"am\" with \"I\", like \"I am happy\"." }
+      - { text: "was", why_wrong: "\"Was\" is for one thing in the past. Two cats need \"are\"." }
+    explanation: "We use \"there are\" for two or more things, and \"there is\" for one thing."
+    grammar_tag: there-is-are
+    words: [there-are]
+
+  - key: q6
+    kind: grammar
+    prompt: "Excuse me, can you ___ me the time, please?"
+    options:
+      - { text: "tell", correct: true }
+      - { text: "talk", why_wrong: "We \"talk to\" a person. We don't \"talk\" someone the time." }
+      - { text: "know", why_wrong: "\"Can you know me\" is not correct. You want the person to say something." }
+      - { text: "want", why_wrong: "\"Want\" is about your wishes. It does not fit with \"me the time\"." }
+      - { text: "ask", why_wrong: "You \"ask\" a question. Here you want the other person to give an answer." }
+    explanation: "We \"tell\" someone something, like the time or a story. \"Tell me the time\" means \"say what time it is\"."
+    grammar_tag: tell-say
+    words: [tell]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "How was the test?" }
+      - { speaker: B, line: "Awful. It was really hard and I was so nervous." }
+    prompt: "What does \"awful\" mean here?"
+    options:
+      - { text: "very bad", correct: true }
+      - { text: "very sad", why_wrong: "\"Awful\" tells us how bad something is. It is not a word for feeling sad." }
+      - { text: "very good", why_wrong: "B says the test was hard, so it was not good." }
+      - { text: "very easy", why_wrong: "B says the test was \"really hard\", so it was not easy." }
+      - { text: "very late", why_wrong: "B talks about how hard the test was, not about the time." }
+    explanation: "\"Awful\" means very bad. B says the test was hard and B was nervous."
+    words: [awful, nervous]
+
+  - key: q8
+    kind: idiom
+    scene: Dinner time at home. Ali is looking at his phone, and his food is getting cold.
+    context:
+      - { speaker: Mum, line: "Ali, please ___ your phone and eat your dinner." }
+    options:
+      - { text: "put down", correct: true }
+      - { text: "put up", why_wrong: "\"Put up\" means to put something in a high place, like a picture on a wall." }
+      - { text: "put on", why_wrong: "\"Put on\" is for clothes or music, like \"put on a coat\"." }
+      - { text: "pick up", why_wrong: "\"Pick up\" means to take something in your hand. Mum wants the opposite." }
+      - { text: "look down", why_wrong: "\"Look down\" is about your eyes, not your hands. Mum wants Ali to stop holding the phone." }
+    explanation: "\"Put down\" means to stop holding something and leave it on a table or the floor."
+    words: [put-down]

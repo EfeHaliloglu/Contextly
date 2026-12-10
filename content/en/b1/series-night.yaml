@@ -1,0 +1,117 @@
+slug: b1-series-night
+lang: en
+level: B1
+version: 1
+title: Series Night
+theme: Film & TV
+description: Lines from detective shows, space dramas and late-night chats. Phrases you hear in series every day.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Want to watch another episode?" }
+      - { speaker: B, line: "I'm exhausted. I think I'll ___ early tonight." }
+    options:
+      - { text: "turn in", correct: true }
+      - { text: "turn up", why_wrong: "\"Turn up\" means \"arrive\" or \"appear\". It is not about sleep." }
+      - { text: "turn on", why_wrong: "\"Turn on\" means \"start a machine\". It needs a thing after it, like \"turn on the TV\"." }
+      - { text: "turn off", why_wrong: "\"Turn off\" means \"stop a machine\". It also needs a thing after it." }
+      - { text: "turn out", why_wrong: "\"Turn out\" talks about how something ends: \"It turned out fine.\"" }
+    explanation: "\"Turn in\" means \"go to bed\". B is very tired, so B wants to sleep early."
+    words: [turn-in, exhausted]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "This box is really heavy. I can't lift it." }
+      - { speaker: B, line: "Don't worry, I'll give you a ___." }
+    options:
+      - { text: "hand", correct: true }
+      - { text: "arm", why_wrong: "We don't say \"give you an arm\". The phrase uses \"hand\"." }
+      - { text: "foot", why_wrong: "\"Give you a foot\" is not an English phrase." }
+      - { text: "head", why_wrong: "\"Head\" does not make a phrase here. We say \"give you a hand\"." }
+      - { text: "back", why_wrong: "\"Give you a back\" has no meaning in English." }
+    explanation: "\"Give someone a hand\" means \"help someone\". B wants to help carry the box."
+    words: [give-a-hand]
+
+  - key: q3
+    kind: scene
+    scene: A rainy night in an old detective's office. A young woman stands at the door.
+    context:
+      - { speaker: Detective, line: "I'm not asking you to trust me. I'm asking you to ___ me a chance." }
+    options:
+      - { text: "give", correct: true }
+      - { text: "take", why_wrong: "\"Take a chance\" means \"do something risky\". We don't put a person after it." }
+      - { text: "make", why_wrong: "We don't say \"make someone a chance\". The phrase uses \"give\"." }
+      - { text: "have", why_wrong: "\"Have me a chance\" is not correct English." }
+      - { text: "keep", why_wrong: "\"Keep\" means \"not give back\". It does not go with \"chance\" here." }
+    explanation: "\"Give someone a chance\" means \"let someone try\". The detective wants one more try."
+    words: [give-a-chance, trust]
+
+  - key: q4
+    kind: scene
+    scene: A small spaceship far from Earth. Red lights are on and the engine makes a strange noise.
+    context:
+      - { speaker: Captain, line: "We're running ___ of fuel. We need to land, now." }
+    options:
+      - { text: "out", correct: true }
+      - { text: "off", why_wrong: "\"Run off\" means to leave a place quickly." }
+      - { text: "down", why_wrong: "\"Run down\" does not go with \"of fuel\". We say \"run out of\"." }
+      - { text: "over", why_wrong: "\"Run over\" means to hit someone with a car." }
+      - { text: "away", why_wrong: "\"Run away\" means to leave a place to escape." }
+    explanation: "If you \"run out of\" something, you have no more of it. The ship has almost no fuel."
+    words: [run-out-of, fuel]
+
+  - key: q5
+    kind: grammar
+    prompt: "If I ___ about the meeting, I would have come."
+    options:
+      - { text: "had known", correct: true }
+      - { text: "have known", why_wrong: "After \"If\" we need the past here: \"had known\", not \"have known\"." }
+      - { text: "would know", why_wrong: "We don't use \"would\" in the \"if\" part of this sentence." }
+      - { text: "was knowing", why_wrong: "We don't use \"know\" with \"-ing\" like this. Knowing is a state, not an action." }
+      - { text: "did know", why_wrong: "\"Did know\" is about a real past. This sentence is about a past that did not happen." }
+    explanation: "We use \"If I had known\" for a past that did not happen. I did not know, so I did not come."
+    grammar_tag: third-conditional
+    words: [if-i-had-known]
+
+  - key: q6
+    kind: grammar
+    prompt: "Thanks for the invitation. I'm really looking forward ___ next week."
+    options:
+      - { text: "to seeing you", correct: true }
+      - { text: "to see you", why_wrong: "After \"looking forward to\", we use the \"-ing\" form: \"to seeing\"." }
+      - { text: "for seeing you", why_wrong: "The phrase is \"look forward to\", not \"look forward for\"." }
+      - { text: "seeing you", why_wrong: "We need \"to\" after \"looking forward\"." }
+      - { text: "at seeing you", why_wrong: "We don't use \"at\" here. The phrase is \"look forward to\"." }
+    explanation: "\"Look forward to\" means \"be happy about something in the future\". After it, we use the \"-ing\" form."
+    grammar_tag: look-forward-to-ing
+    words: [look-forward-to]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "How was the job interview?" }
+      - { speaker: B, line: "I think it went well, but I'm still a bit anxious about the result." }
+    prompt: "What does \"anxious\" mean here?"
+    options:
+      - { text: "worried", correct: true }
+      - { text: "excited", why_wrong: "\"Excited\" is a happy feeling. B is not sure the news will be good." }
+      - { text: "angry", why_wrong: "B is not angry with anyone. B is not sure about the result." }
+      - { text: "bored", why_wrong: "B is not bored. The result is very important to B." }
+      - { text: "tired", why_wrong: "B does not talk about sleep or being tired." }
+    explanation: "\"Anxious\" means worried, often about something in the future, like news or a result."
+    words: [anxious, interview]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { line: "Tom wanted a new car, but it was too expensive. In the end, he decided to ___ the idea." }
+    options:
+      - { text: "give up", correct: true }
+      - { text: "give in", why_wrong: "\"Give in\" means to stop fighting and agree. We don't \"give in\" an idea." }
+      - { text: "give out", why_wrong: "\"Give out\" means to hand things to many people, like papers in a class." }
+      - { text: "give away", why_wrong: "\"Give away\" means to give something to someone for free." }
+      - { text: "give back", why_wrong: "\"Give back\" means to return something to its owner." }
+    explanation: "\"Give up\" means to stop trying to do something. Tom stops planning to buy the car."
+    words: [give-up, expensive]

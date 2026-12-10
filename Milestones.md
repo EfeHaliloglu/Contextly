@@ -316,14 +316,14 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 **Amaç:** Sorular YAML'dan denetlenerek veritabanına girer.
 
-- [ ] **M1.1** SQLAlchemy modelleri (11 tablo, §5'teki alan değişiklikleriyle)
-- [ ] **M1.2** İlk Alembic göçü. Soru başına tek doğru şık için kısmi benzersiz indeks
-- [ ] **M1.3** YAML içerik şeması (Pydantic modelleri)
-- [ ] **M1.4** `contextly content check`: Roadmap'teki 8 şık kuralı ve banka geneli denge raporu
-- [ ] **M1.5** Sade İngilizce denetçisi: P1–P6 kuralları (§2.3), `allowed_terms.txt`, `jargon.txt`
-- [ ] **M1.6** `contextly content import`: `slug` + `version` bazında güncelleyen, tekrar çalıştırılabilir yükleme
-- [ ] **M1.7** 2 örnek test (A2, B1; 8'er soru) ve 30 kelimelik `words.yaml` (basit İngilizce tanımlarla)
-- [ ] **M1.8** Denetçi birim testleri: bilerek bozulmuş örnek dosyalar (6 şık, iki doğru şık, 30 kelimelik açıklama cümlesi, açıklamasız "gerund") her biri doğru hatayı verir
+- [x] **M1.1** SQLAlchemy modelleri (11 tablo, §5'teki alan değişiklikleriyle)
+- [x] **M1.2** İlk Alembic göçü. Soru başına tek doğru şık için kısmi benzersiz indeks
+- [x] **M1.3** YAML içerik şeması (Pydantic modelleri)
+- [x] **M1.4** `contextly content check`: Roadmap'teki 8 şık kuralı ve banka geneli denge raporu
+- [x] **M1.5** Sade İngilizce denetçisi: P1–P6 kuralları (§2.3), `allowed_terms.txt`, `jargon.txt`
+- [x] **M1.6** `contextly content import`: `slug` + `version` bazında güncelleyen, tekrar çalıştırılabilir yükleme
+- [x] **M1.7** 2 örnek test (A2, B1; 8'er soru) ve 30 kelimelik `words.yaml` (basit İngilizce tanımlarla)
+- [x] **M1.8** Denetçi birim testleri: bilerek bozulmuş örnek dosyalar (6 şık, iki doğru şık, 30 kelimelik açıklama cümlesi, açıklamasız "gerund") her biri doğru hatayı verir
 
 **Kapı:** Örnek içerik denetimden geçer. İki kez yüklenince veri çoğalmaz. Bilerek 6 şıklı ya da ağır İngilizceyle yazılmış bir soru CI'ı kırmızıya çevirir.
 

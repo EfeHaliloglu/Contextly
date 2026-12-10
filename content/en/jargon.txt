@@ -1,0 +1,32 @@
+# Grammar terms that need a plain gloss in brackets right after them,
+# like: past perfect (had + past participle)
+subjunctive
+gerund
+infinitive
+participle
+past participle
+present participle
+conditional
+zero conditional
+first conditional
+second conditional
+third conditional
+past perfect
+present perfect
+future perfect
+continuous
+progressive
+modal
+modal verb
+auxiliary
+collocation
+preposition
+determiner
+countable
+uncountable
+passive
+passive voice
+relative clause
+clause
+comparative
+superlative

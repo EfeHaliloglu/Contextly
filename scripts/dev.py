@@ -22,16 +22,17 @@ def _start_database() -> None:
                        check=True)
 
 
-def _migrate() -> None:
-    if (BACKEND / "alembic.ini").exists():
-        subprocess.run(["uv", "run", "alembic", "upgrade", "head"], cwd=BACKEND, check=True)
+def _migrate_and_import() -> None:
+    subprocess.run(["uv", "run", "alembic", "upgrade", "head"], cwd=BACKEND, check=True)
+    # Safe to repeat: unchanged tests are skipped.
+    subprocess.run(["uv", "run", "contextly", "content", "import"], cwd=BACKEND, check=True)
 
 
 def main() -> None:
     if not (ROOT / ".env").exists():
         subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_secrets.py")], check=True)
     _start_database()
-    _migrate()
+    _migrate_and_import()
 
     pnpm = shutil.which("pnpm") or "pnpm"
     procs = [

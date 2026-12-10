@@ -49,6 +49,23 @@ into `.local/` (git-ignored) on first use. Nothing is installed system-wide.
 
 API docs are at <http://localhost:8000/docs> in development only.
 
+## Content
+
+Questions live in `content/en/<level>/*.yaml`, dictionary entries in `content/en/words.yaml`.
+
+```bash
+cd backend
+uv run contextly content check    # option rules + plain-English rules; CI runs this
+uv run contextly content import   # load into Postgres; safe to run again
+```
+
+Rules worth knowing before you write a question:
+
+- 5 options, exactly 1 correct, similar length; every wrong option has a `why_wrong`.
+- Feedback is plain English: short sentences, common words, target phrases in "double quotes",
+  grammar terms only with a gloss: `past perfect (had + past participle)`.
+- Changing a test that is already imported? Raise its `version`.
+
 ## Configuration
 
 All settings live in `.env` (never committed). `python scripts/generate_secrets.py` creates
