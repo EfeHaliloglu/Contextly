@@ -418,12 +418,14 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 **Amaç:** İlk 5 saniyede "vay" dedirten, ama 2.5 sn'nin altında yüklenen vitrin.
 
-- [ ] **M7.1** Hero: büyük Unbounded başlık (öneri: *"Words make sense in context."*). Arkada Threlte ile kelime parçacık alanı: aynı kelime ("run", "break", "turn") farklı cümlelerde farklı anlamlara bürünür. Hero LCP'den sonra yüklenir; önce statik poster görünür
-- [ ] **M7.2** Canlı demo soru: girişsiz, gerçek API (`/demo/question`), tam geri bildirim paneliyle
-- [ ] **M7.3** "How it works" üç adım (Test → Learn why → Lexicon remembers) ve kaydırmaya bağlı hafif sahne geçişleri
-- [ ] **M7.4** Sign up / Log in çağrıları. Uydurma istatistik yok
+- [x] **M7.1** Hero: büyük Unbounded başlık (öneri: *"Words make sense in context."*). Arkada Threlte ile kelime parçacık alanı: aynı kelime ("run", "break", "turn") farklı cümlelerde farklı anlamlara bürünür. Hero LCP'den sonra yüklenir; önce statik poster görünür (Uygulamada: kelime alanı Threlte yerine DOM/CSS ile yapıldı. Aynı fikir, ama WebGL'siz her tarayıcıda çalışıyor ve ilk JS bütçesini korumak için three.js yalnız M8'deki Constellation'a bırakıldı. Landing derleme anında önceden render ediliyor, CSS'i satır içinde.)
+- [x] **M7.2** Canlı demo soru: girişsiz, gerçek API (`/demo/question`), tam geri bildirim paneliyle
+- [x] **M7.3** "How it works" üç adım (Test → Learn why → Lexicon remembers) ve kaydırmaya bağlı hafif sahne geçişleri
+- [x] **M7.4** Sign up / Log in çağrıları. Uydurma istatistik yok
 
 **Kapı:** Lighthouse mobil: Performans ≥ 90, Erişilebilirlik ≥ 95. WebGL kapalı tarayıcıda sayfa eksiksiz çalışır.
+
+*Ölçüm (yerel, tek origin sunucu, Lighthouse 12 mobil): Performans 90–93, Erişilebilirlik 100, En iyi uygulamalar 100, SEO 100. WebGL'siz ve JS'siz çalışma e2e testlerinde.*
 
 ---
 

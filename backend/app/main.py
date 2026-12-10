@@ -12,6 +12,7 @@ from app.core.errors import install_error_handlers
 from app.core.middleware import (
     CSRFMiddleware,
     SecurityHeadersMiddleware,
+    StaticGZipMiddleware,
     build_csp,
     inline_script_hashes,
 )
@@ -29,17 +30,41 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     await get_engine().dispose()
 
 
+IMMUTABLE = "public, max-age=31536000, immutable"  # hashed file names under _app/immutable
+REVALIDATE = "no-cache"  # HTML and other files: always check for a new build
+
+
 def _mount_frontend(app: FastAPI, dist: Path) -> None:
-    """Serve the static SvelteKit build; unknown paths fall back to the SPA shell."""
+    """Serve the static SvelteKit build.
+
+    A file if it exists; a prerendered page (index.html, about.html, about/index.html)
+    if there is one; otherwise the SPA shell, which renders the route in the browser.
+    """
     shell = dist / SPA_SHELL
     dist_root = dist.resolve()
 
+    def _inside(candidate: Path) -> bool:
+        return candidate.is_file() and candidate.is_relative_to(dist_root)
+
     @app.get("/{path:path}", include_in_schema=False)
     async def spa(path: str) -> FileResponse:
-        candidate = (dist / path).resolve()
-        if path and candidate.is_file() and candidate.is_relative_to(dist_root):
-            return FileResponse(candidate)
-        return FileResponse(shell)
+        clean = path.strip("/")
+        options = [clean] if clean else []
+        options += [f"{clean}.html", f"{clean}/index.html"] if clean else ["index.html"]
+        for option in options:
+            candidate = (dist / option).resolve()
+            if _inside(candidate):
+                cache = IMMUTABLE if clean.startswith("_app/immutable/") else REVALIDATE
+                return FileResponse(candidate, headers={"Cache-Control": cache})
+        return FileResponse(shell, headers={"Cache-Control": REVALIDATE})
+
+
+def _page_script_hashes(dist: Path) -> list[str]:
+    """CSP hashes for the inline scripts of every HTML page (shell and prerendered pages)."""
+    hashes: set[str] = set()
+    for page in sorted(dist.rglob("*.html")):
+        hashes.update(inline_script_hashes(page.read_text("utf-8")))
+    return sorted(hashes)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -73,10 +98,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     script_hashes: list[str] = []
     shell = settings.frontend_dist / SPA_SHELL
     if shell.is_file():
-        script_hashes = inline_script_hashes(shell.read_text("utf-8"))
+        script_hashes = _page_script_hashes(settings.frontend_dist)
         _mount_frontend(app, settings.frontend_dist)
 
     # Added last = runs first: security headers wrap every response, CSRF errors included.
+    app.add_middleware(StaticGZipMiddleware)
     app.add_middleware(CSRFMiddleware, allowed_origins=settings.allowed_origins)
     app.add_middleware(
         SecurityHeadersMiddleware, csp=build_csp(script_hashes), hsts=settings.cookie_secure

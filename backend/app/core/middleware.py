@@ -8,6 +8,7 @@ from collections.abc import Iterable
 from http.cookies import SimpleCookie
 
 from starlette.datastructures import Headers, MutableHeaders
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.core.cookies import CSRF_COOKIE, CSRF_HEADER
@@ -124,3 +125,21 @@ class SecurityHeadersMiddleware:
             await send(message)
 
         await self.app(scope, receive, send_with_headers)
+
+
+class StaticGZipMiddleware:
+    """Gzip for the built frontend (HTML, JS, CSS), never for /api.
+
+    API bodies are left alone on purpose: compressing responses that mix secrets with
+    reflected input is how BREACH-style attacks work, and the JSON is small anyway.
+    """
+
+    def __init__(self, app: ASGIApp, minimum_size: int = 1024) -> None:
+        self.app = app
+        self.gzip = GZipMiddleware(app, minimum_size=minimum_size)
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and not scope["path"].startswith("/api/"):
+            await self.gzip(scope, receive, send)
+        else:
+            await self.app(scope, receive, send)

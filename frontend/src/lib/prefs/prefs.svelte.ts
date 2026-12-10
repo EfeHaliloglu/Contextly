@@ -11,13 +11,13 @@ const THEME_KEY = 'ctx-theme';
 const MOTION_KEY = 'ctx-motion';
 
 function read<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
-	if (typeof localStorage === 'undefined') return fallback;
+	if (typeof window === 'undefined') return fallback;
 	const value = localStorage.getItem(key);
 	return (allowed as readonly string[]).includes(value ?? '') ? (value as T) : fallback;
 }
 
 function media(query: string): MediaQueryList | null {
-	return typeof matchMedia === 'undefined' ? null : matchMedia(query);
+	return typeof window === 'undefined' ? null : matchMedia(query);
 }
 
 class Prefs {

@@ -73,6 +73,42 @@ export const copy = {
 		reduced: 'Reduced',
 		full: 'Full'
 	},
+	landing: {
+		eyebrow: 'English in context',
+		title: 'Words make sense in context.',
+		lead: 'Short tests built from real situations. When you miss, a clear, simple explanation. The words you miss go to your Lexicon, so you see them again before you forget.',
+		start: 'Start free',
+		try: 'Try a question',
+		hub: 'Open your Hub',
+		fieldLabel: 'One word, many meanings',
+		demoEyebrow: 'Try it now',
+		demoTitle: 'One question. No account needed.',
+		demoLead: 'Pick an answer. Right or wrong, you will see why.',
+		demoAnother: 'Try another question',
+		demoKeep: 'Make an account to keep the words you miss.',
+		demoError: 'The demo question could not load. Please try again in a moment.',
+		howEyebrow: 'How it works',
+		howTitle: 'Three steps, every day.',
+		steps: [
+			{
+				title: 'Test',
+				body: 'Answer short questions from scenes, chats, films and daily life. Five options, one fits.'
+			},
+			{
+				title: 'Learn why',
+				body: 'Every answer comes with a short, plain explanation: why yours does not fit, and why the right one does.'
+			},
+			{
+				title: 'Lexicon remembers',
+				body: 'The words you miss go to your Lexicon. They come back for review just before you would forget them.'
+			}
+		],
+		plainTitle: 'Explanations you can read on a tired evening.',
+		plainBody: 'Short sentences. Common words. Hard terms only with a short note in brackets. If you can read this page, you can read every explanation.',
+		ctaTitle: 'Start in context.',
+		ctaBody: 'Free, and it takes less than a minute.',
+		footer: 'Contextly · English in context'
+	},
 	nav: {
 		label: 'Main',
 		hub: 'Hub',

@@ -4,7 +4,7 @@
  * the access token runs out, so it can refresh 60 s before that.
  */
 
-import { ApiError, api } from '#lib/api/client.ts';
+import { ApiError, api, readCookie } from '#lib/api/client.ts';
 import { createRefresher, localExpiry, refreshDelay, type RefreshedSession } from './refresh.ts';
 
 export type User = {
@@ -39,14 +39,14 @@ class Session {
 	#loading: Promise<void> | null = null;
 	#refresher = createRefresher<User>({
 		post: () => api.post<SessionOut>('/auth/refresh'),
-		locks: typeof navigator !== 'undefined' && 'locks' in navigator ? navigator.locks : null,
-		storage: typeof localStorage !== 'undefined' ? localStorage : null,
+		locks: typeof window !== 'undefined' && 'locks' in navigator ? navigator.locks : null,
+		storage: typeof window !== 'undefined' ? localStorage : null,
 		now: () => Date.now()
 	});
 
 	constructor() {
 		api.setUnauthorizedHandler((since) => this.refresh(since));
-		if (typeof BroadcastChannel !== 'undefined') {
+		if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
 			this.#channel = new BroadcastChannel(CHANNEL);
 			this.#channel.onmessage = (event: MessageEvent<Message>) => this.#onMessage(event.data);
 		}
@@ -64,6 +64,12 @@ class Session {
 	/** Load the session once (first protected page). Later calls reuse the answer. */
 	ensure(): Promise<void> {
 		if (this.status !== 'unknown') return Promise.resolve();
+		// The CSRF cookie lives exactly as long as a session. No cookie: nobody is logged
+		// in here, so skip the requests (and the 401s in the console).
+		if (typeof document !== 'undefined' && readCookie('ctx_csrf') === null) {
+			this.status = 'anonymous';
+			return Promise.resolve();
+		}
 		this.#loading ??= this.load().finally(() => (this.#loading = null));
 		return this.#loading;
 	}

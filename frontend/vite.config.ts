@@ -11,9 +11,15 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			// SPA: every route falls back to 200.html, which FastAPI serves for unknown paths.
-			adapter: adapter({ fallback: '200.html', strict: true })
+			adapter: adapter({ fallback: '200.html', strict: true }),
+			// Prerendered pages (the landing) get their CSS inline: no render-blocking requests.
+			inlineStyleThreshold: 64 * 1024
 		})
 	],
+	build: {
+		// Never turn small fonts into data: URLs (the CSP only allows fonts from our origin).
+		assetsInlineLimit: 0
+	},
 	server: {
 		port: 5173,
 		strictPort: true,

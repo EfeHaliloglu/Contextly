@@ -72,8 +72,17 @@ void main() {
 		return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null;
 	}
 
+	// Start after the page is interactive: compiling the shader blocks the main thread.
+	let ready = $state(false);
 	$effect(() => {
-		if (!canvas) return;
+		const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 200));
+		const cancel = window.cancelIdleCallback ?? clearTimeout;
+		const handle = idle(() => (ready = true), { timeout: 2500 });
+		return () => cancel(handle);
+	});
+
+	$effect(() => {
+		if (!canvas || !ready) return;
 		const gl = canvas.getContext('webgl2', { premultipliedAlpha: true, antialias: false });
 		const vs = gl && compile(gl, gl.VERTEX_SHADER, VERTEX);
 		const fs = gl && compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);

@@ -19,12 +19,15 @@
 		feedback,
 		chosenText,
 		last = false,
+		nextLabel,
 		onnext,
 		onadd
 	}: {
 		feedback: Feedback;
 		chosenText: string;
 		last?: boolean;
+		/** Overrides "Next question" / "See results". */
+		nextLabel?: string;
 		onnext?: () => void;
 		onadd?: (word: Word) => void;
 	} = $props();
@@ -93,10 +96,10 @@
 	{#if onnext}
 		<div class="next" in:fly={step(6)}>
 			<Button size="lg" onclick={onnext}>
-				{last ? copy.feedback.finish : copy.feedback.next}
+				{nextLabel ?? (last ? copy.feedback.finish : copy.feedback.next)}
 				<ArrowRight weight="bold" aria-hidden="true" />
 			</Button>
-			<span class="mono hint" aria-hidden="true">{copy.feedback.enterHint} ↵</span>
+			{#if !nextLabel}<span class="mono hint" aria-hidden="true">{copy.feedback.enterHint} ↵</span>{/if}
 		</div>
 	{/if}
 </section>
