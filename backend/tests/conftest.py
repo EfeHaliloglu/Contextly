@@ -20,11 +20,21 @@ from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engin
 from app.main import create_app  # noqa: E402
 from tests.db import reset_schema, session_for, truncate_all  # noqa: E402
 
+ORIGIN = "http://localhost:5173"
+
+
+def make_client(app: object | None = None) -> AsyncClient:
+    """A browser-like client: sends our Origin and keeps cookies."""
+    return AsyncClient(
+        transport=ASGITransport(app=app or create_app()),  # type: ignore[arg-type]
+        base_url="http://testserver",
+        headers={"origin": ORIGIN},
+    )
+
 
 @pytest.fixture
 async def client() -> AsyncIterator[AsyncClient]:
-    app = create_app()
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://testserver") as c:
+    async with make_client() as c:
         yield c
 
 

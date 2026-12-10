@@ -73,6 +73,17 @@ it from `.env.example` and fills `JWT_ACCESS_SECRET` / `JWT_REFRESH_SECRET`; it 
 overwrites an existing secret. The API refuses to start if a secret is missing or shorter
 than 32 bytes.
 
+## Security model (short)
+
+- Login gives two JWTs in HttpOnly cookies: access (10 min, `Path=/api`) and refresh
+  (`Path=/api/v1/auth`, ends 7 days after login, never extended). Each refresh token works
+  once; a reused one logs out the whole chain.
+- Every POST/PUT/PATCH/DELETE under `/api` must send our `Origin` and echo the `ctx_csrf`
+  cookie in `X-CSRF-Token` (login/register: Origin only).
+- 5 failed logins per IP + email in 15 minutes return 429. Errors always look like
+  `{"error": {"code": "...", "message": "..."}}`.
+- Strict CSP (own origin only; the SPA's inline bootstrap script is allowed by hash).
+
 ## Project layout
 
 ```text

@@ -47,6 +47,11 @@ class Settings(BaseSettings):
         return value
 
     @property
+    def allowed_origins(self) -> list[str]:
+        """APP_ORIGIN may list several origins, separated by commas."""
+        return [o.strip().rstrip("/") for o in self.app_origin.split(",") if o.strip()]
+
+    @property
     def is_development(self) -> bool:
         return self.app_env == "development"
 

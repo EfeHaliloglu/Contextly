@@ -8,8 +8,16 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 
 from app.core.config import Settings, get_settings
+from app.core.errors import install_error_handlers
+from app.core.middleware import (
+    CSRFMiddleware,
+    SecurityHeadersMiddleware,
+    build_csp,
+    inline_script_hashes,
+)
 from app.db.session import get_engine
-from app.routers import health
+from app.routers import auth, health
+from app.services.rate_limit import LoginLimiter
 
 API_PREFIX = "/api/v1"
 SPA_SHELL = "200.html"  # adapter-static fallback page
@@ -28,8 +36,6 @@ def _mount_frontend(app: FastAPI, dist: Path) -> None:
 
     @app.get("/{path:path}", include_in_schema=False)
     async def spa(path: str) -> FileResponse:
-        if path.startswith("api/"):
-            raise HTTPException(status_code=404)
         candidate = (dist / path).resolve()
         if path and candidate.is_file() and candidate.is_relative_to(dist_root):
             return FileResponse(candidate)
@@ -47,10 +53,32 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         redoc_url=None,
         openapi_url="/openapi.json" if docs else None,
     )
-    app.include_router(health.router, prefix=API_PREFIX)
+    app.state.settings = settings
+    app.state.login_limiter = LoginLimiter()
+    install_error_handlers(app)
 
-    if (settings.frontend_dist / SPA_SHELL).is_file():
+    app.include_router(health.router, prefix=API_PREFIX)
+    app.include_router(auth.router, prefix=API_PREFIX)
+
+    @app.api_route(
+        "/api/{path:path}",
+        methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+        include_in_schema=False,
+    )
+    async def api_not_found(path: str) -> None:
+        raise HTTPException(status_code=404)
+
+    script_hashes: list[str] = []
+    shell = settings.frontend_dist / SPA_SHELL
+    if shell.is_file():
+        script_hashes = inline_script_hashes(shell.read_text("utf-8"))
         _mount_frontend(app, settings.frontend_dist)
+
+    # Added last = runs first: security headers wrap every response, CSRF errors included.
+    app.add_middleware(CSRFMiddleware, allowed_origins=settings.allowed_origins)
+    app.add_middleware(
+        SecurityHeadersMiddleware, csp=build_csp(script_hashes), hsts=settings.cookie_secure
+    )
     return app
 
 

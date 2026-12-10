@@ -333,14 +333,14 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 **Amaç:** Roadmap'teki çerez tabanlı JWT tasarımı eksiksiz çalışır.
 
-- [ ] **M2.1** `register`, `login`, `refresh`, `logout`, `logout-all`, `session` uç noktaları
-- [ ] **M2.2** Çerez yardımcıları (`ctx_access`, `ctx_refresh`, `ctx_csrf`). Bütün süreler `.env`'den okunur
-- [ ] **M2.3** Yenileme rotasyonu, mutlak 7 gün sınırı, çalıntı tespiti (zincir iptali)
-- [ ] **M2.4** CSRF ara katmanı: çift gönderim + `Origin` kontrolü
-- [ ] **M2.5** Giriş deneme sınırı (IP + e-posta için 15 dakikada 5 deneme, tek süreçte bellek içi). Tek tip hata mesajı: "Email or password is incorrect." Bilinmeyen e-postada sahte hash doğrulaması
-- [ ] **M2.6** Güvenlik başlıkları: CSP (yalnızca kendi köken; fontlar ve 3B kodu da gömülü), `Referrer-Policy`, `X-Content-Type-Options`, `frame-ancestors 'none'`
-- [ ] **M2.7** Tek biçimli hata gövdesi: `{"error": {"code": "...", "message": "..."}}`. Bütün mesajlar İngilizce
-- [ ] **M2.8** time-machine testleri: 10. dakikadan sonra erişim reddi, 7. günden sonra yenileme reddi, kullanılmış token ile zincir iptali
+- [x] **M2.1** `register`, `login`, `refresh`, `logout`, `logout-all`, `session` uç noktaları
+- [x] **M2.2** Çerez yardımcıları (`ctx_access`, `ctx_refresh`, `ctx_csrf`). Bütün süreler `.env`'den okunur
+- [x] **M2.3** Yenileme rotasyonu, mutlak 7 gün sınırı, çalıntı tespiti (zincir iptali)
+- [x] **M2.4** CSRF ara katmanı: çift gönderim + `Origin` kontrolü
+- [x] **M2.5** Giriş deneme sınırı (IP + e-posta için 15 dakikada 5 deneme, tek süreçte bellek içi). Tek tip hata mesajı: "Email or password is incorrect." Bilinmeyen e-postada sahte hash doğrulaması
+- [x] **M2.6** Güvenlik başlıkları: CSP (yalnızca kendi köken; fontlar ve 3B kodu da gömülü), `Referrer-Policy`, `X-Content-Type-Options`, `frame-ancestors 'none'`
+- [x] **M2.7** Tek biçimli hata gövdesi: `{"error": {"code": "...", "message": "..."}}`. Bütün mesajlar İngilizce
+- [x] **M2.8** time-machine testleri: 10. dakikadan sonra erişim reddi, 7. günden sonra yenileme reddi, kullanılmış token ile zincir iptali
 
 **Kapı:** Üç zaman senaryosu dahil auth test paketi yeşildir.
 
