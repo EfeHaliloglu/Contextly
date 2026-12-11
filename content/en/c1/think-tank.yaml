@@ -1,0 +1,149 @@
+slug: c1-think-tank
+lang: en
+level: C1
+version: 1
+title: Think Tank
+theme: Policy & society
+description: Plans that backfire, reports nobody reads and promises a dime a dozen. Ten questions from the world of policy.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Will the new tax actually work?" }
+      - { speaker: B, line: "Hard to say. It could easily ___ and hurt the very people it's meant to help." }
+    options:
+      - { text: "backfire", correct: true }
+      - { text: "backtrack", why_wrong: "\"Backtrack\" means to change what you said before." }
+      - { text: "backdate", why_wrong: "\"Backdate\" means to put an earlier date on a paper." }
+      - { text: "backslide", why_wrong: "\"Backslide\" means to go back to bad habits." }
+      - { text: "backfill", why_wrong: "\"Backfill\" means to fill a hole again, or to fill an empty job." }
+    explanation: "\"Backfire\" means to have the opposite result to the one you wanted. The tax could hurt poor people."
+    words: [backfire]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "What's the main problem with the plan?" }
+      - { speaker: B, line: "It treats the symptoms, not the root ___." }
+    options:
+      - { text: "cause", correct: true }
+      - { text: "cost", why_wrong: "\"Root cost\" is not a phrase." }
+      - { text: "case", why_wrong: "\"Root case\" is not a phrase." }
+      - { text: "course", why_wrong: "A \"course\" is a set of lessons, or a direction." }
+      - { text: "curse", why_wrong: "A \"curse\" is a wish that something bad will happen." }
+    explanation: "The \"root cause\" is the main reason a problem exists. The plan deals with the effects, not the reason."
+    words: [root-cause]
+
+  - key: q3
+    kind: scene
+    scene: A glass-walled meeting room. Policy experts study a graph that climbs sharply to the right.
+    context:
+      - { speaker: Analyst, line: "If we don't act now, the housing crisis will only ___." }
+    options:
+      - { text: "escalate", correct: true }
+      - { text: "evaluate", why_wrong: "\"Evaluate\" means to judge how good something is." }
+      - { text: "eliminate", why_wrong: "\"Eliminate\" means to remove something completely. That is the opposite." }
+      - { text: "educate", why_wrong: "\"Educate\" means to teach." }
+      - { text: "emigrate", why_wrong: "\"Emigrate\" means to leave your country to live in another." }
+    explanation: "\"Escalate\" means to become bigger or more serious. The crisis will grow without action."
+    words: [escalate]
+
+  - key: q4
+    kind: scene
+    scene: A late-night meeting. Coffee cups everywhere. The director taps a report as thick as a phone book.
+    context:
+      - { speaker: Director, line: "Nobody will read this. Give me the ___ version: one page." }
+    options:
+      - { text: "condensed", correct: true }
+      - { text: "consented", why_wrong: "\"Consented\" means agreed to something." }
+      - { text: "confessed", why_wrong: "\"Confessed\" means admitted doing something wrong." }
+      - { text: "conducted", why_wrong: "\"Conducted\" means organised, or led a group of musicians." }
+      - { text: "contested", why_wrong: "\"Contested\" means argued about, or competed for." }
+    explanation: "A \"condensed\" version is shorter but keeps the main points. The director wants one page."
+    words: [condense]
+
+  - key: q5
+    kind: grammar
+    prompt: "Little ___ they know that the plan would fail within a year."
+    options:
+      - { text: "did", correct: true }
+      - { text: "had", why_wrong: "\"Little had they know\" is not correct. The pattern is \"Little did they know\"." }
+      - { text: "was", why_wrong: "\"Was\" doesn't go with \"they\" or with \"know\"." }
+      - { text: "were", why_wrong: "\"Were they know\" is not correct." }
+      - { text: "does", why_wrong: "\"Does\" is for now and for one person. We need \"did\"." }
+    explanation: "When \"Little\" starts a sentence, \"did\" comes before \"they\": \"Little did they know\". It means they had no idea."
+    grammar_tag: inversion-little
+    words: [little-did]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "The number of people living alone have risen sharply over the last decade." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "have risen", correct: true }
+      - { text: "The number", why_wrong: "\"The number\" is correct. It is what the sentence is about." }
+      - { text: "living alone", why_wrong: "\"Living alone\" is correct." }
+      - { text: "sharply over", why_wrong: "\"Sharply over\" is correct." }
+      - { text: "the last decade", why_wrong: "\"Over the last decade\" is correct." }
+    explanation: "The verb goes with \"the number\", which is one thing. So we need \"has risen\", not \"have risen\"."
+    grammar_tag: subject-verb-agreement
+    words: [decade]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Does the report support the policy?" }
+      - { speaker: B, line: "It's very nuanced. It doesn't say the policy is all good or all bad." }
+    prompt: "What does \"nuanced\" mean here?"
+    options:
+      - { text: "showing fine differences", correct: true }
+      - { text: "full of simple slogans", why_wrong: "B says the report avoids simple answers." }
+      - { text: "not well researched", why_wrong: "B doesn't say the research is weak." }
+      - { text: "written very quickly", why_wrong: "B doesn't talk about how fast it was written." }
+      - { text: "aimed at children", why_wrong: "B doesn't talk about who the report is for." }
+    explanation: "\"Nuanced\" means showing small but important differences. The report sees both good and bad sides."
+    words: [nuanced]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Will the scheme solve the problem?" }
+      - { speaker: B, line: "Critics say it's a mere stopgap. It won't fix anything in the long term." }
+    prompt: "What does \"stopgap\" mean here?"
+    options:
+      - { text: "a short-term fix", correct: true }
+      - { text: "a total failure", why_wrong: "A \"stopgap\" does help, but only for a short time." }
+      - { text: "a costly mistake", why_wrong: "B doesn't talk about the cost." }
+      - { text: "a clever trick", why_wrong: "B doesn't say anyone is being fooled." }
+      - { text: "a final answer", why_wrong: "B says it won't fix anything in the long term, so it isn't final." }
+    explanation: "A \"stopgap\" is something you use for a short time until you find a real answer."
+    words: [stopgap]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Should we announce the policy before we've tested it?" }
+      - { speaker: B, line: "No. Let's not put the cart before the ___." }
+    options:
+      - { text: "horse", correct: true }
+      - { text: "house", why_wrong: "\"The cart before the house\" is not the phrase." }
+      - { text: "horn", why_wrong: "\"The cart before the horn\" is not the phrase." }
+      - { text: "hound", why_wrong: "\"The cart before the hound\" is not the phrase." }
+      - { text: "hedge", why_wrong: "\"The cart before the hedge\" is not the phrase." }
+    explanation: "\"Put the cart before the horse\" means to do things in the wrong order. They should test the policy first."
+    words: [cart-before-the-horse]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "The minister promised more money for schools." }
+      - { speaker: B, line: "I'll believe it when I see it. Promises like that are a ___ a dozen." }
+    options:
+      - { text: "dime", correct: true }
+      - { text: "dice", why_wrong: "\"Dice a dozen\" is not the phrase." }
+      - { text: "dove", why_wrong: "\"Dove a dozen\" is not the phrase." }
+      - { text: "deal", why_wrong: "\"Deal a dozen\" is not the phrase." }
+      - { text: "duck", why_wrong: "\"Duck a dozen\" is not the phrase." }
+    explanation: "\"A dime a dozen\" means very common and so not worth much. B has heard many promises like this."
+    words: [dime-a-dozen]

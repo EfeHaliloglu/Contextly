@@ -1,0 +1,149 @@
+slug: b2-food-critic
+lang: en
+level: B2
+version: 1
+title: Food Critic
+theme: Food & restaurants
+description: Slow service, bland soup and a dessert worth the trip. The sharp language of people who judge food.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "How was the new Italian place?" }
+      - { speaker: B, line: "The pasta was great, but the service was painfully ___. We waited an hour." }
+    options:
+      - { text: "slow", correct: true }
+      - { text: "low", why_wrong: "We don't say service is \"low\". B waited an hour, so it was slow." }
+      - { text: "long", why_wrong: "A meal can be long, but we say the service was \"slow\"." }
+      - { text: "cold", why_wrong: "Food can be cold, but B is talking about waiting." }
+      - { text: "late", why_wrong: "A person can be late. For service, we say \"slow\"." }
+    explanation: "\"Slow\" service means the staff take a long time. \"Painfully\" makes it stronger: it was very slow."
+    words: [painfully]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Do you want to share a dessert?" }
+      - { speaker: B, line: "I couldn't eat another ___. I'm absolutely stuffed." }
+    options:
+      - { text: "bite", correct: true }
+      - { text: "bit", why_wrong: "\"A bit\" means a small amount, but we say \"another bite\" for food." }
+      - { text: "byte", why_wrong: "A \"byte\" is a unit of computer data. It sounds the same as \"bite\"." }
+      - { text: "bait", why_wrong: "\"Bait\" is food you use to catch fish." }
+      - { text: "bike", why_wrong: "A \"bike\" is something you ride." }
+    explanation: "A \"bite\" is the food you put in your mouth at one time. \"Stuffed\" means very full."
+    words: [stuffed]
+
+  - key: q3
+    kind: scene
+    scene: A fine-dining restaurant. A food critic tastes the soup, frowns and reaches for the salt.
+    context:
+      - { speaker: Critic, line: "The soup was ___ and needed far more seasoning." }
+    options:
+      - { text: "bland", correct: true }
+      - { text: "blind", why_wrong: "\"Blind\" means not able to see." }
+      - { text: "blend", why_wrong: "\"Blend\" is a verb that means to mix things together." }
+      - { text: "brand", why_wrong: "A \"brand\" is the name of a company's products." }
+      - { text: "bold", why_wrong: "A \"bold\" taste is strong. The critic wants more taste, so it was the opposite." }
+    explanation: "\"Bland\" food has very little taste. The critic reaches for the salt to give it more flavour."
+    words: [bland]
+
+  - key: q4
+    kind: scene
+    scene: A busy street food market. A chef flips noodles in a giant pan while flames leap up.
+    context:
+      - { speaker: Chef, line: "Everything is cooked to ___, right in front of you." }
+    options:
+      - { text: "order", correct: true }
+      - { text: "odour", why_wrong: "An \"odour\" is a smell, often a bad one." }
+      - { text: "offer", why_wrong: "We say \"on offer\", which means for sale." }
+      - { text: "other", why_wrong: "\"Cooked to other\" is not a phrase." }
+      - { text: "outer", why_wrong: "\"Outer\" means on the outside." }
+    explanation: "\"Cooked to order\" means made fresh when a customer asks for it. Nothing is cooked before."
+    words: [to-order]
+
+  - key: q5
+    kind: grammar
+    prompt: "Hardly ___ we sat down when the waiter brought the bill."
+    options:
+      - { text: "had", correct: true }
+      - { text: "did", why_wrong: "\"Hardly did we sat\" is not correct. The pattern is \"Hardly had we sat\"." }
+      - { text: "have", why_wrong: "The story is in the past, so we need \"had\"." }
+      - { text: "were", why_wrong: "\"Hardly were we sat\" is not the pattern here." }
+      - { text: "was", why_wrong: "\"Was\" doesn't go with \"we\", and the pattern needs \"had\"." }
+    explanation: "\"Hardly had we... when\" means one thing happened right after another. When \"Hardly\" starts the sentence, \"had\" comes before \"we\"."
+    grammar_tag: inversion-hardly
+    words: [hardly]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "If I would have known the place was so expensive, I wouldn't have gone." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "would have known", correct: true }
+      - { text: "known the place", why_wrong: "\"Known the place\" is fine. The problem is the word before it." }
+      - { text: "the place was", why_wrong: "\"The place was\" is correct." }
+      - { text: "was so expensive", why_wrong: "\"Was so expensive\" is correct." }
+      - { text: "wouldn't have gone", why_wrong: "\"Wouldn't have gone\" is correct. This part can use \"would\"." }
+    explanation: "In the \"if\" part about the past, we use \"had\" + past form: \"If I had known\". We don't use \"would\" in that part."
+    grammar_tag: third-conditional-if
+    words: [if-i-had-known]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Was the dessert as good as people say?" }
+      - { speaker: B, line: "Better. It was exquisite. Every bite was a small surprise." }
+    prompt: "What does \"exquisite\" mean here?"
+    options:
+      - { text: "extremely fine", correct: true }
+      - { text: "rather plain", why_wrong: "B says it was better than people say, so it wasn't plain." }
+      - { text: "far too sweet", why_wrong: "B loved it. B doesn't say it was too sweet." }
+      - { text: "slightly burnt", why_wrong: "B loved it, so it wasn't burnt." }
+      - { text: "badly made", why_wrong: "B says it was very good." }
+    explanation: "\"Exquisite\" means extremely beautiful or fine. B thinks the dessert was perfect."
+    words: [exquisite]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is there anything you don't eat?" }
+      - { speaker: B, line: "Not really. I'm not a fussy eater. I'll try anything once." }
+    prompt: "What does \"fussy\" mean here?"
+    options:
+      - { text: "hard to please", correct: true }
+      - { text: "very hungry", why_wrong: "B talks about what food B likes, not how hungry B is." }
+      - { text: "always late", why_wrong: "B doesn't talk about time." }
+      - { text: "quite slow", why_wrong: "B doesn't talk about speed." }
+      - { text: "very messy", why_wrong: "B doesn't talk about being messy." }
+    explanation: "A \"fussy eater\" only likes a few foods. B is the opposite and will try anything."
+    words: [fussy]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Was the food worth the price?" }
+      - { speaker: B, line: "Honestly, it was nothing to write ___ about." }
+    options:
+      - { text: "home", correct: true }
+      - { text: "back", why_wrong: "\"Write back\" means to reply to a letter. It isn't the phrase here." }
+      - { text: "down", why_wrong: "\"Write down\" means to make a note." }
+      - { text: "away", why_wrong: "\"Write away\" is not the phrase." }
+      - { text: "off", why_wrong: "\"Write off\" means to decide something has no value. It isn't the phrase here." }
+    explanation: "\"Nothing to write home about\" means only OK and not special. The food was not worth the price."
+    words: [nothing-to-write-home-about]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "Shall we try the snail soup?" }
+      - { speaker: B, line: "No thanks. It's not really my cup of ___." }
+    options:
+      - { text: "tea", correct: true }
+      - { text: "milk", why_wrong: "\"My cup of milk\" is not the phrase." }
+      - { text: "soup", why_wrong: "\"My cup of soup\" is not the phrase." }
+      - { text: "wine", why_wrong: "\"My cup of wine\" is not the phrase." }
+      - { text: "cake", why_wrong: "\"My cup of cake\" is not the phrase." }
+    explanation: "\"Not my cup of tea\" means not something I like. B doesn't want to try the soup."
+    words: [cup-of-tea]

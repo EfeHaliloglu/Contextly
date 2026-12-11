@@ -7,8 +7,9 @@ from app.core.paths import CONTENT_DIR
 from app.models.enums import Level
 from app.services import placement
 
-TESTS_PER_LEVEL = 12
-QUESTIONS_PER_LEVEL = 100
+# A1 and A2 have 12 tests and 100 questions; B1 to C1 have 4 more tests of 10.
+TESTS_PER_LEVEL = {Level.A1: 12, Level.A2: 12, Level.B1: 16, Level.B2: 16, Level.C1: 16}
+QUESTIONS_PER_LEVEL = {Level.A1: 100, Level.A2: 100, Level.B1: 140, Level.B2: 140, Level.C1: 140}
 # Short tests have 8 questions; long tests have 10, two of each kind.
 MIX = {
     8: {"scene": 2, "daily": 2, "grammar": 2, "vocab": 1, "idiom": 1},
@@ -21,15 +22,15 @@ def test_the_bank_is_clean() -> None:
     assert [str(i) for i in result.issues] == []
 
 
-def test_every_level_has_twelve_tests_and_a_hundred_questions() -> None:
+def test_every_level_has_the_planned_number_of_tests_and_questions() -> None:
     bank = check_bank(CONTENT_DIR).bank
     per_level = Counter(t.level for t in bank.tests.values())
-    assert per_level == dict.fromkeys(Level, TESTS_PER_LEVEL)
+    assert per_level == TESTS_PER_LEVEL
     questions = Counter()
     for t in bank.tests.values():
         assert len(t.questions) in MIX, t.slug
         questions[t.level] += len(t.questions)
-    assert questions == dict.fromkeys(Level, QUESTIONS_PER_LEVEL)
+    assert questions == QUESTIONS_PER_LEVEL
 
 
 def test_every_test_has_the_planned_mix_of_kinds() -> None:

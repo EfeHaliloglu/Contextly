@@ -1,0 +1,147 @@
+slug: c1-podcast-studio
+lang: en
+level: C1
+version: 1
+title: Podcast Studio
+theme: Media & interviews
+description: Guests who wander off topic, falling numbers and a host who never lets up. Ten questions from behind the microphone.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "How do you prepare for an interview?" }
+      - { speaker: B, line: "I do my research, but I try not to ___ the conversation too much." }
+    options:
+      - { text: "script", correct: true }
+      - { text: "scrape", why_wrong: "\"Scrape\" means to rub something with a sharp edge." }
+      - { text: "scribble", why_wrong: "\"Scribble\" means to write fast and badly." }
+      - { text: "scroll", why_wrong: "\"Scroll\" means to move text up or down on a screen." }
+      - { text: "screen", why_wrong: "\"Screen\" means to check people or things before you accept them." }
+    explanation: "To \"script\" a talk means to write down every word before. B wants the talk to feel natural."
+    words: [script]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Why did you cut that part of the episode?" }
+      - { speaker: B, line: "The guest went off on a ___ about his cat. It had nothing to do with the topic." }
+    options:
+      - { text: "tangent", correct: true }
+      - { text: "tantrum", why_wrong: "A \"tantrum\" is a sudden fit of anger, like a child's. We \"throw\" one." }
+      - { text: "tangle", why_wrong: "A \"tangle\" is a mess of string or hair." }
+      - { text: "tango", why_wrong: "The \"tango\" is a dance." }
+      - { text: "target", why_wrong: "A \"target\" is something you aim at." }
+    explanation: "\"Go off on a tangent\" means to start talking about something else. The guest left the main topic."
+    words: [go-off-on-a-tangent]
+
+  - key: q3
+    kind: scene
+    scene: A small recording studio lined with foam panels. A host leans towards the microphone and smiles.
+    context:
+      - { speaker: Host, line: "Today's guest needs no ___. Please welcome Dr Amara Osei." }
+    options:
+      - { text: "introduction", correct: true }
+      - { text: "induction", why_wrong: "An \"induction\" is training for someone who has started a new job." }
+      - { text: "instruction", why_wrong: "An \"instruction\" tells you how to do something." }
+      - { text: "interruption", why_wrong: "An \"interruption\" stops someone while they are speaking." }
+      - { text: "intervention", why_wrong: "An \"intervention\" is an action to change or stop something." }
+    explanation: "\"Needs no introduction\" means the person is so famous that most people know who they are."
+    words: [needs-no-introduction]
+
+  - key: q4
+    kind: scene
+    scene: Late at night, a podcast producer stares at a chart of listener numbers falling off a cliff.
+    context:
+      - { speaker: Producer, line: "Our numbers have ___ since we changed the format." }
+    options:
+      - { text: "plummeted", correct: true }
+      - { text: "plundered", why_wrong: "\"Plundered\" means stole things by force." }
+      - { text: "plumbed", why_wrong: "\"Plumbed\" means fitted water pipes." }
+      - { text: "plastered", why_wrong: "\"Plastered\" means covered a wall with a smooth layer." }
+      - { text: "pummelled", why_wrong: "\"Pummelled\" means hit many times." }
+    explanation: "\"Plummet\" means to fall very fast and very far. Far fewer people listen now."
+    words: [plummet]
+
+  - key: q5
+    kind: grammar
+    prompt: "The interview, ___ in a single take, went viral overnight."
+    options:
+      - { text: "recorded", correct: true }
+      - { text: "recording", why_wrong: "\"Recording\" would mean the interview did the recording." }
+      - { text: "was recorded", why_wrong: "\"Was recorded\" would need \"which\" before it: \"which was recorded\"." }
+      - { text: "to record", why_wrong: "\"To record\" shows a plan or purpose. The recording already happened." }
+      - { text: "recorder", why_wrong: "A \"recorder\" is a machine, or a person who records." }
+    explanation: "\"Recorded in a single take\" means \"which was recorded\". We can drop \"which was\" and keep the past form."
+    grammar_tag: reduced-relative
+    words: [single-take]
+
+  - key: q6
+    kind: grammar
+    prompt: "She's the kind of host ___ guests feel completely at ease."
+    options:
+      - { text: "with whom", correct: true }
+      - { text: "around whom", why_wrong: "We feel at ease \"with\" someone, not \"around whom\" here." }
+      - { text: "with which", why_wrong: "\"Which\" is for things. A host is a person." }
+      - { text: "for whom", why_wrong: "We don't feel at ease \"for\" someone." }
+      - { text: "with who", why_wrong: "After words like \"with\", formal English uses \"whom\"." }
+    explanation: "Guests feel at ease \"with\" her, so we say \"with whom\". \"Whom\" is the formal word after words like \"with\"."
+    grammar_tag: preposition-whom
+    words: [at-ease]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did the minister answer your questions?" }
+      - { speaker: B, line: "Not really. He was so evasive. He never told us what he really thought." }
+    prompt: "What does \"evasive\" mean here?"
+    options:
+      - { text: "avoiding direct answers", correct: true }
+      - { text: "full of funny stories", why_wrong: "B doesn't talk about jokes or stories." }
+      - { text: "shouted in anger", why_wrong: "B doesn't say he was angry." }
+      - { text: "very short and rude", why_wrong: "B says he hid his views, not that he was rude." }
+      - { text: "honest and detailed", why_wrong: "He never said what he thought, so he wasn't honest." }
+    explanation: "\"Evasive\" means trying not to give a clear answer. The minister hid what he really thought."
+    words: [evasive]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "How did listeners react to last week's episode?" }
+      - { speaker: B, line: "It sparked a lot of debate. Our inbox was flooded with emails." }
+    prompt: "What does \"sparked\" mean here?"
+    options:
+      - { text: "caused suddenly", correct: true }
+      - { text: "ended quietly", why_wrong: "B says lots of people wrote in, so it didn't end." }
+      - { text: "stopped fully", why_wrong: "The debate started. It didn't stop." }
+      - { text: "avoided carefully", why_wrong: "The show started a debate. It did not avoid one." }
+      - { text: "hidden completely", why_wrong: "Lots of emails show that many people talked about it." }
+    explanation: "To \"spark\" a debate means to start it suddenly. Many people wrote in after the show."
+    words: [spark]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Should I ask him about the scandal?" }
+      - { speaker: B, line: "Yes, and don't beat around the ___. Ask him directly." }
+    options:
+      - { text: "bush", correct: true }
+      - { text: "bench", why_wrong: "\"Beat around the bench\" is not the phrase." }
+      - { text: "bend", why_wrong: "\"Beat around the bend\" is not the phrase." }
+      - { text: "brush", why_wrong: "\"Beat around the brush\" is not the phrase." }
+      - { text: "barn", why_wrong: "\"Beat around the barn\" is not the phrase." }
+    explanation: "\"Beat around the bush\" means to avoid saying what you mean. B wants a direct question."
+    words: [beat-around-the-bush]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "Was the interview hard?" }
+      - { speaker: B, line: "Very. He kept me on my ___ the whole time. I never knew what he'd say next." }
+    options:
+      - { text: "toes", correct: true }
+      - { text: "heels", why_wrong: "\"On my heels\" means close behind me. It isn't the phrase here." }
+      - { text: "knees", why_wrong: "\"On my knees\" means resting on your knees, or very tired." }
+      - { text: "feet", why_wrong: "\"On my feet\" means standing, or well again after an illness." }
+      - { text: "hands", why_wrong: "\"On my hands\" means I have to deal with it, as in \"time on my hands\"." }
+    explanation: "\"Keep someone on their toes\" means to make them stay alert and ready. B had to think fast."
+    words: [on-your-toes]

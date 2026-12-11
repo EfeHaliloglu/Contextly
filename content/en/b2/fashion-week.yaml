@@ -1,0 +1,147 @@
+slug: b2-fashion-week
+lang: en
+level: B2
+version: 1
+title: Fashion Week
+theme: Fashion
+description: Backstage panic, bold outfits and jeans that keep coming back. Ten questions from the world of style.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Do these trousers go ___ this shirt?" }
+      - { speaker: B, line: "Not really. Try the black ones." }
+    options:
+      - { text: "with", correct: true }
+      - { text: "onto", why_wrong: "\"Go onto\" means to move to the next thing." }
+      - { text: "into", why_wrong: "\"Go into\" means to enter a place." }
+      - { text: "upon", why_wrong: "\"Go upon\" is not used here." }
+      - { text: "from", why_wrong: "\"Go from\" means to leave one place for another." }
+    explanation: "\"Go with\" means to look good together. B thinks the black trousers look better with the shirt."
+    words: [go-with]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Are wide jeans really back in fashion?" }
+      - { speaker: B, line: "Apparently. Everything old comes ___ again sooner or later." }
+    options:
+      - { text: "back", correct: true }
+      - { text: "down", why_wrong: "\"Come down\" means to fall, or to get lower." }
+      - { text: "over", why_wrong: "\"Come over\" means to visit someone's home." }
+      - { text: "away", why_wrong: "\"Come away\" means to leave a place." }
+      - { text: "apart", why_wrong: "\"Come apart\" means to break into pieces." }
+    explanation: "\"Come back\" here means to become popular again. Old styles return after some years."
+    words: [come-back]
+
+  - key: q3
+    kind: scene
+    scene: Backstage at a fashion show. Models rush past racks of clothes. A designer shouts above the music.
+    context:
+      - { speaker: Designer, line: "Five minutes to go. Make sure every ___ is ironed." }
+    options:
+      - { text: "garment", correct: true }
+      - { text: "gourmet", why_wrong: "A \"gourmet\" is a person who knows a lot about good food." }
+      - { text: "argument", why_wrong: "An \"argument\" is an angry talk between people." }
+      - { text: "element", why_wrong: "An \"element\" is a basic part of something." }
+      - { text: "comment", why_wrong: "A \"comment\" is something you say or write about something." }
+    explanation: "A \"garment\" is a piece of clothing. It is a formal word used in fashion and shops."
+    words: [garment]
+
+  - key: q4
+    kind: scene
+    scene: A street-style photographer stops a young man in a bright orange suit outside the show.
+    context:
+      - { speaker: Photographer, line: "Love the outfit. You really ___ out from the crowd." }
+    options:
+      - { text: "stand", correct: true }
+      - { text: "stay", why_wrong: "\"Stay out\" means to not come home, or to not get involved." }
+      - { text: "step", why_wrong: "\"Step out\" means to leave a place for a short time." }
+      - { text: "start", why_wrong: "\"Start out\" means to begin a trip or a career." }
+      - { text: "store", why_wrong: "\"Store out\" is not a phrase." }
+    explanation: "\"Stand out\" means to be easy to notice because you look different. His bright suit gets attention."
+    words: [stand-out]
+
+  - key: q5
+    kind: grammar
+    prompt: "Not only ___ the dress beautiful, but it was also cheap."
+    options:
+      - { text: "was", correct: true }
+      - { text: "are", why_wrong: "\"Are\" is for more than one thing, and the sentence is in the past." }
+      - { text: "did", why_wrong: "\"Did\" goes with a verb. With \"beautiful\", we need \"was\"." }
+      - { text: "had", why_wrong: "\"Had the dress beautiful\" is not correct." }
+      - { text: "were", why_wrong: "\"The dress\" is one thing, so we need \"was\"." }
+    explanation: "When \"Not only\" starts a sentence, the verb comes before the subject: \"was the dress\". It adds focus."
+    grammar_tag: inversion-not-only
+    words: [not-only]
+
+  - key: q6
+    kind: grammar
+    prompt: "I'd rather wear something comfortable ___ follow every new trend."
+    options:
+      - { text: "than", correct: true }
+      - { text: "then", why_wrong: "\"Then\" means \"after that\". To compare choices, we need \"than\"." }
+      - { text: "that", why_wrong: "\"That\" doesn't compare two choices." }
+      - { text: "thus", why_wrong: "\"Thus\" is a formal word for \"so\"." }
+      - { text: "when", why_wrong: "\"When\" is about time, not about choosing." }
+    explanation: "We say \"would rather do one thing than do another\". The speaker likes comfort more than trends."
+    grammar_tag: would-rather-than
+    words: [would-rather]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "How would you describe her style?" }
+      - { speaker: B, line: "Very understated. She prefers simple, plain clothes." }
+    prompt: "What does \"understated\" mean here?"
+    options:
+      - { text: "simple and quiet", correct: true }
+      - { text: "bright and bold", why_wrong: "B says her clothes are plain, so they aren't bright." }
+      - { text: "old and worn", why_wrong: "B talks about style, not the age of the clothes." }
+      - { text: "loud and showy", why_wrong: "That is the opposite of plain clothes." }
+      - { text: "cheap and fake", why_wrong: "B doesn't talk about price." }
+    explanation: "\"Understated\" means simple and not trying to get attention. She likes plain clothes."
+    words: [understated]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Will you buy something from that brand?" }
+      - { speaker: B, line: "No. It's so overpriced. Fifty pounds for a plain T-shirt!" }
+    prompt: "What does \"overpriced\" mean here?"
+    options:
+      - { text: "costing too much", correct: true }
+      - { text: "poorly made", why_wrong: "B talks about the price, not the quality." }
+      - { text: "very popular", why_wrong: "B doesn't talk about how many people buy it." }
+      - { text: "hard to find", why_wrong: "B doesn't say the brand is hard to find." }
+      - { text: "out of fashion", why_wrong: "B talks about the price, not the style." }
+    explanation: "\"Overpriced\" means more expensive than it should be. Fifty pounds is too much for a plain T-shirt."
+    words: [overpriced]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Are you wearing that to the party? It's very bright." }
+      - { speaker: B, line: "Why not? I'm not afraid to ___ heads." }
+    options:
+      - { text: "turn", correct: true }
+      - { text: "roll", why_wrong: "\"Heads will roll\" means people will lose their jobs. It isn't the phrase here." }
+      - { text: "spin", why_wrong: "\"Spin heads\" is not the phrase." }
+      - { text: "move", why_wrong: "\"Move heads\" is not the phrase." }
+      - { text: "bend", why_wrong: "\"Bend heads\" is not the phrase." }
+    explanation: "\"Turn heads\" means to make people look at you because you look special. B likes attention."
+    words: [turn-heads]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "Is that a new jacket?" }
+      - { speaker: B, line: "No, it's ___-hand. I found it at a vintage market." }
+    options:
+      - { text: "second", correct: true }
+      - { text: "first", why_wrong: "\"First-hand\" means seen or done by you, like \"first-hand experience\"." }
+      - { text: "other", why_wrong: "\"Other-hand\" is not a word. We say \"on the other hand\"." }
+      - { text: "third", why_wrong: "\"Third-hand\" is not the usual word." }
+      - { text: "single", why_wrong: "\"Single-handed\" means alone, without help." }
+    explanation: "\"Second-hand\" means someone owned it before you. Vintage markets sell old clothes."
+    words: [second-hand]

@@ -1,0 +1,147 @@
+slug: b1-neighbours
+lang: en
+level: B1
+version: 1
+title: Neighbours
+theme: Community
+description: Cakes on the doorstep, a car in the wrong place and news that travels fast. Life on your street.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Have you met the people next door?" }
+      - { speaker: B, line: "Yes, they ___ round with a cake when we moved in." }
+    options:
+      - { text: "came", correct: true }
+      - { text: "fell", why_wrong: "\"Fell round\" is not a phrase." }
+      - { text: "held", why_wrong: "\"Held round\" is not a phrase." }
+      - { text: "kept", why_wrong: "\"Kept round\" is not a phrase." }
+      - { text: "made", why_wrong: "\"Made round\" is not a phrase." }
+    explanation: "\"Come round\" means to visit someone at their home. The neighbours visited with a cake."
+    words: [come-round]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Could you ___ an eye on my house while I'm away?" }
+      - { speaker: B, line: "No problem. I'll water your plants too." }
+    options:
+      - { text: "keep", correct: true }
+      - { text: "hold", why_wrong: "\"Hold an eye on\" is not the phrase." }
+      - { text: "take", why_wrong: "\"Take an eye on\" is not the phrase." }
+      - { text: "give", why_wrong: "\"Give an eye on\" is not the phrase." }
+      - { text: "have", why_wrong: "\"Have an eye on\" is not the usual phrase. We say \"keep an eye on\"." }
+    explanation: "\"Keep an eye on\" something means to watch it to make sure it is safe. A is going away."
+    words: [keep-an-eye-on]
+
+  - key: q3
+    kind: scene
+    scene: A quiet street at seven in the morning. A man in a dressing gown points at a car in front of his garage.
+    context:
+      - { speaker: Man, line: "Excuse me, you've ___ in front of my garage. I can't get out." }
+    options:
+      - { text: "parked", correct: true }
+      - { text: "packed", why_wrong: "\"Packed\" means put things in a bag or a box." }
+      - { text: "parted", why_wrong: "\"Parted\" means separated, or said goodbye." }
+      - { text: "posted", why_wrong: "\"Posted\" means sent a letter, or put something online." }
+      - { text: "passed", why_wrong: "\"Passed\" means went past something." }
+    explanation: "\"Park\" means to leave a car in a place. The car stops the man from leaving his garage."
+    words: [park]
+
+  - key: q4
+    kind: scene
+    scene: A community hall. Neighbours sit on plastic chairs. A woman stands at the front with a clipboard.
+    context:
+      - { speaker: Woman, line: "We need ___ to help clean the park on Saturday morning." }
+    options:
+      - { text: "volunteers", correct: true }
+      - { text: "vegetables", why_wrong: "\"Vegetables\" are food, like carrots. They can't clean." }
+      - { text: "viewers", why_wrong: "\"Viewers\" are people who watch TV." }
+      - { text: "visitors", why_wrong: "\"Visitors\" come to see a place. They don't usually help clean it." }
+      - { text: "volumes", why_wrong: "\"Volumes\" are books, or levels of sound." }
+    explanation: "\"Volunteers\" are people who offer to help without being paid. The woman wants neighbours to help."
+    words: [volunteer]
+
+  - key: q5
+    kind: grammar
+    prompt: "I'd rather you ___ your drums after eleven at night."
+    options:
+      - { text: "didn't play", correct: true }
+      - { text: "don't play", why_wrong: "After \"I'd rather you\", we move back in time: \"didn't play\"." }
+      - { text: "won't play", why_wrong: "\"Won't\" talks about the future. After \"I'd rather you\", we need \"didn't\"." }
+      - { text: "didn't played", why_wrong: "After \"didn't\", we use \"play\", not \"played\"." }
+      - { text: "doesn't play", why_wrong: "\"Doesn't\" is for he, she and it, and here we need a past form." }
+    explanation: "After \"I'd rather\" + another person, we use a past form to talk about now: \"you didn't play\". It is a polite way to ask."
+    grammar_tag: would-rather-past
+    words: [would-rather]
+
+  - key: q6
+    kind: grammar
+    prompt: "The party next door got ___ and louder."
+    options:
+      - { text: "louder", correct: true }
+      - { text: "loudly", why_wrong: "\"Loudly\" tells us how something is done. After \"got\", we need \"louder\"." }
+      - { text: "loudest", why_wrong: "\"Loudest\" is for one thing out of many." }
+      - { text: "more loud", why_wrong: "For short words like \"loud\", we add -er: \"louder\"." }
+      - { text: "most loud", why_wrong: "\"Most loud\" is not correct here." }
+    explanation: "We say \"louder and louder\" to show that something keeps getting stronger. The noise kept growing."
+    grammar_tag: double-comparative
+    words: [noisy]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "What's your new neighbour like?" }
+      - { speaker: B, line: "A bit nosy. She always asks where I'm going and who I'm with." }
+    prompt: "What does \"nosy\" mean here?"
+    options:
+      - { text: "too curious about others", correct: true }
+      - { text: "very good at cooking", why_wrong: "B talks about her questions, not food." }
+      - { text: "quite afraid of strangers", why_wrong: "She asks lots of questions, so she isn't afraid." }
+      - { text: "always very tired", why_wrong: "B doesn't talk about how tired she is." }
+      - { text: "really fond of animals", why_wrong: "B doesn't talk about animals." }
+    explanation: "A \"nosy\" person wants to know too much about other people's lives. She asks B lots of private questions."
+    words: [nosy]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Why do you love this street?" }
+      - { speaker: B, line: "Everyone knows each other. There's a real sense of community here." }
+    prompt: "What does \"community\" mean here?"
+    options:
+      - { text: "people sharing a place", correct: true }
+      - { text: "a big shopping centre", why_wrong: "B talks about people who know each other, not shops." }
+      - { text: "a quiet country road", why_wrong: "B talks about the people, not the road." }
+      - { text: "a group of tourists", why_wrong: "Tourists visit for a short time. B talks about people who live there." }
+      - { text: "a local football team", why_wrong: "B doesn't talk about sport." }
+    explanation: "A \"community\" is a group of people who live in the same place and care about each other. Everyone on the street is friendly."
+    words: [community]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "The family at number six never says hello." }
+      - { speaker: B, line: "Maybe they like to keep ___ themselves." }
+    options:
+      - { text: "to", correct: true }
+      - { text: "at", why_wrong: "\"Keep at themselves\" is not the phrase." }
+      - { text: "by", why_wrong: "\"Keep by themselves\" is not the phrase." }
+      - { text: "in", why_wrong: "\"Keep in themselves\" is not the phrase." }
+      - { text: "on", why_wrong: "\"Keep on themselves\" is not the phrase." }
+    explanation: "\"Keep to yourself\" means to stay quiet and not talk much with other people. They may be shy, not rude."
+    words: [keep-to-yourself]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "Is it true the shop on the corner is closing?" }
+      - { speaker: B, line: "I heard it on the ___ too. Everyone's talking about it." }
+    options:
+      - { text: "grapevine", correct: true }
+      - { text: "grapefruit", why_wrong: "A \"grapefruit\" is a big sour fruit." }
+      - { text: "greenhouse", why_wrong: "A \"greenhouse\" is a glass building for plants." }
+      - { text: "guestbook", why_wrong: "A \"guestbook\" is a book where visitors write their names." }
+      - { text: "gatepost", why_wrong: "A \"gatepost\" holds up a gate." }
+    explanation: "\"Hear something on the grapevine\" means to hear news from other people, not from an official place."
+    words: [on-the-grapevine]

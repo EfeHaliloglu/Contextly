@@ -1,0 +1,149 @@
+slug: b1-flat-share
+lang: en
+level: B1
+version: 1
+title: Flat Share
+theme: Home & housemates
+description: Rotas, loud music and a housemate who eats your food. Everyday English for sharing a home.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "The kitchen is a mess again." }
+      - { speaker: B, line: "Let's make a rota, so everyone ___ turns cleaning it." }
+    options:
+      - { text: "takes", correct: true }
+      - { text: "makes", why_wrong: "We don't say \"make turns\". The phrase is \"take turns\"." }
+      - { text: "gives", why_wrong: "We don't say \"give turns\". The phrase is \"take turns\"." }
+      - { text: "does", why_wrong: "We don't say \"do turns\". The phrase is \"take turns\"." }
+      - { text: "gets", why_wrong: "We don't say \"get turns\" here. The phrase is \"take turns\"." }
+    explanation: "\"Take turns\" means people do something one after another. A \"rota\" is a list that shows who does what and when."
+    words: [take-turns]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Can I borrow your phone charger?" }
+      - { speaker: B, line: "Sure, but please ___ it back this time." }
+    options:
+      - { text: "bring", correct: true }
+      - { text: "carry", why_wrong: "\"Carry\" means to hold something while you move. We don't say \"carry it back\" for returning." }
+      - { text: "fetch", why_wrong: "\"Fetch\" means to go and get something for someone." }
+      - { text: "lend", why_wrong: "\"Lend\" means to give something for a short time. B is the owner, not A." }
+      - { text: "keep", why_wrong: "\"Keep it back\" means to not give it. B wants the charger returned." }
+    explanation: "\"Bring something back\" means to return it to the person who owns it. A did not return it last time."
+    words: [bring-back]
+
+  - key: q3
+    kind: scene
+    scene: A shared flat at midnight. Loud music comes from one bedroom. A tired housemate knocks on the door.
+    context:
+      - { speaker: Housemate, line: "Could you turn the music ___? I've got an exam tomorrow." }
+    options:
+      - { text: "down", correct: true }
+      - { text: "over", why_wrong: "\"Turn over\" means to move something so the other side is on top." }
+      - { text: "away", why_wrong: "\"Turn away\" means to look in another direction, or to not let someone in." }
+      - { text: "back", why_wrong: "\"Turn back\" means to return the way you came." }
+      - { text: "round", why_wrong: "\"Turn round\" means to face the other way." }
+    explanation: "\"Turn down\" the music means to make it less loud. The person at the door needs to sleep before the exam."
+    words: [turn-down]
+
+  - key: q4
+    kind: scene
+    scene: A landlord shows a small room to a student. The walls are freshly painted and the window looks onto a park.
+    context:
+      - { speaker: Landlord, line: "The rent is five hundred pounds a month, and all the bills are ___." }
+    options:
+      - { text: "included", correct: true }
+      - { text: "involved", why_wrong: "\"Involved\" means taking part in something. Bills can't take part." }
+      - { text: "contained", why_wrong: "\"Contained\" means held inside something, like water in a bottle." }
+      - { text: "enclosed", why_wrong: "\"Enclosed\" means put inside a letter, or with a wall all round it." }
+      - { text: "inserted", why_wrong: "\"Inserted\" means put into something, like a card into a machine." }
+    explanation: "\"Bills are included\" means the rent already pays for gas, water and electricity. The student pays one amount."
+    words: [include]
+
+  - key: q5
+    kind: grammar
+    prompt: "I wish my housemates ___ so noisy."
+    options:
+      - { text: "weren't", correct: true }
+      - { text: "aren't", why_wrong: "After \"I wish\", we move back in time: \"weren't\", not \"aren't\"." }
+      - { text: "won't", why_wrong: "\"Won't\" talks about the future. The noise is a problem now." }
+      - { text: "didn't", why_wrong: "\"Didn't\" needs a verb after it. With \"noisy\", we need \"weren't\"." }
+      - { text: "haven't", why_wrong: "\"Haven't so noisy\" is not correct. We need \"weren't\"." }
+    explanation: "After \"I wish\", we use a past form to talk about now: \"weren't\". The speaker wants things to be different."
+    grammar_tag: wish-past
+    words: [i-wish]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "Neither of my housemates want to clean the bathroom on Sundays." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "want to clean", correct: true }
+      - { text: "Neither of", why_wrong: "\"Neither of\" is correct. It means \"not one of the two\"." }
+      - { text: "my housemates", why_wrong: "\"My housemates\" is correct." }
+      - { text: "the bathroom", why_wrong: "\"Clean the bathroom\" is correct." }
+      - { text: "on Sundays", why_wrong: "\"On Sundays\" is correct. It means every Sunday." }
+    explanation: "After \"Neither of\", the verb goes with \"neither\", which means \"not one\". So we say \"wants to clean\"."
+    grammar_tag: neither-agreement
+    words: [neither]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "How's your new housemate?" }
+      - { speaker: B, line: "Very considerate. She always asks before she uses my things." }
+    prompt: "What does \"considerate\" mean here?"
+    options:
+      - { text: "kind and thoughtful", correct: true }
+      - { text: "loud and messy", why_wrong: "She asks first, so she is not rude or messy." }
+      - { text: "shy and quiet", why_wrong: "B talks about how she treats others, not how much she talks." }
+      - { text: "rich and busy", why_wrong: "B doesn't talk about money or work." }
+      - { text: "funny and silly", why_wrong: "B doesn't talk about jokes." }
+    explanation: "\"Considerate\" means you think about the feelings and needs of other people. She asks first, before she uses anything."
+    words: [considerate]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Why are you moving out?" }
+      - { speaker: B, line: "The flat is so cramped. There's no room for a desk." }
+    prompt: "What does \"cramped\" mean here?"
+    options:
+      - { text: "too small", correct: true }
+      - { text: "too cold", why_wrong: "B talks about space, not about the heat." }
+      - { text: "too dark", why_wrong: "B talks about space, not about light." }
+      - { text: "too old", why_wrong: "B doesn't talk about the age of the flat." }
+      - { text: "too far", why_wrong: "B doesn't talk about where the flat is." }
+    explanation: "\"Cramped\" means there is not enough space. B can't even fit a desk in the flat."
+    words: [cramped]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Did you and Tom fall out?" }
+      - { speaker: B, line: "We had a fight about the bills, but we've ___ the air now." }
+    options:
+      - { text: "cleared", correct: true }
+      - { text: "cleaned", why_wrong: "\"Cleaned the air\" is not the phrase. We say \"cleared the air\"." }
+      - { text: "changed", why_wrong: "\"Changed the air\" is not a phrase." }
+      - { text: "filled", why_wrong: "\"Filled the air\" means a sound or smell was everywhere." }
+      - { text: "opened", why_wrong: "\"Opened the air\" is not a phrase." }
+    explanation: "\"Clear the air\" means to talk about a problem so that the bad feeling goes away. They are friends again."
+    words: [clear-the-air]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "How's living with Sam?" }
+      - { speaker: B, line: "He eats my food and never says sorry. It drives me ___." }
+    options:
+      - { text: "up the wall", correct: true }
+      - { text: "off the wall", why_wrong: "\"Off the wall\" means strange or unusual. It doesn't follow \"drives me\"." }
+      - { text: "over the hill", why_wrong: "\"Over the hill\" means too old. It doesn't fit here." }
+      - { text: "under the table", why_wrong: "\"Under the table\" means secret and against the rules, often about money." }
+      - { text: "into the ground", why_wrong: "\"Drive into the ground\" means to use something until it breaks." }
+    explanation: "\"Drive someone up the wall\" means to make them very angry. What Sam does makes B very cross."
+    words: [up-the-wall]

@@ -1,0 +1,149 @@
+slug: b1-shopping-spree
+lang: en
+level: B1
+version: 1
+title: Shopping Spree
+theme: Shopping
+description: Sales, returns and a coat that costs too much. Everyday English for the shops.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Does this jacket suit me?" }
+      - { speaker: B, line: "The colour is great, but it's a bit big. Try a ___ size." }
+    options:
+      - { text: "smaller", correct: true }
+      - { text: "lesser", why_wrong: "\"Lesser\" means less important. We don't use it for sizes." }
+      - { text: "littler", why_wrong: "\"Littler\" is very rare. For sizes, we say \"smaller\"." }
+      - { text: "fewer", why_wrong: "\"Fewer\" is for numbers of things, like \"fewer people\"." }
+      - { text: "tinier", why_wrong: "\"Tinier\" means very, very small. Shops don't talk about sizes like that." }
+    explanation: "The jacket is too big, so B suggests the next size down. We say a \"smaller size\"."
+    words: [size]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Can I pay by card?" }
+      - { speaker: B, line: "Yes. You can ___ your card on the reader." }
+    options:
+      - { text: "tap", correct: true }
+      - { text: "tip", why_wrong: "\"Tip\" means to give extra money for good service." }
+      - { text: "top", why_wrong: "\"Top\" means to be higher or better than something." }
+      - { text: "tag", why_wrong: "\"Tag\" means to put a label on something." }
+      - { text: "tab", why_wrong: "A \"tab\" is a bill you pay later, or a part of a web page." }
+    explanation: "\"Tap your card\" means to touch it quickly on the machine to pay. You don't need to put it in."
+    words: [tap]
+
+  - key: q3
+    kind: scene
+    scene: A clothes shop on the first day of the sales. Shoppers grab coats and bags from crowded rails.
+    context:
+      - { speaker: Assistant, line: "Everything on this rail is half ___ today." }
+    options:
+      - { text: "price", correct: true }
+      - { text: "cost", why_wrong: "We don't say \"half cost\". The phrase is \"half price\"." }
+      - { text: "sale", why_wrong: "We say \"on sale\", not \"half sale\"." }
+      - { text: "cheap", why_wrong: "\"Half cheap\" is not correct." }
+      - { text: "money", why_wrong: "\"Half money\" is not the phrase." }
+    explanation: "\"Half price\" means it costs 50% of the normal price. Everything on the rail is cheaper today."
+    words: [half-price]
+
+  - key: q4
+    kind: scene
+    scene: A customer comes back to a shop with a bag. The shirt inside still has its price label on.
+    context:
+      - { speaker: Customer, line: "Could I ___ this shirt for a bigger one, please?" }
+    options:
+      - { text: "exchange", correct: true }
+      - { text: "excuse", why_wrong: "\"Excuse\" means to forgive someone for something small." }
+      - { text: "explain", why_wrong: "\"Explain\" means to tell someone how or why something happens." }
+      - { text: "expand", why_wrong: "\"Expand\" means to get bigger. The shirt can't grow." }
+      - { text: "express", why_wrong: "\"Express\" means to show a feeling or an idea." }
+    explanation: "\"Exchange\" something for something else means to give it back and get another one. She wants a bigger size."
+    words: [exchange]
+
+  - key: q5
+    kind: grammar
+    prompt: "I can't decide ___ to buy the red one or the blue one."
+    options:
+      - { text: "whether", correct: true }
+      - { text: "weather", why_wrong: "\"Weather\" is rain, sun and wind. It sounds the same but means something else." }
+      - { text: "either", why_wrong: "\"Either\" needs \"or\" after it, but not \"to buy\" before the choice." }
+      - { text: "whatever", why_wrong: "\"Whatever\" means \"anything\". It doesn't show a choice between two." }
+      - { text: "wherever", why_wrong: "\"Wherever\" means \"in any place\"." }
+    explanation: "We use \"whether to\" + verb when we can't choose between two things. The choice here is red or blue."
+    grammar_tag: whether-to
+    words: [whether]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "I've bought these shoes last week, and they already hurt my feet." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "I've bought", correct: true }
+      - { text: "these shoes", why_wrong: "\"These shoes\" is correct." }
+      - { text: "last week", why_wrong: "\"Last week\" is correct. The problem is the verb before it." }
+      - { text: "they already", why_wrong: "\"They already\" is correct. It means sooner than expected." }
+      - { text: "hurt my feet", why_wrong: "\"Hurt my feet\" is correct." }
+    explanation: "With a finished time like \"last week\", we use the past simple: \"I bought\". We don't use \"I've bought\" with it."
+    grammar_tag: past-simple-finished-time
+    words: [shoes]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "I love your bag!" }
+      - { speaker: B, line: "Thanks. It was a real bargain. I paid half the normal price." }
+    prompt: "What does \"bargain\" mean here?"
+    options:
+      - { text: "a good low price", correct: true }
+      - { text: "a broken item", why_wrong: "B is happy with the bag, so it isn't broken." }
+      - { text: "a gift for someone", why_wrong: "B paid for the bag, so it wasn't a gift." }
+      - { text: "a fake brand", why_wrong: "B talks about the price, not about the brand." }
+      - { text: "a waste of money", why_wrong: "B is happy because it was cheap. It wasn't a waste." }
+    explanation: "A \"bargain\" is something you buy for less than its real value. B paid only half the normal price."
+    words: [bargain]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Are you coming to the sales on Saturday?" }
+      - { speaker: B, line: "No. I'm trying not to splurge this month. I need to save for my holiday." }
+    prompt: "What does \"splurge\" mean here?"
+    options:
+      - { text: "spend a lot", correct: true }
+      - { text: "eat too much", why_wrong: "B talks about money and saving, not food." }
+      - { text: "work late", why_wrong: "B talks about saving money, not about work." }
+      - { text: "go out alone", why_wrong: "B doesn't talk about going out alone." }
+      - { text: "sleep late", why_wrong: "B talks about money, not sleep." }
+    explanation: "\"Splurge\" means to spend a lot of money on things you enjoy. B wants to save money instead."
+    words: [splurge]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Did you buy the designer coat?" }
+      - { speaker: B, line: "No way. It cost an arm and a ___." }
+    options:
+      - { text: "leg", correct: true }
+      - { text: "hand", why_wrong: "\"An arm and a hand\" is not the phrase." }
+      - { text: "foot", why_wrong: "\"An arm and a foot\" is not the phrase." }
+      - { text: "head", why_wrong: "\"An arm and a head\" is not the phrase." }
+      - { text: "nose", why_wrong: "\"An arm and a nose\" is not the phrase." }
+    explanation: "\"Cost an arm and a leg\" means to be very expensive. The coat cost too much for B."
+    words: [arm-and-a-leg]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "I bought five T-shirts I don't need." }
+      - { speaker: B, line: "Sounds like you ___ a bit carried away." }
+    options:
+      - { text: "got", correct: true }
+      - { text: "went", why_wrong: "\"Went carried away\" is not correct. We say \"got carried away\"." }
+      - { text: "came", why_wrong: "\"Came carried away\" is not a phrase." }
+      - { text: "made", why_wrong: "\"Made carried away\" is not a phrase." }
+      - { text: "took", why_wrong: "\"Took carried away\" is not a phrase." }
+    explanation: "\"Get carried away\" means to become so excited that you do too much. A bought more than A needed."
+    words: [get-carried-away]

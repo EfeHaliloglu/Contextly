@@ -1,0 +1,147 @@
+slug: b1-job-hunt
+lang: en
+level: B1
+version: 1
+title: Job Hunt
+theme: Work & careers
+description: CVs, interviews and that long wait for a phone call. The English you need to find a job.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "How did the interview go?" }
+      - { speaker: B, line: "Not bad. They said they'll ___ in touch next week." }
+    options:
+      - { text: "get", correct: true }
+      - { text: "put", why_wrong: "\"Put in touch\" means to help two other people meet. It needs \"put us in touch\"." }
+      - { text: "set", why_wrong: "\"Set in touch\" is not a phrase." }
+      - { text: "run", why_wrong: "\"Run in touch\" is not a phrase." }
+      - { text: "see", why_wrong: "\"See in touch\" is not a phrase." }
+    explanation: "\"Get in touch\" means to contact someone, for example by phone or email. The company will contact B next week."
+    words: [get-in-touch]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Are you looking for a full-time job?" }
+      - { speaker: B, line: "No, I'd like to work part-___, so I can study too." }
+    options:
+      - { text: "time", correct: true }
+      - { text: "hour", why_wrong: "\"Part-hour\" is not a word." }
+      - { text: "day", why_wrong: "\"Part-day\" is not the usual word. We say \"part-time\"." }
+      - { text: "week", why_wrong: "\"Part-week\" is not a word." }
+      - { text: "year", why_wrong: "\"Part-year\" is not the usual word. We say \"part-time\"." }
+    explanation: "\"Part-time\" means working only some of the hours of a full week. B wants time to study as well."
+    words: [part-time]
+
+  - key: q3
+    kind: scene
+    scene: A job interview in a glass office. The manager reads a CV and smiles at the young woman across the desk.
+    context:
+      - { speaker: Manager, line: "You have a lot of ___ in sales. Tell me about your last job." }
+    options:
+      - { text: "experience", correct: true }
+      - { text: "experiment", why_wrong: "An \"experiment\" is a test that scientists do." }
+      - { text: "explanation", why_wrong: "An \"explanation\" tells someone why or how something happens." }
+      - { text: "expectation", why_wrong: "An \"expectation\" is what you think will happen." }
+      - { text: "expression", why_wrong: "An \"expression\" is a look on your face, or a phrase." }
+    explanation: "\"Experience\" is the skill and knowledge you get from doing a job. She has worked in sales before."
+    words: [experience]
+
+  - key: q4
+    kind: scene
+    scene: A busy café. A young man reads an email on his phone, jumps up and punches the air.
+    context:
+      - { speaker: Man, line: "I got it! They've ___ me the job!" }
+    options:
+      - { text: "offered", correct: true }
+      - { text: "ordered", why_wrong: "\"Ordered\" means asked for food, or told someone to do something." }
+      - { text: "afforded", why_wrong: "\"Afforded\" means had enough money for something." }
+      - { text: "allowed", why_wrong: "\"Allowed\" means let someone do something. We don't say \"allowed me the job\"." }
+      - { text: "opened", why_wrong: "\"Opened\" means made something open, like a door." }
+    explanation: "\"Offer someone a job\" means to ask them to take the job. He got good news after the interview."
+    words: [offer]
+
+  - key: q5
+    kind: grammar
+    prompt: "She's really good ___ solving problems, so she'll be great in this job."
+    options:
+      - { text: "at", correct: true }
+      - { text: "in", why_wrong: "We don't say \"good in\" a skill. We say \"good at\"." }
+      - { text: "on", why_wrong: "We don't say \"good on\" a skill. We say \"good at\"." }
+      - { text: "of", why_wrong: "\"Good of\" is used for kindness: \"It was good of you to help.\"" }
+      - { text: "for", why_wrong: "\"Good for\" means healthy or helpful: \"Fruit is good for you.\"" }
+    explanation: "We say \"good at\" something when we talk about a skill. After \"at\", we use the -ing form: \"good at solving\"."
+    grammar_tag: good-at
+    words: [good-at]
+
+  - key: q6
+    kind: grammar
+    prompt: "The interview was ___ than I expected."
+    options:
+      - { text: "easier", correct: true }
+      - { text: "easiest", why_wrong: "\"Easiest\" is for one thing out of many. With \"than\", we need \"easier\"." }
+      - { text: "easily", why_wrong: "\"Easily\" tells us how something is done. After \"was\", we need \"easier\"." }
+      - { text: "more easy", why_wrong: "For short words like \"easy\", we add -er: \"easier\"." }
+      - { text: "most easy", why_wrong: "\"Most easy\" is not correct. With \"than\", we need \"easier\"." }
+    explanation: "We compare two things with -er and \"than\". \"Easy\" ends in y, so it becomes \"easier\"."
+    grammar_tag: comparative
+    words: [expect]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Why did you leave your last job?" }
+      - { speaker: B, line: "My boss was very demanding. He wanted everything done yesterday." }
+    prompt: "What does \"demanding\" mean here?"
+    options:
+      - { text: "expecting a lot", correct: true }
+      - { text: "very relaxed", why_wrong: "He wanted everything done fast, so he was not relaxed." }
+      - { text: "often absent", why_wrong: "B doesn't say the boss was away a lot." }
+      - { text: "rarely there", why_wrong: "B talks about what the boss wanted, not where he was." }
+      - { text: "quite funny", why_wrong: "B doesn't talk about jokes." }
+    explanation: "A \"demanding\" person expects a lot from others, often too much. The boss wanted work done very fast."
+    words: [demanding]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is the pay good?" }
+      - { speaker: B, line: "Not great, but the job has lots of perks, like free lunches and a gym." }
+    prompt: "What does \"perks\" mean here?"
+    options:
+      - { text: "extra benefits", correct: true }
+      - { text: "long hours", why_wrong: "Free food and a gym are good things, not long hours." }
+      - { text: "hard tasks", why_wrong: "Free food is not a task." }
+      - { text: "strict rules", why_wrong: "B talks about free things, not rules." }
+      - { text: "lower wages", why_wrong: "B says the pay is not great, but perks are something else." }
+    explanation: "\"Perks\" are extra good things you get from a job, on top of the money. Free food and a gym are examples."
+    words: [perks]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Should I apply for the manager job? I've only been here a year." }
+      - { speaker: B, line: "Why not? Go for ___. You've got nothing to lose." }
+    options:
+      - { text: "it", correct: true }
+      - { text: "on", why_wrong: "\"Go for on\" is not a phrase." }
+      - { text: "up", why_wrong: "\"Go for up\" is not a phrase." }
+      - { text: "in", why_wrong: "\"Go for in\" is not a phrase." }
+      - { text: "at", why_wrong: "\"Go for at\" is not a phrase." }
+    explanation: "\"Go for it\" means to try something with energy and hope. B thinks A should apply."
+    words: [go-for-it]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "How did you get the job so fast?" }
+      - { speaker: B, line: "My uncle works there. He put in a good ___ for me." }
+    options:
+      - { text: "word", correct: true }
+      - { text: "line", why_wrong: "\"Put in a good line\" is not the phrase." }
+      - { text: "note", why_wrong: "\"Put in a good note\" is not the phrase." }
+      - { text: "call", why_wrong: "\"Put in a good call\" is not the phrase." }
+      - { text: "deal", why_wrong: "\"Put in a good deal\" is not the phrase. \"A good deal\" means a good price." }
+    explanation: "\"Put in a good word for someone\" means to say good things about them to help them. The uncle helped."
+    words: [put-in-a-good-word]

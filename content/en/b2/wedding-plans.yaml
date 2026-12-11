@@ -1,0 +1,147 @@
+slug: b2-wedding-plans
+lang: en
+level: B2
+version: 1
+title: Wedding Plans
+theme: Relationships & events
+description: Guest lists, tight budgets and a groom with cold feet. Ten questions from a wedding in the making.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Have you two set a ___ for the wedding?" }
+      - { speaker: B, line: "Yes, the fifth of June. We've booked the venue." }
+    options:
+      - { text: "date", correct: true }
+      - { text: "data", why_wrong: "\"Data\" means facts and numbers." }
+      - { text: "deal", why_wrong: "\"Set a deal\" is not a phrase. We \"make a deal\"." }
+      - { text: "dial", why_wrong: "A \"dial\" is a round control on a machine." }
+      - { text: "dare", why_wrong: "A \"dare\" is a challenge to do something risky." }
+    explanation: "\"Set a date\" means to decide the day for an event. They chose the fifth of June."
+    words: [set-a-date]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Are you inviting all your cousins?" }
+      - { speaker: B, line: "We have to. My mum would never ___ us if we didn't." }
+    options:
+      - { text: "forgive", correct: true }
+      - { text: "forbid", why_wrong: "\"Forbid\" means to say someone must not do something." }
+      - { text: "foresee", why_wrong: "\"Foresee\" means to know that something will happen." }
+      - { text: "forfeit", why_wrong: "\"Forfeit\" means to lose something because you broke a rule." }
+      - { text: "forge", why_wrong: "\"Forge\" means to make a false copy, or to make metal into a shape." }
+    explanation: "\"Forgive\" means to stop being angry with someone. Mum would stay angry if a cousin wasn't invited."
+    words: [forgive]
+
+  - key: q3
+    kind: scene
+    scene: A bridal shop. A bride-to-be steps out in a long white dress. Her best friend gasps.
+    context:
+      - { speaker: Friend, line: "You look ___. He's going to cry when he sees you." }
+    options:
+      - { text: "stunning", correct: true }
+      - { text: "stunned", why_wrong: "\"Stunned\" means very surprised. The friend is stunned, not the bride." }
+      - { text: "stinging", why_wrong: "\"Stinging\" means causing a sharp pain." }
+      - { text: "stuffing", why_wrong: "\"Stuffing\" is food or soft material you put inside something." }
+      - { text: "stunting", why_wrong: "\"Stunting\" means stopping something from growing." }
+    explanation: "\"Stunning\" means extremely beautiful. The friend loves the dress."
+    words: [stunning]
+
+  - key: q4
+    kind: scene
+    scene: A wedding planner's office. A young couple look at a long list of costs and go quiet.
+    context:
+      - { speaker: Planner, line: "If we want to stay within ___, we'll need to cut the guest list." }
+    options:
+      - { text: "budget", correct: true }
+      - { text: "bucket", why_wrong: "A \"bucket\" is a container for water." }
+      - { text: "badge", why_wrong: "A \"badge\" is a small sign you wear." }
+      - { text: "burden", why_wrong: "A \"burden\" is something heavy or hard to deal with." }
+      - { text: "button", why_wrong: "A \"button\" is a small thing on clothes, or something you press." }
+    explanation: "A \"budget\" is the amount of money you plan to spend. To spend less, they need fewer guests."
+    words: [budget]
+
+  - key: q5
+    kind: grammar
+    prompt: "By this time next year, we ___ married for six months."
+    options:
+      - { text: "will have been", correct: true }
+      - { text: "would have been", why_wrong: "\"Would have been\" is for an imagined past. This is a plan for the future." }
+      - { text: "will had been", why_wrong: "After \"will\", we use \"have\", not \"had\"." }
+      - { text: "will have be", why_wrong: "After \"have\", we need \"been\", not \"be\"." }
+      - { text: "are going be", why_wrong: "We need \"to\" after \"going\", and the time needs \"will have been\"." }
+    explanation: "\"By this time next year\" looks back from a point in the future. We use \"will have been\" to say how long by then."
+    grammar_tag: future-perfect
+    words: [by-this-time-next-year]
+
+  - key: q6
+    kind: grammar
+    prompt: "She suggested ___ the party in a garden."
+    options:
+      - { text: "holding", correct: true }
+      - { text: "to hold", why_wrong: "After \"suggest\", we don't use \"to\" + verb. We say \"suggested holding\"." }
+      - { text: "that hold", why_wrong: "\"Suggested that hold\" needs a person: \"suggested that we hold\"." }
+      - { text: "of holding", why_wrong: "We don't put \"of\" after \"suggest\"." }
+      - { text: "to holding", why_wrong: "We don't put \"to\" after \"suggest\"." }
+    explanation: "After \"suggest\", we use the -ing form: \"suggested holding\". It is an idea, not an order."
+    grammar_tag: suggest-ing
+    words: [suggest]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Was it a big wedding?" }
+      - { speaker: B, line: "No, it was very intimate. There were only twenty guests." }
+    prompt: "What does \"intimate\" mean here?"
+    options:
+      - { text: "small and private", correct: true }
+      - { text: "loud and busy", why_wrong: "There were only twenty guests, so it wasn't busy." }
+      - { text: "long and boring", why_wrong: "B talks about the size, not the time." }
+      - { text: "cheap and quick", why_wrong: "B doesn't talk about money or time." }
+      - { text: "grand and formal", why_wrong: "Twenty guests is small, not grand." }
+    explanation: "An \"intimate\" event is small, private and friendly. Only close friends and family were there."
+    words: [intimate]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "How's the planning going?" }
+      - { speaker: B, line: "It's so hectic. I haven't slept properly in weeks." }
+    prompt: "What does \"hectic\" mean here?"
+    options:
+      - { text: "very busy and rushed", correct: true }
+      - { text: "very calm and slow", why_wrong: "B can't sleep, so it isn't calm." }
+      - { text: "rather cheap and easy", why_wrong: "B talks about being busy, not about cost." }
+      - { text: "quite sad and lonely", why_wrong: "B doesn't say B is sad or alone." }
+      - { text: "fairly dull and quiet", why_wrong: "B has too much to do, so it isn't dull." }
+    explanation: "\"Hectic\" means full of things to do, with no time to rest. B is too busy to sleep well."
+    words: [hectic]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "When are they getting married?" }
+      - { speaker: B, line: "Next month. After ten years, they finally decided to tie the ___." }
+    options:
+      - { text: "knot", correct: true }
+      - { text: "note", why_wrong: "\"Tie the note\" is not the phrase." }
+      - { text: "nest", why_wrong: "\"Tie the nest\" is not the phrase." }
+      - { text: "knob", why_wrong: "A \"knob\" is a round handle." }
+      - { text: "rope", why_wrong: "You can tie a rope, but the phrase is \"tie the knot\"." }
+    explanation: "\"Tie the knot\" means to get married. They will marry next month."
+    words: [tie-the-knot]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "Is your brother nervous about the big day?" }
+      - { speaker: B, line: "Very. I think he's getting cold ___." }
+    options:
+      - { text: "feet", correct: true }
+      - { text: "hands", why_wrong: "\"Cold hands\" is not the phrase." }
+      - { text: "toes", why_wrong: "\"Cold toes\" is not the phrase." }
+      - { text: "ears", why_wrong: "\"Cold ears\" is not the phrase." }
+      - { text: "legs", why_wrong: "\"Cold legs\" is not the phrase." }
+    explanation: "\"Get cold feet\" means to feel too nervous to do something you planned. He may want to stop the wedding."
+    words: [cold-feet]

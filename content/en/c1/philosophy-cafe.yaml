@@ -1,0 +1,147 @@
+slug: c1-philosophy-cafe
+lang: en
+level: C1
+version: 1
+title: Philosophy Café
+theme: Ideas & ethics
+description: White lies, free will and a can of worms nobody wants to open. Big questions over small coffees.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Do you think lying is ever right?" }
+      - { speaker: B, line: "It depends. Sometimes a white ___ protects someone's feelings." }
+    options:
+      - { text: "lie", correct: true }
+      - { text: "line", why_wrong: "A \"white line\" is painted on a road." }
+      - { text: "lid", why_wrong: "A \"lid\" is the top of a box or a pan." }
+      - { text: "lime", why_wrong: "A \"lime\" is a small green fruit." }
+      - { text: "life", why_wrong: "\"A white life\" is not a phrase." }
+    explanation: "A \"white lie\" is a small lie you tell to be kind. It protects feelings and hurts no one."
+    words: [white-lie]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "So, is free will real?" }
+      - { speaker: B, line: "That's the million-dollar ___. People have argued about it for centuries." }
+    options:
+      - { text: "question", correct: true }
+      - { text: "quotation", why_wrong: "A \"quotation\" is words taken from a book or speech." }
+      - { text: "quantity", why_wrong: "A \"quantity\" is an amount." }
+      - { text: "quarter", why_wrong: "A \"quarter\" is one of four equal parts." }
+      - { text: "quality", why_wrong: "\"Quality\" is how good something is." }
+    explanation: "\"The million-dollar question\" is the most important question, and often the hardest one to answer."
+    words: [million-dollar-question]
+
+  - key: q3
+    kind: scene
+    scene: A candle-lit café. A small group argues over coffee. A man with a grey beard raises one finger.
+    context:
+      - { speaker: Man, line: "That argument is ___. You're using the answer to prove itself." }
+    options:
+      - { text: "circular", correct: true }
+      - { text: "cellular", why_wrong: "\"Cellular\" is about cells in the body, or mobile phones." }
+      - { text: "regular", why_wrong: "\"Regular\" means normal, or happening often." }
+      - { text: "singular", why_wrong: "\"Singular\" means only one, or very unusual." }
+      - { text: "circuitous", why_wrong: "\"Circuitous\" means long and not direct, like a route." }
+    explanation: "A \"circular\" argument uses its own answer as proof. It goes round in a circle and proves nothing."
+    words: [circular]
+
+  - key: q4
+    kind: scene
+    scene: A philosophy class on a sunny lawn. A student frowns at a thick book and closes it.
+    context:
+      - { speaker: Student, line: "Kant is fascinating, but his style is so ___. I've read this page five times." }
+    options:
+      - { text: "dense", correct: true }
+      - { text: "dance", why_wrong: "A \"dance\" is a set of moves to music." }
+      - { text: "tense", why_wrong: "\"Tense\" means nervous, or tight." }
+      - { text: "sense", why_wrong: "\"Sense\" is a noun, like the sense of smell. We need a word that describes the style." }
+      - { text: "dusty", why_wrong: "\"Dusty\" means covered in dust, or old-fashioned. The problem is that it's hard to follow." }
+    explanation: "\"Dense\" writing has a lot of ideas in a small space, so it is hard to read. The student has to read it again and again."
+    words: [dense]
+
+  - key: q5
+    kind: grammar
+    prompt: "Were it not ___ curiosity, we would never have asked these questions."
+    options:
+      - { text: "for", correct: true }
+      - { text: "by", why_wrong: "\"Were it not by\" is not the pattern." }
+      - { text: "of", why_wrong: "\"Were it not of\" is not the pattern." }
+      - { text: "to", why_wrong: "\"Were it not to\" is not the pattern." }
+      - { text: "at", why_wrong: "\"Were it not at\" is not the pattern." }
+    explanation: "\"Were it not for\" means \"if there were no\". It is a formal way to start an \"if\" idea."
+    grammar_tag: were-it-not-for
+    words: [were-it-not-for]
+
+  - key: q6
+    kind: grammar
+    prompt: "The more you question your beliefs, ___ you understand them."
+    options:
+      - { text: "the better", correct: true }
+      - { text: "the best", why_wrong: "The pattern uses \"the\" + a word with -er, like \"the better\"." }
+      - { text: "more better", why_wrong: "\"More better\" is not correct. \"Better\" already compares." }
+      - { text: "the good", why_wrong: "We need a comparing word: \"the better\", not \"the good\"." }
+      - { text: "so better", why_wrong: "The pattern is \"the more... the better\", not \"so better\"." }
+    explanation: "We say \"the more... the better\" to show that two things grow together. More questions bring more understanding."
+    grammar_tag: the-more-the-better
+    words: [the-more-the]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Was his point convincing?" }
+      - { speaker: B, line: "No, it was fallacious. It sounded clever, but the logic was broken." }
+    prompt: "What does \"fallacious\" mean here?"
+    options:
+      - { text: "based on false reasoning", correct: true }
+      - { text: "too long to follow", why_wrong: "B talks about broken logic, not length." }
+      - { text: "full of famous names", why_wrong: "B doesn't talk about names." }
+      - { text: "very well supported", why_wrong: "That is the opposite. The logic was broken." }
+      - { text: "spoken very slowly", why_wrong: "B doesn't talk about how he spoke." }
+    explanation: "\"Fallacious\" means based on a mistake in thinking. The argument sounded good but was wrong."
+    words: [fallacious]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Will you tell her the truth?" }
+      - { speaker: B, line: "It's a real quandary. The truth would hurt her, but lying feels wrong." }
+    prompt: "What does \"quandary\" mean here?"
+    options:
+      - { text: "a hard choice", correct: true }
+      - { text: "a clear rule", why_wrong: "B doesn't know what to do, so there is no clear rule." }
+      - { text: "a funny story", why_wrong: "B is worried, not telling a joke." }
+      - { text: "an easy answer", why_wrong: "Both choices feel bad, so it isn't easy." }
+      - { text: "a quick fix", why_wrong: "B can't find a fix at all." }
+    explanation: "A \"quandary\" is a situation where it is hard to decide what to do. Both choices have a bad side."
+    words: [quandary]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Is it wrong to eat meat?" }
+      - { speaker: B, line: "That's a whole other can of ___. Let's talk about it another day." }
+    options:
+      - { text: "worms", correct: true }
+      - { text: "beans", why_wrong: "A \"can of beans\" is food. It isn't the phrase here." }
+      - { text: "paint", why_wrong: "\"A can of paint\" is not the phrase." }
+      - { text: "fruit", why_wrong: "\"A can of fruit\" is not the phrase." }
+      - { text: "soup", why_wrong: "\"A can of soup\" is not the phrase." }
+    explanation: "\"A can of worms\" is a subject that causes many new problems once you start on it. B wants to wait."
+    words: [can-of-worms]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "Yesterday you said honesty is always best." }
+      - { speaker: B, line: "I'm playing devil's ___ today. Someone has to argue the other side." }
+    options:
+      - { text: "advocate", correct: true }
+      - { text: "adviser", why_wrong: "\"Devil's adviser\" is not the phrase." }
+      - { text: "assistant", why_wrong: "\"Devil's assistant\" is not the phrase." }
+      - { text: "ambassador", why_wrong: "\"Devil's ambassador\" is not the phrase." }
+      - { text: "architect", why_wrong: "\"Devil's architect\" is not the phrase." }
+    explanation: "\"Play devil's advocate\" means to argue against an idea to test it, even if you agree with it."
+    words: [devils-advocate]

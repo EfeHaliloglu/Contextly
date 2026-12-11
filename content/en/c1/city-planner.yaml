@@ -1,0 +1,149 @@
+slug: c1-city-planner
+lang: en
+level: C1
+version: 1
+title: City Planner
+theme: Urban design
+description: Ugly towers, rising rents and a tram line with no going back. Ten questions on how cities change.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "What do you think of the new tower by the river?" }
+      - { speaker: B, line: "It's an ___. It ruins the whole skyline." }
+    options:
+      - { text: "eyesore", correct: true }
+      - { text: "eyelash", why_wrong: "An \"eyelash\" is one of the short hairs around your eye." }
+      - { text: "eyewash", why_wrong: "\"Eyewash\" is liquid for cleaning eyes, or old slang for nonsense." }
+      - { text: "eyeball", why_wrong: "An \"eyeball\" is the round part of your eye." }
+      - { text: "eyelid", why_wrong: "An \"eyelid\" is the skin that covers your eye." }
+    explanation: "An \"eyesore\" is something very ugly that everyone can see. B hates how the tower looks."
+    words: [eyesore]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Why are rents rising so fast around here?" }
+      - { speaker: B, line: "The area's being ___. Old shops are turning into expensive cafés." }
+    options:
+      - { text: "gentrified", correct: true }
+      - { text: "generated", why_wrong: "\"Generated\" means produced, like power or ideas." }
+      - { text: "generalised", why_wrong: "\"Generalised\" means made into a general rule." }
+      - { text: "germinated", why_wrong: "\"Germinated\" is what a seed does when it starts to grow." }
+      - { text: "glamorised", why_wrong: "\"Glamorised\" means made to look more exciting than it really is." }
+    explanation: "\"Gentrify\" means to change a poorer area so that richer people move in. Prices go up as a result."
+    words: [gentrify]
+
+  - key: q3
+    kind: scene
+    scene: A public meeting in a school hall. A planner points at a map covered in coloured zones.
+    context:
+      - { speaker: Planner, line: "This old factory site will be ___ into affordable homes." }
+    options:
+      - { text: "converted", correct: true }
+      - { text: "conversed", why_wrong: "\"Conversed\" means talked with someone." }
+      - { text: "convinced", why_wrong: "\"Convinced\" means made someone believe something." }
+      - { text: "convicted", why_wrong: "\"Convicted\" means found guilty by a court." }
+      - { text: "conveyed", why_wrong: "\"Conveyed\" means expressed, or carried." }
+    explanation: "\"Convert\" something into something else means to change what it is used for. The factory will become homes."
+    words: [convert]
+
+  - key: q4
+    kind: scene
+    scene: A wide new pavement lined with trees. A city councillor speaks to a TV crew as families stroll past.
+    context:
+      - { speaker: Councillor, line: "We want to make the whole centre ___ for people on foot." }
+    options:
+      - { text: "walkable", correct: true }
+      - { text: "workable", why_wrong: "\"Workable\" means practical, or possible to use." }
+      - { text: "walkout", why_wrong: "A \"walkout\" is when workers leave their jobs as a protest." }
+      - { text: "walkway", why_wrong: "A \"walkway\" is a path. We need a word that describes the centre." }
+      - { text: "wakeful", why_wrong: "\"Wakeful\" means not able to sleep." }
+    explanation: "\"Walkable\" means easy and pleasant to walk around. The city wants fewer cars in the centre."
+    words: [walkable]
+
+  - key: q5
+    kind: grammar
+    prompt: "Were the council to approve the plan, building ___ next spring."
+    options:
+      - { text: "would start", correct: true }
+      - { text: "will started", why_wrong: "After \"will\", we use \"start\", not \"started\"." }
+      - { text: "would started", why_wrong: "After \"would\", we use \"start\", not \"started\"." }
+      - { text: "would starting", why_wrong: "After \"would\", we use \"start\", not \"starting\"." }
+      - { text: "had started", why_wrong: "\"Had started\" looks back at the past. This is about a possible future." }
+    explanation: "\"Were the council to approve\" means \"if the council approved\". The result uses \"would\" + verb: \"would start\"."
+    grammar_tag: were-to-inversion
+    words: [were-to]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "Despite of strong protests, the council went ahead with the new motorway." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "Despite of", correct: true }
+      - { text: "strong protests", why_wrong: "\"Strong protests\" is correct." }
+      - { text: "the council", why_wrong: "\"The council\" is correct." }
+      - { text: "went ahead", why_wrong: "\"Went ahead\" is correct. It means did it anyway." }
+      - { text: "new motorway", why_wrong: "\"The new motorway\" is correct." }
+    explanation: "We say \"despite\" with no \"of\": \"despite strong protests\". \"In spite of\" is the other way to say it."
+    grammar_tag: despite
+    words: [despite]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Why do tourists love the old market square?" }
+      - { speaker: B, line: "It's the vibrant heart of the city, full of music and colour." }
+    prompt: "What does \"vibrant\" mean here?"
+    options:
+      - { text: "full of life and energy", correct: true }
+      - { text: "empty and very quiet", why_wrong: "B says it is full of music, so it isn't quiet." }
+      - { text: "old and falling apart", why_wrong: "B talks about life and colour, not damage." }
+      - { text: "closed to the public", why_wrong: "Tourists go there, so it is open." }
+      - { text: "dark and rather cold", why_wrong: "B says it is full of colour." }
+    explanation: "\"Vibrant\" means full of life, energy and colour. The square is busy and exciting."
+    words: [vibrant]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Why are the villagers against the new road?" }
+      - { speaker: B, line: "They fear it will sever the village from the town." }
+    prompt: "What does \"sever\" mean here?"
+    options:
+      - { text: "cut off completely", correct: true }
+      - { text: "join up closely", why_wrong: "That is the opposite of what they fear." }
+      - { text: "link up again", why_wrong: "They fear they will lose a link, not get one back." }
+      - { text: "move closer to", why_wrong: "A road can't move a village." }
+      - { text: "make more popular", why_wrong: "B talks about a split, not about how much people like the place." }
+    explanation: "\"Sever\" means to cut something so the parts are no longer joined. The road could split the two places."
+    words: [sever]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Will they build the new stadium?" }
+      - { speaker: B, line: "It's still up in the ___. Nobody has decided yet." }
+    options:
+      - { text: "air", correct: true }
+      - { text: "sun", why_wrong: "\"Up in the sun\" is not the phrase." }
+      - { text: "arms", why_wrong: "\"Up in arms\" means very angry. It has no \"the\"." }
+      - { text: "dark", why_wrong: "\"In the dark\" means not knowing something. \"Up in the dark\" is not a phrase." }
+      - { text: "hill", why_wrong: "\"Up in the hill\" is not a phrase." }
+    explanation: "\"Up in the air\" means not yet decided. Nobody knows if the stadium will be built."
+    words: [up-in-the-air]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "Is the tram line really going to happen?" }
+      - { speaker: B, line: "They've spent millions already. There's no going ___ now." }
+    options:
+      - { text: "back", correct: true }
+      - { text: "forth", why_wrong: "\"No going forth\" is not the phrase." }
+      - { text: "home", why_wrong: "\"No going home\" is not the phrase here." }
+      - { text: "round", why_wrong: "\"No going round\" is not the phrase." }
+      - { text: "under", why_wrong: "\"No going under\" is not the phrase here." }
+    explanation: "\"There's no going back\" means it is too late to stop or change a decision. Too much money is spent."
+    words: [no-going-back]

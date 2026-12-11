@@ -1,0 +1,147 @@
+slug: b2-volunteer-day
+lang: en
+level: B2
+version: 1
+title: Volunteer Day
+theme: Community & charity
+description: Beach clean-ups, charity shops and people who pitch in. The language of giving your time.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Why do you volunteer at the food bank?" }
+      - { speaker: B, line: "I like to give something ___ to my community." }
+    options:
+      - { text: "back", correct: true }
+      - { text: "away", why_wrong: "\"Give away\" means to give something for free, often to get rid of it." }
+      - { text: "over", why_wrong: "\"Give over\" is old slang for \"stop it\"." }
+      - { text: "down", why_wrong: "\"Give down\" is not a phrase." }
+      - { text: "onto", why_wrong: "\"Give onto\" means a window or door opens towards a place." }
+    explanation: "\"Give something back\" means to help the people or place that helped you. B wants to help the community."
+    words: [give-back]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Can I help with the charity run?" }
+      - { speaker: B, line: "Yes, please. We're ___ of people to hand out water." }
+    options:
+      - { text: "short", correct: true }
+      - { text: "empty", why_wrong: "A room can be empty, but we say \"short of people\"." }
+      - { text: "light", why_wrong: "\"Light of people\" is not a phrase." }
+      - { text: "brief", why_wrong: "\"Brief\" means short in time, like a brief talk." }
+      - { text: "thin", why_wrong: "\"Thin of people\" is not the phrase." }
+    explanation: "\"Short of\" means not having enough. They need more people to help."
+    words: [short-of]
+
+  - key: q3
+    kind: scene
+    scene: A beach covered in plastic bottles. Dozens of volunteers in yellow vests fill rubbish bags.
+    context:
+      - { speaker: Organiser, line: "Thanks to you, we've ___ over two tonnes of rubbish today." }
+    options:
+      - { text: "collected", correct: true }
+      - { text: "corrected", why_wrong: "\"Corrected\" means fixed a mistake." }
+      - { text: "connected", why_wrong: "\"Connected\" means joined two things." }
+      - { text: "collapsed", why_wrong: "\"Collapsed\" means fell down suddenly." }
+      - { text: "committed", why_wrong: "\"Committed\" means did something wrong, or promised to do something." }
+    explanation: "\"Collect\" means to bring things together from different places. The volunteers picked up the rubbish."
+    words: [collect]
+
+  - key: q4
+    kind: scene
+    scene: A charity shop. An older volunteer sorts bags of donated clothes into piles on a table.
+    context:
+      - { speaker: Volunteer, line: "Anything that's torn or stained, we ___ to recycling." }
+    options:
+      - { text: "send", correct: true }
+      - { text: "lend", why_wrong: "\"Lend\" means to give for a short time and get back later." }
+      - { text: "mend", why_wrong: "\"Mend\" means to repair. Torn clothes could be repaired, but not \"to recycling\"." }
+      - { text: "bend", why_wrong: "\"Bend\" means to make something curved." }
+      - { text: "tend", why_wrong: "\"Tend to\" means to usually do something, or to look after someone." }
+    explanation: "We \"send\" things to recycling so they can be made into something new. The shop can't sell them."
+    words: [recycling]
+
+  - key: q5
+    kind: grammar
+    prompt: "The money ___ by the volunteers will go to the local hospital."
+    options:
+      - { text: "raised", correct: true }
+      - { text: "rised", why_wrong: "\"Rised\" is not a word. The past of \"rise\" is \"rose\", and here we need \"raised\"." }
+      - { text: "raising", why_wrong: "\"Raising\" means the action is still going on. The money is already raised." }
+      - { text: "risen", why_wrong: "\"Risen\" comes from \"rise\". We need \"raised\", from \"raise\"." }
+      - { text: "rising", why_wrong: "\"Rising\" means going up, like prices." }
+    explanation: "\"The money raised by the volunteers\" means \"the money that the volunteers raised\". We use the past form \"raised\"."
+    grammar_tag: past-participle-phrase
+    words: [raise-money]
+
+  - key: q6
+    kind: grammar
+    prompt: "It's high time the council ___ something about the homeless problem."
+    options:
+      - { text: "did", correct: true }
+      - { text: "does", why_wrong: "After \"It's high time\", we move back in time: \"did\", not \"does\"." }
+      - { text: "done", why_wrong: "\"Done\" needs \"has\" or \"had\" before it." }
+      - { text: "has", why_wrong: "\"Has something\" means owns something. We need \"did\"." }
+      - { text: "will", why_wrong: "\"Will\" needs a verb after it, and \"It's high time\" needs a past form." }
+    explanation: "After \"It's high time\", we use a past form to talk about now: \"did\". It means something should happen soon."
+    grammar_tag: high-time
+    words: [high-time]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "What's your sister like?" }
+      - { speaker: B, line: "She's incredibly selfless. She spends every weekend helping strangers." }
+    prompt: "What does \"selfless\" mean here?"
+    options:
+      - { text: "caring about others", correct: true }
+      - { text: "thinking of herself", why_wrong: "That is the opposite. She helps other people." }
+      - { text: "afraid of people", why_wrong: "She helps strangers, so she isn't afraid of them." }
+      - { text: "bored at weekends", why_wrong: "She is busy helping, so she isn't bored." }
+      - { text: "careless with money", why_wrong: "B doesn't talk about money." }
+    explanation: "A \"selfless\" person thinks more about others than about themselves. She gives her free time to help."
+    words: [selfless]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did the project really help?" }
+      - { speaker: B, line: "Yes, it made a tangible difference. The kids now have a real playground." }
+    prompt: "What does \"tangible\" mean here?"
+    options:
+      - { text: "real and clear", correct: true }
+      - { text: "small and slow", why_wrong: "B says the kids now have a real playground, so the change is big." }
+      - { text: "hard to see", why_wrong: "A new playground is easy to see." }
+      - { text: "short and sweet", why_wrong: "B talks about a lasting result, not about time." }
+      - { text: "costly but fun", why_wrong: "B doesn't talk about the cost." }
+    explanation: "A \"tangible\" result is real and easy to see or touch. The playground shows the change."
+    words: [tangible]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Is it worth helping if I can only give one afternoon?" }
+      - { speaker: B, line: "Of course. Every little ___." }
+    options:
+      - { text: "helps", correct: true }
+      - { text: "hurts", why_wrong: "\"Every little hurts\" is not the phrase." }
+      - { text: "holds", why_wrong: "\"Every little holds\" is not the phrase." }
+      - { text: "heals", why_wrong: "\"Every little heals\" is not the phrase." }
+      - { text: "hopes", why_wrong: "\"Every little hopes\" is not the phrase." }
+    explanation: "\"Every little helps\" means even a small amount of help is useful. One afternoon still matters."
+    words: [every-little-helps]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "Did you organise the whole event by yourself?" }
+      - { speaker: B, line: "No way. Lots of people ___ in to help." }
+    options:
+      - { text: "pitched", correct: true }
+      - { text: "pinched", why_wrong: "\"Pinched\" means pressed skin between two fingers, or stole." }
+      - { text: "punched", why_wrong: "\"Punched\" means hit with a closed hand." }
+      - { text: "patched", why_wrong: "\"Patched\" means fixed a hole with a piece of cloth." }
+      - { text: "parked", why_wrong: "\"Parked\" means left a car somewhere." }
+    explanation: "\"Pitch in\" means to join others and help with a job. Many people helped B."
+    words: [pitch-in]
