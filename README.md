@@ -190,6 +190,26 @@ node scripts/lighthouse.mjs                                    # in a second ter
 
 Restart the server after each build (it reads the built files at start).
 
+## Deploy (one container)
+
+The `Dockerfile` builds the UI, puts it next to the API and starts one server on `$PORT`
+(8000 by default). On every start it runs the migrations and imports the questions; both
+are safe to repeat.
+
+```bash
+docker build -t contextly .
+docker run -p 8000:8000 \
+  -e DATABASE_URL=postgresql+asyncpg://USER:PASSWORD@HOST/DB \
+  -e APP_ORIGIN=https://your.domain \
+  -e JWT_ACCESS_SECRET=... -e JWT_REFRESH_SECRET=... \
+  contextly
+python scripts/smoke.py https://your.domain   # health, page, sign-up, one finished test
+```
+
+The image sets `APP_ENV=production` (no `/docs`) and `COOKIE_SECURE=true`, so serve it
+over HTTPS. Any host that runs a container works (for example a Render web service with a
+Neon or Supabase Postgres). CI builds the image and runs the smoke test against it.
+
 ## Security model (short)
 
 - Login gives two JWTs in HttpOnly cookies: access (10 min, `Path=/api`) and refresh
@@ -207,7 +227,7 @@ Restart the server after each build (it reads the built files at start).
 backend/    FastAPI app (app/), tests, Alembic migrations
 frontend/   SvelteKit SPA
 content/en/ Questions as YAML (checked in CI, imported into Postgres)
-scripts/    secrets, dev runner, portable Postgres
+scripts/    secrets, dev runner, portable Postgres, e2e server, smoke test
 ```
 
 ## Git hooks

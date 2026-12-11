@@ -141,3 +141,41 @@ jobs:
           name: playwright-traces
           path: frontend/test-results
           retention-days: 7
+
+  docker:
+    name: docker (image builds, starts and passes the smoke test)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: contextly
+          POSTGRES_PASSWORD: contextly
+          POSTGRES_DB: contextly
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U contextly"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t contextly .
+      - name: Start the container (plain HTTP here, so cookies are not Secure)
+        run: |
+          docker run -d --name app --network host \
+            -e DATABASE_URL=postgresql+asyncpg://contextly:contextly@localhost:5432/contextly \
+            -e APP_ORIGIN=http://localhost:8000 \
+            -e COOKIE_SECURE=false \
+            -e JWT_ACCESS_SECRET="$(python3 -c 'import secrets;print(secrets.token_urlsafe(64))')" \
+            -e JWT_REFRESH_SECRET="$(python3 -c 'import secrets;print(secrets.token_urlsafe(64))')" \
+            contextly
+          for i in $(seq 1 60); do
+            curl -fs http://localhost:8000/api/v1/health && exit 0
+            sleep 2
+          done
+          docker logs app
+          exit 1
+      - run: python3 scripts/smoke.py http://localhost:8000
+      - name: The API docs are off in production
+        run: test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/docs)" != 200
+      - if: failure()
+        run: docker logs app

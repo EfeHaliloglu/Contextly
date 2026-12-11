@@ -1,0 +1,19 @@
+# Only what the image needs; never secrets.
+.env
+.env.*
+!.env.example
+.git
+.github
+.local
+**/node_modules
+**/__pycache__
+**/.venv
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+frontend/build
+frontend/.svelte-kit
+frontend/test-results
+frontend/playwright-report
+frontend/e2e
+backend/tests

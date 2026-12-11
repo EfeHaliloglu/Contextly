@@ -503,7 +503,8 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 ### M12 — Yayın (isteğe bağlı)
 
-- [ ] **M12.1** Dockerfile: arayüz derlenir, FastAPI tarafından tek kökenden sunulur
+- [x] **M12.1** Dockerfile: arayüz derlenir, FastAPI tarafından tek kökenden sunulur
+  - `Dockerfile` (çok aşamalı, root olmayan kullanıcı, healthcheck) + `scripts/docker-start.sh` (migrasyon + içerik yükleme + uvicorn). CI'daki `docker` işi imajı derler, Postgres ile başlatır ve `scripts/smoke.py` duman testini çalıştırır. M12.2–M12.3 canlıya çıkma kararını ve hesapları bekliyor.
 - [ ] **M12.2** Render ücretsiz web servisi + Neon (veya Supabase) bağlantısı, `COOKIE_SECURE=true`, `/docs` kapalı
 - [ ] **M12.3** Canlıda duman testi: health, kayıt, bir test çözümü
 
