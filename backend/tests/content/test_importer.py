@@ -64,7 +64,7 @@ async def test_changed_content_needs_a_version_bump(db: AsyncSession, tmp_path: 
         await import_bank(db, check_bank(make_bank(tmp_path / "v1-edit", edited)))
     await db.rollback()
 
-    edited["version"] = 2
+    edited["version"] += 1
     report = await run_import(db, make_bank(tmp_path / "v2", edited))
     assert report.updated["tests"] == 1
     assert report.updated["questions"] == 1  # only q1 changed
@@ -80,7 +80,7 @@ async def test_moving_the_correct_option_keeps_ids(db: AsyncSession, tmp_path: P
     }
 
     def swap(d: dict[str, Any]) -> None:
-        d["version"] = 2
+        d["version"] += 1
         opts = q(d)["options"]
         opts[0], opts[3] = opts[3], opts[0]
 
@@ -103,7 +103,7 @@ async def test_removed_question_is_retired_not_deleted(db: AsyncSession, tmp_pat
     await run_import(db, make_bank(tmp_path / "v1", sample_test()))
 
     def drop_last(d: dict[str, Any]) -> None:
-        d["version"] = 2
+        d["version"] += 1
         d["questions"] = d["questions"][:-1]
 
     report = await run_import(db, make_bank(tmp_path / "v2", broken(drop_last)))
