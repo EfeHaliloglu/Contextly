@@ -6,10 +6,27 @@ from typing import Literal
 
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import make_url
 
 from app.core.paths import REPO_ROOT
 
 MIN_SECRET_BYTES = 32
+
+
+def async_database_url(url: str) -> str:
+    """Accept the URL a host gives (Neon, Supabase, Render) and make it asyncpg's.
+
+    `postgres://` / `postgresql://` become `postgresql+asyncpg://`; libpq's `sslmode` becomes
+    asyncpg's `ssl` (same values), and `channel_binding`, which asyncpg does not know, goes.
+    """
+    parsed = make_url(url)
+    if parsed.drivername in ("postgres", "postgresql"):
+        parsed = parsed.set(drivername="postgresql+asyncpg")
+    query = dict(parsed.query)
+    if "sslmode" in query:
+        query.setdefault("ssl", query.pop("sslmode"))
+    query.pop("channel_binding", None)
+    return parsed.set(query=query).render_as_string(hide_password=False)
 
 
 class Settings(BaseSettings):
@@ -35,6 +52,11 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
 
     frontend_dist: Path = REPO_ROOT / "frontend" / "build"
+
+    @field_validator("database_url", "test_database_url")
+    @classmethod
+    def _asyncpg_url(cls, value: str | None) -> str | None:
+        return async_database_url(value) if value else value
 
     @field_validator("jwt_access_secret", "jwt_refresh_secret")
     @classmethod

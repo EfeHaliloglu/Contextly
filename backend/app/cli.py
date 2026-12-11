@@ -60,9 +60,10 @@ def content_import(
 async def _import(result: CheckResult, database_url: str | None) -> ImportReport:
     from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-    from app.core.config import get_settings
+    from app.core.config import async_database_url, get_settings
 
-    engine = create_async_engine(database_url or get_settings().database_url)
+    url = async_database_url(database_url) if database_url else get_settings().database_url
+    engine = create_async_engine(url)
     try:
         session_factory = async_sessionmaker(engine, expire_on_commit=False)
         async with session_factory() as session, session.begin():

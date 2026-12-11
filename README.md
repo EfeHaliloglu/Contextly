@@ -209,6 +209,13 @@ python scripts/smoke.py https://your.domain   # health, page, sign-up, one finis
 The image sets `APP_ENV=production` (no `/docs`) and `COOKIE_SECURE=true`, so serve it
 over HTTPS. Any host that runs a container works (for example a Render web service with a
 Neon or Supabase Postgres). CI builds the image and runs the smoke test against it.
+`DATABASE_URL` can be pasted as the host gives it (`postgresql://…?sslmode=require`);
+the app turns it into the asyncpg form.
+
+Render: Dashboard → New → Blueprint → this repository. `render.yaml` creates the service
+and the JWT secrets; paste only `DATABASE_URL`. The app uses the service's own
+`https://….onrender.com` address as `APP_ORIGIN` unless you set one. On the free plan the
+service sleeps after 15 idle minutes, so the first visit after that takes about a minute.
 
 ## Security model (short)
 
