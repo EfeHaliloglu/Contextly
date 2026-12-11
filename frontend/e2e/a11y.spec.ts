@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { lexiconEntry, missSomeWords, signUp, usePrefs } from './helpers.ts';
+import { asCapableDevice, lexiconEntry, missSomeWords, signUp, usePrefs } from './helpers.ts';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -74,6 +74,7 @@ for (const theme of ['dark', 'light'] as const) {
 
 	test(`a full Lexicon has no axe violations (${theme})`, async ({ page }) => {
 		await usePrefs(page, { theme, motion: 'full' });
+		await asCapableDevice(page);
 		await signUp(page);
 		const [word] = await missSomeWords(page);
 		for (const width of [1280, 375]) {

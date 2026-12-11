@@ -3,7 +3,7 @@
  * (search, filters, word dialog, remove); the Constellation, its keyboard path and its fallbacks.
  */
 import { expect, test } from '@playwright/test';
-import { call, lexiconEntry, missSomeWords, signUp, usePrefs } from './helpers.ts';
+import { asCapableDevice, call, lexiconEntry, missSomeWords, signUp, usePrefs } from './helpers.ts';
 
 test.describe('with reduced motion', () => {
 	test.beforeEach(async ({ page }) => {
@@ -92,6 +92,7 @@ test.describe('with reduced motion', () => {
 test.describe('with full motion', () => {
 	test.beforeEach(async ({ page }) => {
 		await usePrefs(page, { motion: 'full' });
+		await asCapableDevice(page);
 		await signUp(page);
 	});
 
@@ -125,4 +126,16 @@ test.describe('with full motion', () => {
 		await page.keyboard.press('Enter');
 		await expect(page.getByRole('dialog', { name: first })).toBeVisible();
 	});
+});
+
+test('a low-power device gets the list instead of the Constellation', async ({ page }) => {
+	await usePrefs(page, { motion: 'full' });
+	await page.addInitScript(() => {
+		Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 2 });
+	});
+	await signUp(page);
+	await missSomeWords(page);
+	await page.goto('/lexicon?view=stars');
+	await expect(page.getByText('The Constellation needs more graphics power, so here is the list.')).toBeVisible();
+	await expect(page.getByRole('application')).toHaveCount(0);
 });

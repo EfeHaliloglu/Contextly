@@ -72,3 +72,14 @@ export function lexiconEntry(page: Page, headword?: string): Locator {
 	const rows = page.locator('button.entry');
 	return headword ? rows.filter({ has: page.getByText(headword, { exact: true }) }) : rows.first();
 }
+
+/**
+ * Report a capable device. CI runners for private repos have 2 cores, which the Lexicon
+ * (rightly) treats as low-power and answers with the list instead of the Constellation.
+ */
+export async function asCapableDevice(page: Page): Promise<void> {
+	await page.addInitScript(() => {
+		Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 8 });
+		Object.defineProperty(navigator, 'deviceMemory', { get: () => 8 });
+	});
+}

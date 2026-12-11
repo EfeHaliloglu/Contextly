@@ -1,6 +1,6 @@
 import { gzipSync } from 'node:zlib';
 import { expect, test } from '@playwright/test';
-import { lexiconEntry, missSomeWords, signUp, usePrefs } from './helpers.ts';
+import { asCapableDevice, lexiconEntry, missSomeWords, signUp, usePrefs } from './helpers.ts';
 
 const BUDGET = 160 * 1024; // Milestones.md §3: initial JS ≤ 160 KB gzip
 
@@ -24,6 +24,7 @@ for (const path of ['/', '/_lab']) {
 
 test('the Lexicon list stays in budget; three.js loads only for the Constellation', async ({ page }) => {
 	await usePrefs(page, { motion: 'full' });
+	await asCapableDevice(page);
 	await signUp(page);
 	await missSomeWords(page);
 
