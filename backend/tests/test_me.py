@@ -16,7 +16,7 @@ from app.schemas.quiz import TestSummaryOut
 from app.services import stats
 from tests.conftest import make_client, register
 from tests.test_lexicon import _correct_option, _wrong_option
-from tests.test_quiz import A2, B1, answer, code, start
+from tests.test_quiz import B1, answer, code, start
 
 PASSWORD = "long enough pass"  # what conftest.register uses
 
@@ -228,7 +228,7 @@ async def test_stats_for_the_hub(bank: AsyncSession) -> None:
             empty = (await client.get("/api/v1/me/stats")).json()
             assert (empty["today"], empty["streak"], empty["due_words"]) == (0, 0, 0)
             assert empty["weakest_kind"] is None
-            assert empty["next_test"]["slug"] == A2  # no level yet: start at A2
+            assert empty["next_test"]["slug"] == "a2-city-life"  # no level: first A2 by title
 
             await _finish(client, bank, B1, wrong={0, 1, 2})
             after = (await client.get("/api/v1/me/stats")).json()
@@ -236,7 +236,7 @@ async def test_stats_for_the_hub(bank: AsyncSession) -> None:
             assert sum(s["answered"] for s in after["skills"]) == 8
             assert sum(s["correct"] for s in after["skills"]) == 5
             assert after["weakest_kind"] is not None
-            assert after["next_test"]["slug"] == A2  # B1 is done; A2 is new and nearer
+            assert after["next_test"]["slug"] == "a2-city-life"  # B1 is done; A2 is nearer
 
             clock.shift(timedelta(days=1, minutes=1))
             await client.post("/api/v1/auth/refresh")

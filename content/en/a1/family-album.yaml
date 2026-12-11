@@ -1,0 +1,147 @@
+slug: a1-family-album
+lang: en
+level: A1
+version: 1
+title: Family Album
+theme: Family
+description: Aunts, grandparents and very old photos. Ten easy questions about the people in your family.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Who is this in the photo?" }
+      - { speaker: B, line: "That's my ___. She's my mum's sister." }
+    options:
+      - { text: "aunt", correct: true }
+      - { text: "uncle", why_wrong: "An uncle is a man. B says \"she\"." }
+      - { text: "niece", why_wrong: "A \"niece\" is the daughter of your brother or sister." }
+      - { text: "cousin", why_wrong: "A \"cousin\" is the child of your aunt or uncle." }
+      - { text: "nephew", why_wrong: "A \"nephew\" is a boy. B says \"she\"." }
+    explanation: "Your \"aunt\" is the sister of your mum or your dad. The woman in the photo is an aunt."
+    words: [aunt]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Do you look like your dad?" }
+      - { speaker: B, line: "Yes, everyone says I look ___ him." }
+    options:
+      - { text: "like", correct: true }
+      - { text: "same", why_wrong: "We say \"the same as him\", not \"look same him\"." }
+      - { text: "alike", why_wrong: "\"Alike\" goes at the end: \"We look alike\"." }
+      - { text: "likes", why_wrong: "We don't add \"s\" here. We say \"look like\"." }
+      - { text: "liked", why_wrong: "\"Liked\" is for the past. Here we need \"look like\"." }
+    explanation: "\"Look like\" someone means your face is a lot like the face of that person. B and the dad look the same."
+    words: [look-like]
+
+  - key: q3
+    kind: scene
+    scene: An old photo album on a table. A grandmother turns the pages slowly. Her grandson sits next to her.
+    context:
+      - { speaker: Grandma, line: "This is me when I ___ ten years old." }
+    options:
+      - { text: "was", correct: true }
+      - { text: "is", why_wrong: "\"Is\" is for he, she and it, and for now." }
+      - { text: "am", why_wrong: "\"Am\" is for now. Grandma talks about the past." }
+      - { text: "be", why_wrong: "We need \"was\" here. \"When I be\" is not correct." }
+      - { text: "has", why_wrong: "\"Has\" is about things you own. For age, we use \"be\": \"I was ten\"." }
+    explanation: "\"Was\" is the past of \"am\" and \"is\". Grandma talks about a time long ago, when she was a child."
+    words: [photo]
+
+  - key: q4
+    kind: scene
+    scene: A wedding photo from 1985. A young man in a grey suit smiles next to a woman in white.
+    context:
+      - { speaker: Grandson, line: "Wow, Grandpa looks so ___ in this photo!" }
+    options:
+      - { text: "young", correct: true }
+      - { text: "younger", why_wrong: "\"So\" does not go with \"younger\". We say \"so young\" or \"much younger\"." }
+      - { text: "youth", why_wrong: "\"Youth\" is a noun. After \"looks so\", we need \"young\"." }
+      - { text: "youngly", why_wrong: "\"Youngly\" is not a word." }
+      - { text: "older", why_wrong: "In an old photo, people look younger, not older." }
+    explanation: "\"Young\" means not old. In the photo from 1985, he is a young man."
+    words: [young]
+
+  - key: q5
+    kind: grammar
+    prompt: "My brother is ___ than me. He's 15 and I'm 12."
+    options:
+      - { text: "older", correct: true }
+      - { text: "oldest", why_wrong: "\"Oldest\" is for three or more. Here we look at two people." }
+      - { text: "elder", why_wrong: "We use \"elder\" before a noun, like \"my elder brother\". With \"than\", we say \"older\"." }
+      - { text: "olders", why_wrong: "We never add \"s\" here. We say \"older\"." }
+      - { text: "as old", why_wrong: "\"As old\" needs \"as\" after it, and it means the same age." }
+    explanation: "We use \"older than\" to talk about the age of two people. The brother is 15, so he is older."
+    grammar_tag: comparatives
+    words: [older]
+
+  - key: q6
+    kind: grammar
+    prompt: "My parents live in Rome. ___ house is very old."
+    options:
+      - { text: "Their", correct: true }
+      - { text: "There", why_wrong: "\"There\" is for places. We need \"their\" to show the house belongs to them." }
+      - { text: "Them", why_wrong: "\"Them\" can't go before \"house\". We say \"their house\"." }
+      - { text: "Theirs", why_wrong: "\"Theirs\" goes alone, with no word after it." }
+      - { text: "Thier", why_wrong: "This is a spelling mistake. We write \"their\"." }
+    explanation: "We use \"their\" to show that something belongs to two or more people. The house belongs to the parents."
+    grammar_tag: possessive-their
+    words: [parents]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is your grandfather still working?" }
+      - { speaker: B, line: "No, he's retired. He stopped working last year." }
+    prompt: "What does \"retired\" mean here?"
+    options:
+      - { text: "not working now", correct: true }
+      - { text: "working at home", why_wrong: "B says he stopped working. He doesn't work at home." }
+      - { text: "looking for work", why_wrong: "He doesn't want work. He stopped last year." }
+      - { text: "on holiday now", why_wrong: "A holiday is short. He stopped working, and he will not go back." }
+      - { text: "very tired now", why_wrong: "B does not talk about how he feels." }
+    explanation: "\"Retired\" means you stopped working, often because you are old. The grandfather stopped last year."
+    words: [retired]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Your little sister is so quiet." }
+      - { speaker: B, line: "She's shy. She doesn't like to talk to new people." }
+    prompt: "What does \"shy\" mean here?"
+    options:
+      - { text: "a bit afraid", correct: true }
+      - { text: "a bit sad", why_wrong: "B doesn't say she is sad. She doesn't like to talk to new people." }
+      - { text: "very tired", why_wrong: "B does not talk about sleep." }
+      - { text: "very angry", why_wrong: "A says she is quiet. Angry people are often loud." }
+      - { text: "a bit ill", why_wrong: "B does not talk about her health." }
+    explanation: "\"Shy\" means a bit afraid or nervous with people you don't know. The sister doesn't like to talk to them."
+    words: [shy]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Who do you live with?" }
+      - { speaker: B, line: "My mum. My parents ___ up when I was five." }
+    options:
+      - { text: "broke", correct: true }
+      - { text: "broken", why_wrong: "We need the past here: \"broke\", not \"broken\"." }
+      - { text: "grew", why_wrong: "\"Grow up\" means to become an adult." }
+      - { text: "gave", why_wrong: "\"Give up\" means to stop trying." }
+      - { text: "made", why_wrong: "\"Make up\" means to be friends again. It is the opposite." }
+    explanation: "\"Break up\" means to stop being a couple. The parents do not live together now."
+    words: [break-up]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "Your baby boy is so sweet!" }
+      - { speaker: B, line: "Thanks. He ___ after his dad. Look at his eyes." }
+    options:
+      - { text: "takes", correct: true }
+      - { text: "looks", why_wrong: "\"Look after\" means to take care of someone. A baby can't do that." }
+      - { text: "gets", why_wrong: "\"Get after\" is not a phrase." }
+      - { text: "comes", why_wrong: "\"Come after\" means to follow someone." }
+      - { text: "runs", why_wrong: "\"Run after\" means to chase someone." }
+    explanation: "\"Take after\" someone means to look or act like an older family member. The baby looks like his dad."
+    words: [take-after]

@@ -1,0 +1,119 @@
+slug: a1-what-to-wear
+lang: en
+level: A1
+version: 1
+title: What to Wear
+theme: Clothes
+description: Coats, shoes and a new dress. The words you need to talk about your clothes.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "It's cold today." }
+      - { speaker: B, line: "Yes. ___ your coat. It's on the chair." }
+    options:
+      - { text: "Put on", correct: true }
+      - { text: "Put in", why_wrong: "\"Put in\" means to place something inside a thing." }
+      - { text: "Take off", why_wrong: "\"Take off\" is the opposite. You take clothes off your body." }
+      - { text: "Turn on", why_wrong: "\"Turn on\" is for machines and lights." }
+      - { text: "Get on", why_wrong: "We \"get on\" a bus or a train." }
+    explanation: "\"Put on\" means to start to wear clothes. It is cold, so A needs a coat."
+    words: [put-on, coat]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "I like your shoes." }
+      - { speaker: B, line: "Thanks! ___ new. I got them on Saturday." }
+    options:
+      - { text: "They're", correct: true }
+      - { text: "Their", why_wrong: "\"Their\" shows that a thing belongs to them. We need \"They're\" (they are)." }
+      - { text: "There", why_wrong: "\"There\" is for places. We need \"They're\" (they are)." }
+      - { text: "Those", why_wrong: "\"Those\" needs \"are\" after it: \"Those are new\"." }
+      - { text: "These", why_wrong: "\"These\" needs \"are\" after it: \"These are new\"." }
+    explanation: "\"They're\" means \"they are\". The shoes are new, so B says \"They're new\"."
+    words: [shoes]
+
+  - key: q3
+    kind: scene
+    scene: A clothes shop. A man looks at a blue shirt. A young shop worker comes over.
+    context:
+      - { speaker: Worker, line: "Can I help you?" }
+      - { speaker: Man, line: "Yes. How much ___ this shirt?" }
+    options:
+      - { text: "is", correct: true }
+      - { text: "are", why_wrong: "We use \"are\" for two or more. \"This shirt\" is one thing." }
+      - { text: "am", why_wrong: "\"Am\" only goes with \"I\"." }
+      - { text: "be", why_wrong: "We need \"is\" here. \"How much be\" is not correct." }
+      - { text: "do", why_wrong: "\"Do\" needs another verb, like \"How much does it cost?\"" }
+    explanation: "We ask \"How much is...?\" for one thing. For two or more, we say \"How much are...?\""
+    words: [how-much, shirt]
+
+  - key: q4
+    kind: scene
+    scene: A bedroom. A girl stands in front of a mirror in a new red dress. Her sister watches from the door.
+    context:
+      - { speaker: Sister, line: "That dress looks ___ on you!" }
+    options:
+      - { text: "great", correct: true }
+      - { text: "greatly", why_wrong: "We need \"great\" after \"looks\". \"Greatly\" does not go here." }
+      - { text: "nicely", why_wrong: "After \"looks\", we say \"nice\", not \"nicely\"." }
+      - { text: "goodly", why_wrong: "\"Goodly\" is not used here. We say \"looks good\" or \"looks great\"." }
+      - { text: "greater", why_wrong: "\"Greater\" is for two things. The sister talks about one dress." }
+    explanation: "After \"look\", we use words like \"great\" or \"nice\", not \"greatly\" or \"nicely\". The sister likes the dress."
+    words: [dress]
+
+  - key: q5
+    kind: grammar
+    prompt: "Whose jacket is this? Is it ___?"
+    options:
+      - { text: "yours", correct: true }
+      - { text: "your", why_wrong: "\"Your\" needs a word after it, like \"your jacket\". Alone, we say \"yours\"." }
+      - { text: "you're", why_wrong: "\"You're\" means \"you are\"." }
+      - { text: "your's", why_wrong: "We never write \"your's\". We say \"yours\"." }
+      - { text: "you's", why_wrong: "\"You's\" is not a word. We say \"yours\"." }
+    explanation: "\"Yours\" means \"your thing\". We use it alone, with no word after it."
+    grammar_tag: possessive-pronouns
+    words: [jacket]
+
+  - key: q6
+    kind: grammar
+    prompt: "Today I'm ___ a black T-shirt and jeans."
+    options:
+      - { text: "wearing", correct: true }
+      - { text: "carrying", why_wrong: "\"Carrying\" means holding in your hands or arms. Clothes are on your body." }
+      - { text: "putting", why_wrong: "\"Putting\" needs \"on\" after it. It also means you are not ready yet." }
+      - { text: "dressing", why_wrong: "We don't say \"dressing a T-shirt\". We say \"wearing a T-shirt\"." }
+      - { text: "weared", why_wrong: "\"Weared\" is not a word. After \"I'm\", we need \"wearing\"." }
+    explanation: "We use \"wear\" for clothes that are on your body. \"I'm wearing\" tells us about today, right now."
+    grammar_tag: present-continuous
+    words: [wear]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Do these trousers fit?" }
+      - { speaker: B, line: "No, they're too tight. I need a bigger size." }
+    prompt: "What does \"tight\" mean here?"
+    options:
+      - { text: "too small", correct: true }
+      - { text: "too long", why_wrong: "Length is not the problem. B needs a bigger size." }
+      - { text: "too old", why_wrong: "B does not talk about age. B needs a bigger size." }
+      - { text: "too dark", why_wrong: "B does not talk about how they look. B needs a bigger size." }
+      - { text: "too cheap", why_wrong: "B does not talk about money." }
+    explanation: "\"Tight\" means too small, so the clothes press on your body. B needs a bigger size."
+    words: [tight]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Your shirt is dirty. You can't go to the party like that." }
+      - { speaker: B, line: "OK, I'll ___ and put on a clean one." }
+    options:
+      - { text: "take it off", correct: true }
+      - { text: "take it on", why_wrong: "\"Take on\" means to start a job, or to start a fight." }
+      - { text: "take it out", why_wrong: "\"Take out\" means to bring something out of a box or a bag." }
+      - { text: "take it up", why_wrong: "\"Take up\" means to start a new sport." }
+      - { text: "take it in", why_wrong: "\"Take in\" means to understand, or to make clothes smaller." }
+    explanation: "\"Take off\" means to remove clothes from your body. B will change the dirty shirt."
+    words: [take-off]

@@ -1,0 +1,120 @@
+slug: c1-writers-room
+lang: en
+level: C1
+version: 1
+title: The Writers' Room
+theme: Books & writing
+description: Blank pages, harsh editors and a plot nobody can follow. The language of people who write for a living.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "How's the novel going?" }
+      - { speaker: B, line: "Terribly. I've had writer's ___ for three weeks." }
+    options:
+      - { text: "block", correct: true }
+      - { text: "break", why_wrong: "\"Writer's break\" is not the phrase. We say \"writer's block\"." }
+      - { text: "lock", why_wrong: "\"Writer's lock\" is not the phrase." }
+      - { text: "wall", why_wrong: "\"Writer's wall\" is not the phrase." }
+      - { text: "blank", why_wrong: "\"Writer's blank\" is not the phrase." }
+    explanation: "\"Writer's block\" is when a writer can't think of anything to write. B has been stuck for weeks."
+    words: [writers-block]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Did your editor like the first chapter?" }
+      - { speaker: B, line: "Not really. She said the dialogue felt ___. Nobody talks like that." }
+    options:
+      - { text: "stilted", correct: true }
+      - { text: "stifled", why_wrong: "\"Stifled\" means stopped or held back." }
+      - { text: "slanted", why_wrong: "\"Slanted\" means not straight, or not fair." }
+      - { text: "salted", why_wrong: "\"Salted\" means with salt added." }
+      - { text: "stunted", why_wrong: "\"Stunted\" means not grown to the normal size." }
+    explanation: "\"Stilted\" means stiff and not natural. The characters don't sound like real people."
+    words: [stilted]
+
+  - key: q3
+    kind: scene
+    scene: A writers' room for a TV drama. Six writers sit round a table covered in coffee cups. One of them pins a card to the wall.
+    context:
+      - { speaker: Head writer, line: "OK, the twist in episode five. Let's ___ some ideas." }
+    options:
+      - { text: "brainstorm", correct: true }
+      - { text: "brainwash", why_wrong: "\"Brainwash\" means to force someone to believe something." }
+      - { text: "breakdown", why_wrong: "\"Breakdown\" is a noun, not a verb." }
+      - { text: "broadcast", why_wrong: "\"Broadcast\" means to send out on TV or radio." }
+      - { text: "barnstorm", why_wrong: "\"Barnstorm\" means to travel around and give speeches." }
+    explanation: "\"Brainstorm\" means to share many ideas quickly in a group. The writers need ideas for the twist."
+    words: [brainstorm]
+
+  - key: q4
+    kind: scene
+    scene: A bookshop at night. An author signs books for a long line of fans. A teenager holds out an old, worn copy.
+    context:
+      - { speaker: Teen, line: "Your book changed my life. How do you make your characters so ___?" }
+    options:
+      - { text: "believable", correct: true }
+      - { text: "believing", why_wrong: "\"Believing\" is what a person does. Characters are \"believable\"." }
+      - { text: "believer", why_wrong: "A \"believer\" is a person who believes." }
+      - { text: "believed", why_wrong: "\"Believed\" needs a person who believes, like \"believed by readers\"." }
+      - { text: "believably", why_wrong: "\"Believably\" tells us how something is done. After \"make... so\", we need \"believable\"." }
+    explanation: "\"Believable\" means it seems real, so you can believe in it. The characters feel like real people."
+    words: [believable]
+
+  - key: q5
+    kind: grammar
+    prompt: "So gripping ___ that I read the whole book in one night."
+    options:
+      - { text: "was the plot", correct: true }
+      - { text: "the plot was", why_wrong: "After \"So gripping\" at the start, the order changes: \"was the plot\"." }
+      - { text: "the plot is", why_wrong: "The order is wrong, and we need the past here." }
+      - { text: "was a plot", why_wrong: "We need \"the\", not \"a\": \"was the plot\"." }
+      - { text: "were the plot", why_wrong: "\"The plot\" is one thing, so we need \"was\"." }
+    explanation: "When \"So\" + adjective starts a sentence, the verb comes first: \"was the plot\". It adds strong focus."
+    grammar_tag: inversion-so
+    words: [gripping]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "The author, who's latest book sold a million copies, is visiting our school." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "who's latest", correct: true }
+      - { text: "The author", why_wrong: "\"The author\" is correct." }
+      - { text: "sold a million", why_wrong: "\"Sold a million\" is correct." }
+      - { text: "is visiting", why_wrong: "\"Is visiting\" is correct. It is a plan for the near future." }
+      - { text: "our school", why_wrong: "\"Our school\" is correct." }
+    explanation: "\"Who's\" means \"who is\". To show that the book belongs to the author, we need \"whose\": \"whose latest book\"."
+    grammar_tag: whose-whos
+    words: [latest]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did you enjoy the book?" }
+      - { speaker: B, line: "The writing is beautiful, but the plot is so convoluted. I got lost halfway." }
+    prompt: "What does \"convoluted\" mean here?"
+    options:
+      - { text: "too complicated", correct: true }
+      - { text: "too predictable", why_wrong: "If it were predictable, B wouldn't get lost." }
+      - { text: "very old-fashioned", why_wrong: "B talks about how hard the plot is to follow." }
+      - { text: "quite violent", why_wrong: "B doesn't talk about violence." }
+      - { text: "very romantic", why_wrong: "B doesn't talk about love." }
+    explanation: "\"Convoluted\" means so complicated that it is hard to follow. B got lost in the middle of the book."
+    words: [convoluted]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Should I add another chapter about the war?" }
+      - { speaker: B, line: "No. Don't ___ it. The ending is perfect as it is." }
+    options:
+      - { text: "overdo", correct: true }
+      - { text: "outdo", why_wrong: "\"Outdo\" means to do better than someone." }
+      - { text: "overdue", why_wrong: "\"Overdue\" means late." }
+      - { text: "overrun", why_wrong: "\"Overrun\" means to go over a time limit, or to fill a place." }
+      - { text: "overeat", why_wrong: "\"Overeat\" means to eat too much." }
+    explanation: "\"Overdo it\" means to do too much of something. One more chapter would make the book worse."
+    words: [overdo]

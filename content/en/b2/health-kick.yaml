@@ -1,0 +1,118 @@
+slug: b2-health-kick
+lang: en
+level: B2
+version: 1
+title: Health Kick
+theme: Health & fitness
+description: No sugar, early workouts and a doctor's warning. How people talk about getting fit.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "You look great! Have you lost weight?" }
+      - { speaker: B, line: "A bit. I've ___ sugar completely." }
+    options:
+      - { text: "cut out", correct: true }
+      - { text: "cut off", why_wrong: "\"Cut off\" means to stop a supply, or to separate." }
+      - { text: "cut up", why_wrong: "\"Cut up\" means to cut into small pieces." }
+      - { text: "cut in", why_wrong: "\"Cut in\" means to interrupt someone." }
+      - { text: "cut short", why_wrong: "\"Cut short\" means to end something early." }
+    explanation: "\"Cut out\" means to stop eating or doing something completely. B doesn't eat sugar any more."
+    words: [cut-out]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "How often do you work out?" }
+      - { speaker: B, line: "Four times a week. I'm trying to get in ___ for the summer." }
+    options:
+      - { text: "shape", correct: true }
+      - { text: "form", why_wrong: "\"In form\" is not the phrase here. We say \"in shape\"." }
+      - { text: "line", why_wrong: "\"Get in line\" means to join a queue." }
+      - { text: "touch", why_wrong: "\"Get in touch\" means to contact someone." }
+      - { text: "order", why_wrong: "\"Get in order\" means to organise things." }
+    explanation: "\"Get in shape\" means to make your body fit and strong. B exercises four times a week."
+    words: [in-shape]
+
+  - key: q3
+    kind: scene
+    scene: A gym at six in the morning. A trainer watches a woman lift a heavy weight. Her back is curved.
+    context:
+      - { speaker: Trainer, line: "Stop! Keep your back straight, or you'll ___ an injury." }
+    options:
+      - { text: "risk", correct: true }
+      - { text: "rest", why_wrong: "\"Rest\" means to relax and not move." }
+      - { text: "rush", why_wrong: "\"Rush\" means to hurry." }
+      - { text: "race", why_wrong: "\"Race\" means to run against someone." }
+      - { text: "rise", why_wrong: "\"Rise\" means to go up." }
+    explanation: "\"Risk an injury\" means there is a danger that you get hurt. The trainer wants her to lift safely."
+    words: [risk]
+
+  - key: q4
+    kind: scene
+    scene: A doctor's office. A man in his fifties looks at his test results. The doctor points at one number.
+    context:
+      - { speaker: Doctor, line: "Your blood pressure is a bit high. You need to ___ on salt." }
+    options:
+      - { text: "cut back", correct: true }
+      - { text: "go back", why_wrong: "\"Go back on\" means to break a promise." }
+      - { text: "fall back", why_wrong: "\"Fall back on\" means to use something when other things fail." }
+      - { text: "come back", why_wrong: "\"Come back\" means to return." }
+      - { text: "hold back", why_wrong: "\"Hold back\" means to stop yourself, but we don't say it with \"on salt\"." }
+    explanation: "\"Cut back on\" means to use or eat less of something. The man should eat less salt."
+    words: [cut-back-on]
+
+  - key: q5
+    kind: grammar
+    prompt: "You'd better ___ before you run."
+    options:
+      - { text: "stretch", correct: true }
+      - { text: "to stretch", why_wrong: "After \"had better\", we don't use \"to\"." }
+      - { text: "stretching", why_wrong: "After \"had better\", we need the simple verb: \"stretch\"." }
+      - { text: "stretched", why_wrong: "\"You'd better\" talks about now, so we need \"stretch\"." }
+      - { text: "stretches", why_wrong: "We don't add \"s\" after \"had better\"." }
+    explanation: "\"You'd better\" (you had better) + verb gives strong advice. Stretching before a run helps you avoid injuries."
+    grammar_tag: had-better
+    words: [had-better]
+
+  - key: q6
+    kind: grammar
+    prompt: "My doctor advised me ___ more water."
+    options:
+      - { text: "to drink", correct: true }
+      - { text: "drinking", why_wrong: "After \"advised me\", we need \"to\" + verb." }
+      - { text: "for drink", why_wrong: "\"For\" doesn't go here. We say \"advised me to drink\"." }
+      - { text: "that drink", why_wrong: "\"That drink\" is not correct here." }
+      - { text: "to drinking", why_wrong: "After \"to\" here, we use \"drink\", not \"drinking\"." }
+    explanation: "We say \"advise someone to do\" something. The doctor told the speaker to drink more water."
+    grammar_tag: advise-to
+    words: [advise]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Why do you go to the gym every evening?" }
+      - { speaker: B, line: "My job is very sedentary. I sit at a desk for nine hours." }
+    prompt: "What does \"sedentary\" mean here?"
+    options:
+      - { text: "with little movement", correct: true }
+      - { text: "with lots of travel", why_wrong: "B sits at a desk all day. There's no travel." }
+      - { text: "with long breaks", why_wrong: "B sits for nine hours, so there aren't long breaks." }
+      - { text: "with early starts", why_wrong: "B talks about sitting, not about the time the day starts." }
+      - { text: "with good friends", why_wrong: "B doesn't talk about the people at work." }
+    explanation: "\"Sedentary\" means with a lot of sitting and very little movement. B sits at a desk all day."
+    words: [sedentary]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "How are you feeling these days?" }
+      - { speaker: B, line: "Never better. I'm as fit as a ___." }
+    options:
+      - { text: "fiddle", correct: true }
+      - { text: "fish", why_wrong: "\"Fit as a fish\" is not a phrase." }
+      - { text: "horse", why_wrong: "\"Fit as a horse\" is not the phrase. We say \"strong as a horse\"." }
+      - { text: "bird", why_wrong: "\"Fit as a bird\" is not a phrase." }
+      - { text: "button", why_wrong: "\"Cute as a button\" is a phrase, but not \"fit as a button\"." }
+    explanation: "\"As fit as a fiddle\" means very healthy and strong. B feels great."
+    words: [fit-as-a-fiddle]

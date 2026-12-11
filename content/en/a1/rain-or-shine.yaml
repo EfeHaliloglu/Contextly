@@ -1,0 +1,118 @@
+slug: a1-rain-or-shine
+lang: en
+level: A1
+version: 1
+title: Rain or Shine
+theme: Weather
+description: Sun, snow and a lot of rain. Easy words to talk about the weather every day.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "What's the weather like today?" }
+      - { speaker: B, line: "It's ___. Take an umbrella." }
+    options:
+      - { text: "raining", correct: true }
+      - { text: "sunny", why_wrong: "If it is sunny, you don't need an \"umbrella\"." }
+      - { text: "rains", why_wrong: "After \"It's\", we need the \"-ing\" form: \"It's raining\"." }
+      - { text: "windy", why_wrong: "Wind is not a reason for an \"umbrella\". It is for rain." }
+      - { text: "cloudy", why_wrong: "\"Cloudy\" means there are clouds, but no rain yet. You don't need an \"umbrella\"." }
+    explanation: "\"It's raining\" means rain is falling now. B says to take an \"umbrella\", so it is wet outside."
+    words: [rain, umbrella]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Is it cold outside?" }
+      - { speaker: B, line: "No, it's really ___. You don't need a jumper." }
+    options:
+      - { text: "warm", correct: true }
+      - { text: "cool", why_wrong: "\"Cool\" means a little cold. B says you don't need warm clothes." }
+      - { text: "wet", why_wrong: "\"Wet\" is about rain, not about how hot it is." }
+      - { text: "dark", why_wrong: "\"Dark\" means there is no light." }
+      - { text: "snow", why_wrong: "\"Snow\" is a noun, and snow is cold." }
+    explanation: "\"Warm\" means a little hot, in a nice way. B says you don't need warm clothes."
+    words: [warm]
+
+  - key: q3
+    kind: scene
+    scene: A beach in August. The sky is blue. A family puts their towels down on the sand.
+    context:
+      - { speaker: Dad, line: "It's so ___ today. Let's go in the water." }
+    options:
+      - { text: "hot", correct: true }
+      - { text: "cold", why_wrong: "If it is cold, people don't want to go in the water." }
+      - { text: "icy", why_wrong: "\"Icy\" means very cold, with ice. The sky is blue and it is August." }
+      - { text: "dark", why_wrong: "The sky is blue, so it is not dark." }
+      - { text: "late", why_wrong: "\"Late\" is about time, not the weather." }
+    explanation: "\"Hot\" means very warm. On a hot day, people like to go in the water."
+    words: [hot]
+
+  - key: q4
+    kind: scene
+    scene: A winter morning. Everything outside the window is white. A small boy wakes up and runs to look.
+    context:
+      - { speaker: Boy, line: "Mum! It's ___! Can I go outside and play?" }
+    options:
+      - { text: "snowing", correct: true }
+      - { text: "snows", why_wrong: "After \"It's\", we need \"snowing\", not \"snows\"." }
+      - { text: "raining", why_wrong: "Rain doesn't make everything white. Snow does." }
+      - { text: "snowed", why_wrong: "\"It's snowed\" is not correct here. We say \"It's snowing\"." }
+      - { text: "snowly", why_wrong: "\"Snowly\" is not a word." }
+    explanation: "\"It's snowing\" means snow is falling now. Everything is white, and the boy wants to play in it."
+    words: [snow]
+
+  - key: q5
+    kind: grammar
+    prompt: "It ___ a lot here in winter."
+    options:
+      - { text: "rains", correct: true }
+      - { text: "rained", why_wrong: "\"Rained\" is for the past. Here we talk about every winter." }
+      - { text: "raining", why_wrong: "\"Raining\" needs \"is\" before it. For things that happen often, we say \"it rains\"." }
+      - { text: "is rain", why_wrong: "We don't put \"is\" before \"rain\" here. We say \"it rains\"." }
+      - { text: "rainy", why_wrong: "\"Rainy\" is not a verb. We say \"it rains\"." }
+    explanation: "We use the present for things that happen again and again. With \"it\", we add \"s\": \"it rains\"."
+    grammar_tag: present-simple
+    words: [winter]
+
+  - key: q6
+    kind: grammar
+    prompt: "___ cold today. Wear a hat."
+    options:
+      - { text: "It's", correct: true }
+      - { text: "Its", why_wrong: "\"Its\" shows that a thing has something. We need \"It's\" (it is)." }
+      - { text: "He's", why_wrong: "\"He\" is for a man or a boy. For the weather, we use \"it\"." }
+      - { text: "They", why_wrong: "\"They\" is for two or more. For the weather, we use \"it\"." }
+      - { text: "This", why_wrong: "\"This cold\" is about an illness in your nose. For the weather, we say \"It's cold\"." }
+    explanation: "We use \"it\" to talk about the weather: \"It's cold\", \"It's sunny\". \"It's\" means \"it is\"."
+    grammar_tag: it-weather
+    words: [cold]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Can we eat in the park today?" }
+      - { speaker: B, line: "Maybe not. It's very cloudy. I think it will rain." }
+    prompt: "What does \"cloudy\" mean here?"
+    options:
+      - { text: "the sky is grey", correct: true }
+      - { text: "the sky is blue", why_wrong: "A blue sky means good weather. B thinks it will rain." }
+      - { text: "it is very hot", why_wrong: "B does not talk about heat. B talks about the sky." }
+      - { text: "there is snow", why_wrong: "B does not talk about snow. B thinks it will rain." }
+      - { text: "it is night", why_wrong: "B talks about the park today, in the day." }
+    explanation: "\"Cloudy\" means there are a lot of clouds and the sky is grey. Then rain can come."
+    words: [cloudy]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Do you want to go for a walk?" }
+      - { speaker: B, line: "Not now. It's ___ cats and dogs!" }
+    options:
+      - { text: "raining", correct: true }
+      - { text: "snowing", why_wrong: "The phrase is \"raining cats and dogs\". It is about a lot of rain." }
+      - { text: "playing", why_wrong: "\"Playing cats and dogs\" is not a phrase." }
+      - { text: "falling", why_wrong: "\"Falling cats and dogs\" is not the phrase. We say \"raining\"." }
+      - { text: "running", why_wrong: "\"Running cats and dogs\" is not a phrase." }
+    explanation: "\"It's raining cats and dogs\" means there is a lot of rain. B doesn't want to walk in heavy rain."
+    words: [raining-cats-and-dogs]

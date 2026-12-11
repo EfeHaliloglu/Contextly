@@ -1,0 +1,147 @@
+slug: b2-tech-talk
+lang: en
+level: B2
+version: 1
+title: Tech Talk
+theme: Technology
+description: Hacked laptops, dodgy websites and phones you can't put down. Ten questions about life online.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Why is my laptop so slow?" }
+      - { speaker: B, line: "You should ___ it. It hasn't been turned off for weeks." }
+    options:
+      - { text: "restart", correct: true }
+      - { text: "restore", why_wrong: "\"Restore\" means to bring something back to an earlier state." }
+      - { text: "repeat", why_wrong: "\"Repeat\" means to do or say again." }
+      - { text: "restrict", why_wrong: "\"Restrict\" means to put a limit on something." }
+      - { text: "resort", why_wrong: "A \"resort\" is a holiday place." }
+    explanation: "\"Restart\" means to turn a computer off and on again. This often makes a slow laptop faster."
+    words: [restart]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Did you read the new privacy rules?" }
+      - { speaker: B, line: "No one reads them. I clicked 'I ___' and that was it." }
+    options:
+      - { text: "agree", correct: true }
+      - { text: "agreed", why_wrong: "The button says \"I agree\", in the present." }
+      - { text: "argue", why_wrong: "\"Argue\" means to disagree in an angry way." }
+      - { text: "admit", why_wrong: "\"Admit\" means to say that something bad is true." }
+      - { text: "allow", why_wrong: "\"Allow\" needs an object: \"I allow it\"." }
+    explanation: "Clicking \"I agree\" means you accept the rules. B did it without reading them."
+    words: [agree]
+
+  - key: q3
+    kind: scene
+    scene: An open-plan office. A new employee clicks a link in an email. The screen goes black, and a message asks for money.
+    context:
+      - { speaker: IT manager, line: "Don't touch anything! I think your computer has been ___." }
+    options:
+      - { text: "hacked", correct: true }
+      - { text: "hooked", why_wrong: "\"Hooked\" means caught on a hook, or unable to stop doing something." }
+      - { text: "hatched", why_wrong: "\"Hatched\" is what happens when a baby bird comes out of an egg." }
+      - { text: "hiked", why_wrong: "\"Hiked\" means walked a long way, or pushed a price up fast." }
+      - { text: "packed", why_wrong: "\"Packed\" means put into a bag or a box." }
+    explanation: "\"Hacked\" means someone got into the computer without permission. The link let them in."
+    words: [hack]
+
+  - key: q4
+    kind: scene
+    scene: A family kitchen. A teenager stares at his phone during dinner. His mother takes the phone away.
+    context:
+      - { speaker: Mother, line: "You're ___ to that thing. One hour a day from now on." }
+    options:
+      - { text: "addicted", correct: true }
+      - { text: "admitted", why_wrong: "\"Admitted\" means let in, or said that something is true." }
+      - { text: "adapted", why_wrong: "\"Adapted\" means changed to fit a new situation." }
+      - { text: "addressed", why_wrong: "\"Addressed\" means spoke to someone, or wrote an address on a letter." }
+      - { text: "adopted", why_wrong: "\"Adopted\" means took a child into your family." }
+    explanation: "\"Addicted to\" means you can't stop doing or using something. The boy uses his phone too much."
+    words: [addicted]
+
+  - key: q5
+    kind: grammar
+    prompt: "If I ___ about the data leak, I would have changed my password."
+    options:
+      - { text: "had known", correct: true }
+      - { text: "would know", why_wrong: "We don't use \"would\" after \"if\" here. We need \"had known\"." }
+      - { text: "have known", why_wrong: "We need \"had\", not \"have\", after \"if\" about the past." }
+      - { text: "had knew", why_wrong: "After \"had\", we use \"known\", not \"knew\"." }
+      - { text: "was knowing", why_wrong: "We don't say \"was knowing\". We say \"had known\"." }
+    explanation: "To imagine a different past, we use \"if\" + \"had\" + past form. The speaker didn't know, so the password stayed the same."
+    grammar_tag: third-conditional
+    words: [if-i-had-known, leak]
+
+  - key: q6
+    kind: grammar
+    prompt: "The app lets you ___ files with anyone."
+    options:
+      - { text: "share", correct: true }
+      - { text: "sharing", why_wrong: "After \"lets you\", we use the simple verb: \"share\"." }
+      - { text: "shared", why_wrong: "After \"lets you\", we need \"share\", not \"shared\"." }
+      - { text: "shares", why_wrong: "We don't add \"s\" after \"lets you\"." }
+      - { text: "sharer", why_wrong: "\"Sharer\" is a noun. We need the verb \"share\"." }
+    explanation: "We say \"let someone do\" something, with no \"to\". The app makes it possible to share files."
+    grammar_tag: let-do
+    words: [let-someone-do]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is this website safe?" }
+      - { speaker: B, line: "I wouldn't trust it. It looks a bit dodgy." }
+    prompt: "What does \"dodgy\" mean here?"
+    options:
+      - { text: "not honest", correct: true }
+      - { text: "very slow", why_wrong: "B talks about trust, not speed." }
+      - { text: "too bright", why_wrong: "B doesn't talk about colours or light." }
+      - { text: "very old", why_wrong: "B talks about trust, not age." }
+      - { text: "too small", why_wrong: "B talks about trust, not size." }
+    explanation: "In informal British English, \"dodgy\" means not honest or not safe. B doesn't trust the website."
+    words: [dodgy]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Do you still use that new AI app?" }
+      - { speaker: B, line: "Not any more. It kept giving me inaccurate answers." }
+    prompt: "What does \"inaccurate\" mean here?"
+    options:
+      - { text: "not correct", correct: true }
+      - { text: "very short", why_wrong: "B is talking about whether the answers were right, not their length." }
+      - { text: "too slow", why_wrong: "B doesn't talk about speed." }
+      - { text: "very rude", why_wrong: "B talks about whether the answers were right." }
+      - { text: "too long", why_wrong: "B doesn't talk about length." }
+    explanation: "\"Inaccurate\" means not correct or not exact. The app gave wrong answers, so B stopped using it."
+    words: [inaccurate]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Can you explain how this software works?" }
+      - { speaker: B, line: "Sorry, I'm not very tech-___. Ask Sam." }
+    options:
+      - { text: "savvy", correct: true }
+      - { text: "sassy", why_wrong: "\"Sassy\" means bold and a bit rude in a fun way." }
+      - { text: "silly", why_wrong: "\"Tech-silly\" is not a word." }
+      - { text: "sorry", why_wrong: "\"Tech-sorry\" is not a word." }
+      - { text: "sunny", why_wrong: "\"Tech-sunny\" is not a word." }
+    explanation: "\"Tech-savvy\" means good at using computers and new technology. B isn't, so A should ask Sam."
+    words: [tech-savvy]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "Should we buy the new phone now?" }
+      - { speaker: B, line: "Wait. They always ___ the bugs out after a few months." }
+    options:
+      - { text: "iron", correct: true }
+      - { text: "press", why_wrong: "\"Press out\" is not the phrase. We say \"iron out\"." }
+      - { text: "wash", why_wrong: "\"Wash out\" means to clean, or to be cancelled by rain." }
+      - { text: "clean", why_wrong: "\"Clean out\" means to empty and clean a place." }
+      - { text: "fold", why_wrong: "\"Fold out\" means to open something that is folded." }
+    explanation: "\"Iron out\" problems means to fix small problems. B thinks the phone will be better later."
+    words: [iron-out]

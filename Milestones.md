@@ -478,6 +478,8 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 *M10.7 (2026-12-12, ek içerik): Banka 160 sorudan 240 soruya çıktı. Her seviyeye 2 yeni test eklendi (A1 Around Town, School Days; A2 Kitchen Stories, Sports Club; B1 Money Talk, Old Friends; B2 Green Planet, Game On; C1 Courtroom, Gallery Night). Aynı tür dağılımı korunuyor (B1+ yeni testlerin üçünde bir "Error hunt" var). words.yaml 248 kelimeden 334 kelimeye çıktı. Denetçi 0 hata, 0 uyarı; doğru şık tek başına en uzun %10, en kısa %5.4. Seviye testi havuzu her seviyede 48 soru. `tests/content/test_bank.py` artık seviye başına 6 test bekliyor. Yeni testler de M10.6 (son onay) kapsamında.*
 
+*M10.8 (2026-12-12, ek içerik): Banka 240 sorudan 500 soruya çıktı (her seviyede 12 test, 100 soru). Her seviyeye 6 yeni test eklendi: 4 tane 8 soruluk, 2 tane 10 soruluk. 10 soruluk testlerde her türden 2 soru var. A1: Animal Friends, What to Wear, Rain or Shine, Feeling Fine, Party Time, Family Album. A2: Hotel Stay, New Job, Lost and Found, On the Phone, Into the Wild, City Life. B1: Travel Trouble, Study Abroad, Table for Two, Gig Night, Road Trip, Complaints Desk. B2: Start-up, Mind Games, Cold Case, Health Kick, Travel Writer, Tech Talk. C1: Campaign Trail, Market Watch, The Writers' Room, Medical Drama, Faculty Lounge, Negotiation Table. words.yaml 334 kelimeden 572 kelimeye çıktı. Denetçi 0 hata, 0 uyarı; doğru şık tek başına en uzun %11.4, en kısa %6.0. `tests/content/test_bank.py` artık seviye başına 12 test ve 100 soru bekliyor. Yeni testler de M10.6 (son onay) kapsamında.*
+
 ---
 
 ### M11 — Cila, erişilebilirlik ve performans

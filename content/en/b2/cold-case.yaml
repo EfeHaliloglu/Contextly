@@ -1,0 +1,118 @@
+slug: b2-cold-case
+lang: en
+level: B2
+version: 1
+title: Cold Case
+theme: Film & TV
+description: An old file, a new clue and a suspect with a weak story. Original scenes from a detective series.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: Detective Ray, line: "Did the neighbour see anything?" }
+      - { speaker: Detective Kim, line: "She heard a car at midnight, but she can't ___ the driver." }
+    options:
+      - { text: "identify", correct: true }
+      - { text: "identity", why_wrong: "\"Identity\" is a noun: who someone is. We need the verb \"identify\"." }
+      - { text: "ignore", why_wrong: "\"Ignore\" means to pay no attention." }
+      - { text: "imagine", why_wrong: "\"Imagine\" means to make a picture in your mind." }
+      - { text: "indicate", why_wrong: "\"Indicate\" means to show or point to something." }
+    explanation: "\"Identify\" means to say who someone is. The neighbour doesn't know who was driving."
+    words: [identify]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "This case is twenty years old. Why open it now?" }
+      - { speaker: B, line: "New DNA tests. We finally have a ___." }
+    options:
+      - { text: "lead", correct: true }
+      - { text: "load", why_wrong: "A \"load\" is something heavy you carry." }
+      - { text: "leap", why_wrong: "A \"leap\" is a big jump." }
+      - { text: "loan", why_wrong: "A \"loan\" is money you borrow." }
+      - { text: "lane", why_wrong: "A \"lane\" is a small road." }
+    explanation: "A \"lead\" is a piece of information that may help solve a crime. The DNA gives them a new place to start."
+    words: [lead-clue]
+
+  - key: q3
+    kind: scene
+    scene: A dusty basement full of old boxes. Two detectives open a file from 2004. A photo falls to the floor.
+    context:
+      - { speaker: Detective, line: "Look at this. Someone has ___ with the evidence. These dates don't match." }
+    options:
+      - { text: "tampered", correct: true }
+      - { text: "tempered", why_wrong: "\"Tempered\" is used for metal or glass that is made stronger." }
+      - { text: "tapered", why_wrong: "\"Tapered\" means thinner at one end." }
+      - { text: "pampered", why_wrong: "\"Pampered\" means treated with too much care." }
+      - { text: "tempted", why_wrong: "\"Tempted\" means wanting to do something you shouldn't." }
+    explanation: "\"Tamper with\" means to change something secretly so it is wrong. Someone changed the evidence."
+    words: [tamper-with]
+
+  - key: q4
+    kind: scene
+    scene: An interview room. A nervous man sits across from a detective. A clock ticks on the wall.
+    context:
+      - { speaker: Detective, line: "You said you were at home that night. But your phone ___ you near the river." }
+    options:
+      - { text: "places", correct: true }
+      - { text: "plays", why_wrong: "\"Plays\" is about games or music." }
+      - { text: "plans", why_wrong: "\"Plans\" means decides what to do in the future." }
+      - { text: "pleases", why_wrong: "\"Pleases\" means makes someone happy." }
+      - { text: "plates", why_wrong: "\"Plates\" are dishes for food." }
+    explanation: "\"Place someone\" somewhere means to show that they were there. The phone shows he was near the river."
+    words: [place-someone]
+
+  - key: q5
+    kind: grammar
+    prompt: "He ___ have been at home. His car was seen in town."
+    options:
+      - { text: "can't", correct: true }
+      - { text: "mustn't", why_wrong: "\"Mustn't\" means it is not allowed. For a sure guess, we say \"can't have\"." }
+      - { text: "needn't", why_wrong: "\"Needn't have\" means it was not necessary." }
+      - { text: "didn't", why_wrong: "\"Didn't have been\" is not correct." }
+      - { text: "may not", why_wrong: "\"May not have\" means maybe not. The detective is sure." }
+    explanation: "\"Can't have been\" means we are sure something was not true. His car in town proves he wasn't at home."
+    grammar_tag: cant-have
+    words: [cant-have]
+
+  - key: q6
+    kind: grammar
+    prompt: "The woman was last seen ___ a red car."
+    options:
+      - { text: "getting into", correct: true }
+      - { text: "get into", why_wrong: "After \"was seen\", we use \"getting into\" for an action in progress." }
+      - { text: "got into", why_wrong: "After \"was seen\", we need \"getting\" or \"to get\"." }
+      - { text: "to getting", why_wrong: "We don't say \"to getting\" here." }
+      - { text: "gets into", why_wrong: "\"Gets\" is for now. We need \"getting into\"." }
+    explanation: "After \"was seen\", we can use the \"-ing\" form for an action that was happening. Someone saw her as she got into the car."
+    grammar_tag: seen-ing
+    words: [last-seen]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Do you believe his story?" }
+      - { speaker: B, line: "Not really. His alibi is very weak. Nobody saw him at the cinema." }
+    prompt: "What does \"alibi\" mean here?"
+    options:
+      - { text: "proof he was elsewhere", correct: true }
+      - { text: "reason for the crime", why_wrong: "That is a \"motive\". An \"alibi\" is about where he was." }
+      - { text: "fear of the police", why_wrong: "B talks about where he was, not about fear." }
+      - { text: "plan to leave town", why_wrong: "B talks about the cinema, not about leaving." }
+      - { text: "list of his friends", why_wrong: "B talks about the cinema, not a list of people." }
+    explanation: "An \"alibi\" is proof that you were in another place when a crime happened. Nobody can say he was at the cinema."
+    words: [alibi]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "We've checked everything. No new clues." }
+      - { speaker: B, line: "Then we're back to ___ one." }
+    options:
+      - { text: "square", correct: true }
+      - { text: "point", why_wrong: "\"Back to point one\" is not the phrase." }
+      - { text: "circle", why_wrong: "\"Back to circle one\" is not a phrase." }
+      - { text: "corner", why_wrong: "\"Back to corner one\" is not a phrase." }
+      - { text: "line", why_wrong: "\"Back to line one\" is not the phrase." }
+    explanation: "\"Back to square one\" means you must start again from the beginning. All their work gave no result."
+    words: [back-to-square-one]

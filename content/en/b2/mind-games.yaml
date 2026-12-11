@@ -1,0 +1,118 @@
+slug: b2-mind-games
+lang: en
+level: B2
+version: 1
+title: Mind Games
+theme: Psychology
+description: Habits, fears and things that slip your mind. How people talk about the way we think.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Why do you always check your phone before bed?" }
+      - { speaker: B, line: "I don't know. It's become a ___. I do it without thinking." }
+    options:
+      - { text: "habit", correct: true }
+      - { text: "hobby", why_wrong: "A \"hobby\" is something you enjoy in your free time, like painting." }
+      - { text: "habitat", why_wrong: "A \"habitat\" is where an animal lives in nature." }
+      - { text: "humour", why_wrong: "\"Humour\" is what makes things funny." }
+      - { text: "harbour", why_wrong: "A \"harbour\" is a place where boats stay." }
+    explanation: "A \"habit\" is something you do often, usually without thinking. B checks the phone every night."
+    words: [habit]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Did you remember to buy milk?" }
+      - { speaker: B, line: "Oh no, it completely ___ my mind." }
+    options:
+      - { text: "slipped", correct: true }
+      - { text: "passed", why_wrong: "\"Passed my mind\" is not the phrase. We say \"slipped my mind\"." }
+      - { text: "crossed", why_wrong: "\"Crossed my mind\" means you thought of something for a moment. Here B forgot." }
+      - { text: "dropped", why_wrong: "\"Dropped my mind\" is not a phrase." }
+      - { text: "jumped", why_wrong: "\"Jumped my mind\" is not a phrase." }
+    explanation: "\"It slipped my mind\" means you forgot something. B forgot to buy the milk."
+    words: [slip-my-mind]
+
+  - key: q3
+    kind: scene
+    scene: A university lab. A student sits in front of a screen that shows pictures. A researcher takes notes.
+    context:
+      - { speaker: Researcher, line: "Don't think too much. Tell me your first ___ when you see each picture." }
+    options:
+      - { text: "reaction", correct: true }
+      - { text: "relation", why_wrong: "A \"relation\" is a member of your family, or a connection." }
+      - { text: "rejection", why_wrong: "\"Rejection\" means saying no to someone." }
+      - { text: "reduction", why_wrong: "\"Reduction\" means making something smaller." }
+      - { text: "reception", why_wrong: "A \"reception\" is a front desk, or a formal party." }
+    explanation: "A \"reaction\" is what you feel or do because of something. The researcher wants fast, natural answers."
+    words: [reaction]
+
+  - key: q4
+    kind: scene
+    scene: A quiet office with soft chairs and a plant. A man talks to a therapist about his fear of flying.
+    context:
+      - { speaker: Therapist, line: "Let's try to face the fear ___ than avoid it." }
+    options:
+      - { text: "rather", correct: true }
+      - { text: "other", why_wrong: "\"Other than\" means \"except\". We need \"rather than\"." }
+      - { text: "better", why_wrong: "\"Better than\" compares quality. We need \"rather than\" to show a choice." }
+      - { text: "further", why_wrong: "\"Further than\" is about distance." }
+      - { text: "faster", why_wrong: "\"Faster than\" is about speed." }
+    explanation: "\"Rather than\" means \"instead of\". The therapist wants him to face the fear, not run from it."
+    words: [rather-than]
+
+  - key: q5
+    kind: grammar
+    prompt: "I wish people ___ stop interrupting me in meetings."
+    options:
+      - { text: "would", correct: true }
+      - { text: "will", why_wrong: "After \"I wish\", when we talk about what others do, we use \"would\", not \"will\"." }
+      - { text: "should", why_wrong: "\"Should\" gives advice. It doesn't follow \"I wish\" like this." }
+      - { text: "might", why_wrong: "\"Might\" means maybe. It doesn't fit after \"I wish\" here." }
+      - { text: "must", why_wrong: "\"Must\" means it is necessary. It doesn't follow \"I wish\"." }
+    explanation: "We use \"I wish\" + \"would\" to complain about what other people do. The speaker wants them to change."
+    grammar_tag: wish-would
+    words: [interrupt]
+
+  - key: q6
+    kind: grammar
+    prompt: "The more you practise, ___ it becomes."
+    options:
+      - { text: "the easier", correct: true }
+      - { text: "the easiest", why_wrong: "We need \"easier\" here, not \"easiest\"." }
+      - { text: "the easy", why_wrong: "We need \"easier\", not \"easy\", in this pattern." }
+      - { text: "more easier", why_wrong: "We don't put \"more\" before \"easier\"." }
+      - { text: "so easier", why_wrong: "\"So easier\" is not correct. We say \"the easier\"." }
+    explanation: "\"The more..., the easier...\" shows that two things change together. More practice makes it easier."
+    grammar_tag: the-more-the
+    words: [practise]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Why didn't she apply for the job?" }
+      - { speaker: B, line: "She's sure she isn't good enough. She has really low self-esteem." }
+    prompt: "What does \"self-esteem\" mean here?"
+    options:
+      - { text: "belief in herself", correct: true }
+      - { text: "money in the bank", why_wrong: "B talks about how she sees herself, not about money." }
+      - { text: "energy at work", why_wrong: "B doesn't talk about how tired she is." }
+      - { text: "time for friends", why_wrong: "B doesn't talk about free time." }
+      - { text: "interest in jobs", why_wrong: "She wants the job, but she doesn't think she's good enough." }
+    explanation: "\"Self-esteem\" is how much you like and believe in yourself. She thinks she isn't good enough."
+    words: [self-esteem]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "You look worried. What's wrong?" }
+      - { speaker: B, line: "Nothing. I've got a lot ___ my mind." }
+    options:
+      - { text: "on", correct: true }
+      - { text: "in", why_wrong: "\"In my mind\" is about thoughts in general. For worries, we say \"on my mind\"." }
+      - { text: "at", why_wrong: "\"At my mind\" is not correct." }
+      - { text: "of", why_wrong: "\"Of my mind\" is not the phrase." }
+      - { text: "to", why_wrong: "\"To my mind\" means \"in my opinion\"." }
+    explanation: "\"A lot on my mind\" means many worries or things to think about. B is busy thinking about problems."
+    words: [on-my-mind]

@@ -1,0 +1,118 @@
+slug: a2-on-the-phone
+lang: en
+level: A2
+version: 1
+title: On the Phone
+theme: Phone calls
+description: Messages, bad lines and calling back later. The small phrases that make phone calls easy.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Hello, can I speak to Anna, please?" }
+      - { speaker: B, line: "Sorry, she's not here. Can I ___ a message?" }
+    options:
+      - { text: "take", correct: true }
+      - { text: "make", why_wrong: "We don't say \"make a message\". We say \"take a message\"." }
+      - { text: "give", why_wrong: "\"Give a message\" means you tell it to someone. B wants to write it down for Anna." }
+      - { text: "send", why_wrong: "\"Send a message\" is for texts and emails. Here B wants to write it down." }
+      - { text: "get", why_wrong: "\"Get a message\" means a message comes to you." }
+    explanation: "\"Take a message\" means to write down what someone says for another person. B will tell Anna later."
+    words: [take-a-message]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Hi, it's Tom. Is now a good time?" }
+      - { speaker: B, line: "Sorry, I'm busy. Can I call you ___ in ten minutes?" }
+    options:
+      - { text: "back", correct: true }
+      - { text: "over", why_wrong: "\"Call over\" means to ask someone to come to you." }
+      - { text: "down", why_wrong: "\"Call down\" is not used here. We say \"call back\"." }
+      - { text: "round", why_wrong: "\"Call round\" means to visit a home." }
+      - { text: "away", why_wrong: "\"Call away\" means to ask someone to leave and go somewhere else." }
+    explanation: "\"Call back\" means to phone someone who called you before. B will phone Tom later."
+    words: [call-back]
+
+  - key: q3
+    kind: scene
+    scene: A busy street. A man holds his phone to his ear. A bus goes past and makes a lot of noise.
+    context:
+      - { speaker: Man, line: "Sorry, I can't hear you. Can you speak ___?" }
+    options:
+      - { text: "up", correct: true }
+      - { text: "out", why_wrong: "\"Speak out\" means to say what you think in public." }
+      - { text: "on", why_wrong: "\"Speak on\" means to talk about a subject, like in a lesson." }
+      - { text: "in", why_wrong: "\"Speak in\" needs a language, like \"speak in English\"." }
+      - { text: "off", why_wrong: "\"Speak off\" is not a phrase." }
+    explanation: "\"Speak up\" means to talk with more sound, so people can hear you. The man can't hear because of the noise."
+    words: [speak-up]
+
+  - key: q4
+    kind: scene
+    scene: A quiet travel office. A phone rings. A young woman picks it up.
+    context:
+      - { speaker: Maya, line: "Good morning, Sun Travel. ___ is Maya speaking. How can I help?" }
+    options:
+      - { text: "This", correct: true }
+      - { text: "Here", why_wrong: "\"Here is\" is not used like this on the phone. We say \"This is\"." }
+      - { text: "That", why_wrong: "We use \"this\" for ourselves on the phone. \"That\" is for the other person." }
+      - { text: "There", why_wrong: "\"There is Maya\" points at a place. We say \"This is Maya\"." }
+      - { text: "These", why_wrong: "\"These\" is for two or more." }
+    explanation: "On the phone, we say \"This is...\" to give our name. She tells the other person who she is."
+    words: [this-is]
+
+  - key: q5
+    kind: grammar
+    prompt: "Sorry, I can't talk now. I ___ dinner."
+    options:
+      - { text: "am having", correct: true }
+      - { text: "having", why_wrong: "We need \"am\" before \"having\"." }
+      - { text: "am have", why_wrong: "After \"am\", we need the \"-ing\" form: \"am having\"." }
+      - { text: "is having", why_wrong: "\"Is\" is for he, she and it. With \"I\", we say \"am\"." }
+      - { text: "have had", why_wrong: "\"Have had\" is for something finished. The speaker is eating right now." }
+    explanation: "We use \"am\" + \"-ing\" for something that is happening now. The speaker is eating at this moment."
+    grammar_tag: present-continuous
+    words: [have-dinner]
+
+  - key: q6
+    kind: grammar
+    prompt: "Could you tell her ___ me back, please?"
+    options:
+      - { text: "to call", correct: true }
+      - { text: "calling", why_wrong: "After \"tell her\", we need \"to\" + verb: \"to call\"." }
+      - { text: "for call", why_wrong: "\"For\" does not go here. We say \"tell her to call\"." }
+      - { text: "to calls", why_wrong: "After \"to\", the verb has no \"s\": \"to call\"." }
+      - { text: "that call", why_wrong: "\"That call\" is not correct here. We say \"to call\"." }
+    explanation: "We say \"tell someone to do\" something. The speaker wants her to phone back."
+    grammar_tag: tell-someone-to
+    words: [tell]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did you talk to the bank?" }
+      - { speaker: B, line: "No, I was on hold for twenty minutes. Then I gave up." }
+    prompt: "What does \"on hold\" mean here?"
+    options:
+      - { text: "waiting on the line", correct: true }
+      - { text: "talking to a person", why_wrong: "B didn't talk to anyone. B waited and then gave up." }
+      - { text: "writing an email", why_wrong: "B was on the phone, not writing." }
+      - { text: "looking for my phone", why_wrong: "B had the phone and was waiting." }
+      - { text: "walking to the bank", why_wrong: "B did not go to the bank. B called." }
+    explanation: "\"On hold\" means you are waiting on the phone for someone to answer. B waited for twenty minutes."
+    words: [on-hold]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "I called you yesterday, but you didn't answer." }
+      - { speaker: B, line: "Sorry, my battery was dead. Let me ___ you a ring later." }
+    options:
+      - { text: "give", correct: true }
+      - { text: "make", why_wrong: "We don't say \"make you a ring\". We say \"give you a ring\"." }
+      - { text: "take", why_wrong: "\"Take a ring\" is not about phones." }
+      - { text: "send", why_wrong: "\"Send you a ring\" means you post a ring for your finger." }
+      - { text: "call", why_wrong: "\"Call you a ring\" is not correct. You can say \"call you\"." }
+    explanation: "\"Give someone a ring\" is a British way to say \"phone someone\". B will call later."
+    words: [give-a-ring]

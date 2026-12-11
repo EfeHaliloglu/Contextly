@@ -564,3 +564,243 @@ words:
   - { slug: collection, headword: collection, pos: noun, ipa: "/kəˈlekʃn/", level: C1, definition: "A group of things of the same type that someone keeps, like paintings in a museum.", example: "The museum has a huge collection of old maps." }
   - { slug: derivative, headword: derivative, pos: adjective, ipa: "/dɪˈrɪvətɪv/", level: C1, definition: "Copied from the ideas of others, with nothing new.", example: "The film was fun but rather derivative." }
   - { slug: over-my-head, headword: go over someone's head, pos: idiom, ipa: "/ˈəʊvə maɪ ˈhed/", level: C1, definition: "To be too hard for someone to understand.", example: "The lecture went right over my head." }
+
+  # Added with the third round of tests (bank grown to 500 questions).
+  - { slug: cat, headword: cat, pos: noun, ipa: "/kæt/", level: A1, definition: "A small animal with soft fur that many people keep at home.", example: "Our cat sleeps on my bed." }
+  - { slug: under, headword: under, pos: preposition, ipa: "/ˈʌndə/", level: A1, definition: "Below something.", example: "The keys are under the table." }
+  - { slug: cow, headword: cow, pos: noun, ipa: "/kaʊ/", level: A1, definition: "A big farm animal that gives us milk.", example: "There are ten cows in the field." }
+  - { slug: rabbit, headword: rabbit, pos: noun, ipa: "/ˈræbɪt/", level: A1, definition: "A small animal with long ears and soft fur.", example: "My sister has a white rabbit." }
+  - { slug: sheep, headword: sheep, pos: noun, ipa: "/ʃiːp/", level: A1, definition: "A farm animal with thick white hair. One sheep, two sheep.", example: "The sheep are on the hill." }
+  - { slug: hungry, headword: hungry, pos: adjective, ipa: "/ˈhʌŋɡri/", level: A1, definition: "Wanting to eat.", example: "I'm hungry. Let's have lunch." }
+  - { slug: look-after, headword: look after, pos: phrasal verb, ipa: "/lʊk ˈɑːftə/", level: A1, definition: "To take care of someone or something.", example: "Can you look after my dog this weekend?" }
+  - { slug: aunt, headword: aunt, pos: noun, ipa: "/ɑːnt/", level: A1, definition: "The sister of your mother or father.", example: "My aunt lives in London." }
+  - { slug: look-like, headword: look like, pos: phrasal verb, ipa: "/lʊk ˈlaɪk/", level: A1, definition: "To have a face or a body like another person.", example: "You look like your mum." }
+  - { slug: photo, headword: photo, pos: noun, ipa: "/ˈfəʊtəʊ/", level: A1, definition: "A picture that you make with a camera or a phone.", example: "Can I take a photo of you?" }
+  - { slug: young, headword: young, pos: adjective, ipa: "/jʌŋ/", level: A1, definition: "Not old.", example: "My dad was very young in this photo." }
+  - { slug: older, headword: older, pos: adjective, ipa: "/ˈəʊldə/", level: A1, definition: "Having more years than another person or thing.", example: "My sister is two years older than me." }
+  - { slug: parents, headword: parents, pos: noun, ipa: "/ˈpeərənts/", level: A1, definition: "Your mother and your father.", example: "My parents live by the sea." }
+  - { slug: retired, headword: retired, pos: adjective, ipa: "/rɪˈtaɪəd/", level: A1, definition: "Not working any more, often because you are old.", example: "My grandad is retired. He plays golf every day." }
+  - { slug: shy, headword: shy, pos: adjective, ipa: "/ʃaɪ/", level: A1, definition: "A bit afraid or nervous with people you don't know.", example: "He's shy, so he doesn't talk much in class." }
+  - { slug: take-after, headword: take after, pos: phrasal verb, ipa: "/teɪk ˈɑːftə/", level: A1, definition: "To look or act like an older person in your family.", example: "She takes after her mother." }
+  - { slug: headache, headword: headache, pos: noun, ipa: "/ˈhedeɪk/", level: A1, definition: "A pain in your head.", example: "I have a headache, so I'm going to bed." }
+  - { slug: tired, headword: tired, pos: adjective, ipa: "/ˈtaɪəd/", level: A1, definition: "Feeling that you need to rest or sleep.", example: "I'm tired after the long day." }
+  - { slug: let-me, headword: let me, pos: phrase, ipa: "/ˈlet miː/", level: A1, definition: "A nice way to offer to do something for someone.", example: "Let me carry that bag for you." }
+  - { slug: teeth, headword: teeth, pos: noun, ipa: "/tiːθ/", level: A1, definition: "The white things in your mouth that you eat with. One tooth, two teeth.", example: "Brush your teeth before bed." }
+  - { slug: feel, headword: feel, pos: verb, ipa: "/fiːl/", level: A1, definition: "To be happy, sad, ill or well in your body or mind.", example: "I feel much better today." }
+  - { slug: weak, headword: weak, pos: adjective, ipa: "/wiːk/", level: A1, definition: "Not strong.", example: "I still feel weak after my illness." }
+  - { slug: lie-down, headword: lie down, pos: phrasal verb, ipa: "/laɪ ˈdaʊn/", level: A1, definition: "To put your body flat, for example on a bed, to rest.", example: "I need to lie down for an hour." }
+  - { slug: would-you-like, headword: would you like, pos: phrase, ipa: "/wʊd juː ˈlaɪk/", level: A1, definition: "A nice way to offer something to someone.", example: "Would you like a cup of tea?" }
+  - { slug: surprise, headword: surprise, pos: noun, ipa: "/səˈpraɪz/", level: A1, definition: "Something that happens when you don't know it will happen.", example: "The party was a big surprise." }
+  - { slug: make-a-wish, headword: make a wish, pos: phrase, ipa: "/meɪk ə ˈwɪʃ/", level: A1, definition: "To ask in your mind for something you want, for example on your birthday.", example: "Close your eyes and make a wish." }
+  - { slug: party, headword: party, pos: noun, ipa: "/ˈpɑːti/", level: A1, definition: "A time when people meet to eat, drink, dance and have fun.", example: "We're having a party on Saturday." }
+  - { slug: be-left, headword: be left, pos: phrase, ipa: "/biː ˈleft/", level: A1, definition: "When something is left, it is still there after the rest has gone.", example: "There is one cake left." }
+  - { slug: brilliant, headword: brilliant, pos: adjective, ipa: "/ˈbrɪliənt/", level: A1, definition: "Very, very good.", example: "The film was brilliant." }
+  - { slug: invite, headword: invite, pos: verb, ipa: "/ɪnˈvaɪt/", level: A1, definition: "To ask someone to come to a party or to your home.", example: "I want to invite all my friends." }
+  - { slug: take-care, headword: take care, pos: phrase, ipa: "/teɪk ˈkeə/", level: A1, definition: "A kind way to say goodbye. It means \"stay safe and well\".", example: "Bye, Tom. Take care." }
+  - { slug: rain, headword: rain, pos: verb, ipa: "/reɪn/", level: A1, definition: "When water falls from the sky.", example: "It's going to rain this afternoon." }
+  - { slug: umbrella, headword: umbrella, pos: noun, ipa: "/ʌmˈbrelə/", level: A1, definition: "A thing you hold over your head to stay dry in the rain.", example: "Don't forget your umbrella." }
+  - { slug: warm, headword: warm, pos: adjective, ipa: "/wɔːm/", level: A1, definition: "A little hot, in a nice way.", example: "It's warm today. Let's sit outside." }
+  - { slug: hot, headword: hot, pos: adjective, ipa: "/hɒt/", level: A1, definition: "Very warm.", example: "It's too hot to walk in the sun." }
+  - { slug: snow, headword: snow, pos: noun, ipa: "/snəʊ/", level: A1, definition: "Soft white ice that falls from the sky when it is very cold.", example: "The children are playing in the snow." }
+  - { slug: winter, headword: winter, pos: noun, ipa: "/ˈwɪntə/", level: A1, definition: "The cold part of the year, after autumn.", example: "It gets dark early in winter." }
+  - { slug: cloudy, headword: cloudy, pos: adjective, ipa: "/ˈklaʊdi/", level: A1, definition: "With a lot of clouds in the sky, so the sky is grey.", example: "It's cloudy, but it isn't raining." }
+  - { slug: raining-cats-and-dogs, headword: raining cats and dogs, pos: idiom, ipa: "/ˈreɪnɪŋ ˌkæts ən ˈdɒɡz/", level: A1, definition: "When a lot of rain is falling.", example: "Stay inside. It's raining cats and dogs." }
+  - { slug: shoes, headword: shoes, pos: noun, ipa: "/ʃuːz/", level: A1, definition: "Things you wear on your feet.", example: "I need new shoes for school." }
+  - { slug: shirt, headword: shirt, pos: noun, ipa: "/ʃɜːt/", level: A1, definition: "A piece of clothing for the top of your body, often worn to work.", example: "He's wearing a white shirt." }
+  - { slug: dress, headword: dress, pos: noun, ipa: "/dres/", level: A1, definition: "A piece of clothing for a woman or a girl that covers the body and the legs.", example: "She bought a red dress for the party." }
+  - { slug: jacket, headword: jacket, pos: noun, ipa: "/ˈdʒækɪt/", level: A1, definition: "A short coat.", example: "Take a jacket. It's cold tonight." }
+  - { slug: wear, headword: wear, pos: verb, ipa: "/weə/", level: A1, definition: "To have clothes on your body.", example: "I wear jeans every day." }
+  - { slug: tight, headword: tight, pos: adjective, ipa: "/taɪt/", level: A1, definition: "Too small, so clothes press on your body.", example: "These shoes are too tight." }
+  - { slug: take-off, headword: take off (clothes), pos: phrasal verb, ipa: "/teɪk ˈɒf/", level: A1, definition: "To remove clothes from your body.", example: "Please take off your shoes." }
+  - { slug: underground, headword: underground, pos: noun, ipa: "/ˈʌndəɡraʊnd/", level: A2, definition: "A train that runs under a city.", example: "It's quicker to take the underground." }
+  - { slug: in-the-way, headword: in the way, pos: phrase, ipa: "/ɪn ðə ˈweɪ/", level: A2, definition: "Standing where other people need to go.", example: "Can you move your bag? It's in the way." }
+  - { slug: complain, headword: complain, pos: verb, ipa: "/kəmˈpleɪn/", level: A2, definition: "To say that something is bad or wrong.", example: "He always complains about the food." }
+  - { slug: centre, headword: centre, pos: noun, ipa: "/ˈsentə/", level: A2, definition: "The middle of a town or a city, with shops and offices.", example: "Let's meet in the city centre." }
+  - { slug: between, headword: between, pos: preposition, ipa: "/bɪˈtwiːn/", level: A2, definition: "In the middle of two things or two places.", example: "The bank is between the café and the shop." }
+  - { slug: noisy, headword: noisy, pos: adjective, ipa: "/ˈnɔɪzi/", level: A2, definition: "With a lot of loud sound.", example: "The street is very noisy at night." }
+  - { slug: lively, headword: lively, pos: adjective, ipa: "/ˈlaɪvli/", level: A2, definition: "Full of energy, people and things to do.", example: "It's a lively part of town." }
+  - { slug: check-it-out, headword: check it out, pos: phrase, ipa: "/ˈtʃek ɪt ˈaʊt/", level: A2, definition: "To go and see something, or to find out about it.", example: "There's a new café. Let's check it out." }
+  - { slug: book, headword: book, pos: verb, ipa: "/bʊk/", level: A2, definition: "To ask for a room, a seat or a table before you go.", example: "I booked a table for eight o'clock." }
+  - { slug: breakfast, headword: breakfast, pos: noun, ipa: "/ˈbrekfəst/", level: A2, definition: "The food you eat in the morning.", example: "I have coffee and toast for breakfast." }
+  - { slug: fix, headword: fix, pos: verb, ipa: "/fɪks/", level: A2, definition: "To make something work again.", example: "Can you fix my bike?" }
+  - { slug: check-in, headword: check in, pos: phrasal verb, ipa: "/tʃek ˈɪn/", level: A2, definition: "To arrive at a hotel or an airport and say who you are.", example: "We can check in after two o'clock." }
+  - { slug: too, headword: too, pos: adverb, ipa: "/tuː/", level: A2, definition: "More than is OK or more than you need.", example: "This coffee is too hot to drink." }
+  - { slug: i-will, headword: I'll (I will), pos: phrase, ipa: "/aɪl/", level: A2, definition: "We often say this when we offer to do something now.", example: "Don't worry. I'll carry it." }
+  - { slug: comfortable, headword: comfortable, pos: adjective, ipa: "/ˈkʌmftəbl/", level: A2, definition: "Nice and soft for your body.", example: "This chair is very comfortable." }
+  - { slug: a-stones-throw, headword: a stone's throw, pos: idiom, ipa: "/ə ˈstəʊnz θrəʊ/", level: A2, definition: "Very near.", example: "We live a stone's throw from the beach." }
+  - { slug: tent, headword: tent, pos: noun, ipa: "/tent/", level: A2, definition: "A small house that you carry and sleep in when you go camping.", example: "We slept in a tent by the lake." }
+  - { slug: on-foot, headword: on foot, pos: phrase, ipa: "/ɒn ˈfʊt/", level: A2, definition: "Walking.", example: "The station is ten minutes away on foot." }
+  - { slug: still, headword: still, pos: adjective, ipa: "/stɪl/", level: A2, definition: "Not moving at all.", example: "Stay still. There's a bee on your arm." }
+  - { slug: view, headword: view, pos: noun, ipa: "/vjuː/", level: A2, definition: "What you can see from a place.", example: "Our room has a great view of the sea." }
+  - { slug: mustnt, headword: mustn't (must not), pos: phrase, ipa: "/ˈmʌsnt/", level: A2, definition: "It is not allowed.", example: "You mustn't swim here. It's dangerous." }
+  - { slug: wolf, headword: wolf, pos: noun, ipa: "/wʊlf/", level: A2, definition: "A wild animal like a big dog. Two or more are wolves.", example: "We heard a wolf in the forest." }
+  - { slug: muddy, headword: muddy, pos: adjective, ipa: "/ˈmʌdi/", level: A2, definition: "Covered with wet, soft, dirty earth.", example: "Take off your muddy boots." }
+  - { slug: peaceful, headword: peaceful, pos: adjective, ipa: "/ˈpiːsfl/", level: A2, definition: "Quiet and calm.", example: "It's so peaceful here in the morning." }
+  - { slug: carry-on, headword: carry on, pos: phrasal verb, ipa: "/ˌkæri ˈɒn/", level: A2, definition: "To keep going or doing something and not stop.", example: "Carry on. You're doing well." }
+  - { slug: get-away, headword: get away, pos: phrasal verb, ipa: "/ɡet əˈweɪ/", level: A2, definition: "To leave home and go somewhere for a rest.", example: "We want to get away for the weekend." }
+  - { slug: wallet, headword: wallet, pos: noun, ipa: "/ˈwɒlɪt/", level: A2, definition: "A small, flat thing for money and cards.", example: "I left my wallet at home." }
+  - { slug: describe, headword: describe, pos: verb, ipa: "/dɪˈskraɪb/", level: A2, definition: "To say what something or someone is like.", example: "Can you describe the man you saw?" }
+  - { slug: steal, headword: steal, pos: verb, ipa: "/stiːl/", level: A2, definition: "To take something that is not yours. The past is \"stole\".", example: "Someone stole my phone on the bus." }
+  - { slug: anywhere, headword: anywhere, pos: adverb, ipa: "/ˈeniweə/", level: A2, definition: "In any place. We often use it with \"not\".", example: "I can't find my keys anywhere." }
+  - { slug: relieved, headword: relieved, pos: adjective, ipa: "/rɪˈliːvd/", level: A2, definition: "Feeling better because a worry or a problem has gone.", example: "I was relieved to hear she was OK." }
+  - { slug: look-for, headword: look for, pos: phrasal verb, ipa: "/ˈlʊk fɔː/", level: A2, definition: "To try to find something.", example: "I'm looking for my glasses." }
+  - { slug: boss, headword: boss, pos: noun, ipa: "/bɒs/", level: A2, definition: "The person who is in charge of you at work.", example: "My boss let me go home early." }
+  - { slug: welcome, headword: welcome, pos: adjective, ipa: "/ˈwelkəm/", level: A2, definition: "Happy and wanted in a place.", example: "They made us feel very welcome." }
+  - { slug: learn, headword: learn, pos: verb, ipa: "/lɜːn/", level: A2, definition: "To get a new skill or new facts.", example: "I want to learn to drive." }
+  - { slug: job, headword: job, pos: noun, ipa: "/dʒɒb/", level: A2, definition: "The work that you do to get money.", example: "She has a new job in a bank." }
+  - { slug: have-to, headword: have to, pos: phrase, ipa: "/ˈhæv tə/", level: A2, definition: "It is necessary. \"Don't have to\" means it is not necessary.", example: "I have to work on Saturday." }
+  - { slug: strict, headword: strict, pos: adjective, ipa: "/strɪkt/", level: A2, definition: "Wanting people to follow the rules all the time.", example: "Our teacher is very strict." }
+  - { slug: get-the-hang-of, headword: get the hang of, pos: idiom, ipa: "/ɡet ðə ˈhæŋ əv/", level: A2, definition: "To learn how to do something well.", example: "Driving is hard at first, but you'll get the hang of it." }
+  - { slug: take-a-message, headword: take a message, pos: phrase, ipa: "/teɪk ə ˈmesɪdʒ/", level: A2, definition: "To write down what someone says for another person.", example: "She's out. Can I take a message?" }
+  - { slug: call-back, headword: call back, pos: phrasal verb, ipa: "/kɔːl ˈbæk/", level: A2, definition: "To phone someone who called you before.", example: "I'm busy. I'll call you back later." }
+  - { slug: speak-up, headword: speak up, pos: phrasal verb, ipa: "/spiːk ˈʌp/", level: A2, definition: "To talk with more sound, so people can hear you.", example: "Can you speak up? I can't hear you." }
+  - { slug: this-is, headword: this is (on the phone), pos: phrase, ipa: "/ˈðɪs ɪz/", level: A2, definition: "What we say on the phone to give our name.", example: "Hello, this is Anna." }
+  - { slug: have-dinner, headword: have dinner, pos: phrase, ipa: "/hæv ˈdɪnə/", level: A2, definition: "To eat the meal in the evening.", example: "We have dinner at seven." }
+  - { slug: on-hold, headword: on hold, pos: phrase, ipa: "/ɒn ˈhəʊld/", level: A2, definition: "Waiting on the phone for someone to answer.", example: "I was on hold for half an hour." }
+  - { slug: give-a-ring, headword: give someone a ring, pos: phrase, ipa: "/ɡɪv ə ˈrɪŋ/", level: A2, definition: "A British way to say \"phone someone\".", example: "Give me a ring when you get home." }
+  - { slug: complaint, headword: complaint, pos: noun, ipa: "/kəmˈpleɪnt/", level: B1, definition: "When you tell a person or a company that something is wrong.", example: "I want to make a complaint about the noise." }
+  - { slug: refund, headword: refund, pos: noun, ipa: "/ˈriːfʌnd/", level: B1, definition: "Money that a shop gives back to you.", example: "The shoes broke, so I asked for a refund." }
+  - { slug: warranty, headword: warranty, pos: noun, ipa: "/ˈwɒrənti/", level: B1, definition: "A promise from a company to fix or replace a product if it breaks.", example: "The laptop has a two-year warranty." }
+  - { slug: make-it-up-to, headword: make it up to someone, pos: idiom, ipa: "/meɪk ɪt ˈʌp tə/", level: B1, definition: "To do something good for someone because you did something bad before.", example: "Sorry I forgot your birthday. I'll make it up to you." }
+  - { slug: dismissive, headword: dismissive, pos: adjective, ipa: "/dɪsˈmɪsɪv/", level: B1, definition: "Showing that you think something is not important.", example: "He was very dismissive of my idea." }
+  - { slug: eventually, headword: eventually, pos: adverb, ipa: "/ɪˈventʃuəli/", level: B1, definition: "In the end, after a long time.", example: "We eventually found the hotel at midnight." }
+  - { slug: mess-around, headword: mess someone around, pos: phrasal verb, ipa: "/mes əˈraʊnd/", level: B1, definition: "To treat someone badly by changing plans or not doing what you promised.", example: "The builders keep messing us around." }
+  - { slug: sold-out, headword: sold out, pos: adjective, ipa: "/ˌsəʊld ˈaʊt/", level: B1, definition: "When there are no tickets or products left to buy.", example: "The show was sold out in an hour." }
+  - { slug: be-into, headword: be into, pos: phrasal verb, ipa: "/biː ˈɪntuː/", level: B1, definition: "An informal way to say you like something a lot.", example: "I'm really into old films." }
+  - { slug: technical-difficulties, headword: technical difficulties, pos: phrase, ipa: "/ˌteknɪkl ˈdɪfɪkəltiz/", level: B1, definition: "Problems with machines or equipment.", example: "Sorry, we're having technical difficulties." }
+  - { slug: encore, headword: encore, pos: noun, ipa: "/ˈɒŋkɔː/", level: B1, definition: "An extra song at the end of a show, because the crowd asks for more.", example: "The band came back for an encore." }
+  - { slug: ever, headword: ever, pos: adverb, ipa: "/ˈevə/", level: B1, definition: "At any time in your life.", example: "Have you ever been to Japan?" }
+  - { slug: ticket, headword: ticket, pos: noun, ipa: "/ˈtɪkɪt/", level: B1, definition: "A small paper or a code that shows you paid for a show or a trip.", example: "I bought two tickets for the concert." }
+  - { slug: catchy, headword: catchy, pos: adjective, ipa: "/ˈkætʃi/", level: B1, definition: "Easy to remember, so it stays in your head.", example: "That song is really catchy." }
+  - { slug: bring-the-house-down, headword: bring the house down, pos: idiom, ipa: "/brɪŋ ðə ˈhaʊs daʊn/", level: B1, definition: "To make the whole crowd cheer and clap a lot.", example: "Her last song brought the house down." }
+  - { slug: swap, headword: swap, pos: verb, ipa: "/swɒp/", level: B1, definition: "To change one thing for another.", example: "Can we swap seats?" }
+  - { slug: run-low, headword: run low (on), pos: phrasal verb, ipa: "/rʌn ˈləʊ/", level: B1, definition: "To have only a small amount of something left.", example: "We're running low on milk." }
+  - { slug: speed, headword: speed, pos: noun, ipa: "/spiːd/", level: B1, definition: "How fast something moves.", example: "The car was going at high speed." }
+  - { slug: break-down, headword: break down, pos: phrasal verb, ipa: "/breɪk ˈdaʊn/", level: B1, definition: "When a car or a machine stops working.", example: "Our car broke down on the way home." }
+  - { slug: traffic, headword: traffic, pos: noun, ipa: "/ˈtræfɪk/", level: B1, definition: "All the cars and buses on a road.", example: "There was a lot of traffic this morning." }
+  - { slug: should-have, headword: should have, pos: phrase, ipa: "/ˈʃʊd əv/", level: B1, definition: "We use it to talk about a mistake in the past.", example: "I should have left earlier." }
+  - { slug: detour, headword: detour, pos: noun, ipa: "/ˈdiːtʊə/", level: B1, definition: "A longer, different way to go somewhere.", example: "We took a detour to see the lake." }
+  - { slug: narrow, headword: narrow, pos: adjective, ipa: "/ˈnærəʊ/", level: B1, definition: "Not wide.", example: "The streets in the old town are very narrow." }
+  - { slug: pull-over, headword: pull over, pos: phrasal verb, ipa: "/pʊl ˈəʊvə/", level: B1, definition: "To drive to the side of the road and stop.", example: "The police asked him to pull over." }
+  - { slug: middle-of-nowhere, headword: the middle of nowhere, pos: idiom, ipa: "/ðə ˈmɪdl əv ˈnəʊweə/", level: B1, definition: "A place very far from any town or people.", example: "Their house is in the middle of nowhere." }
+  - { slug: apply, headword: apply (to/for), pos: verb, ipa: "/əˈplaɪ/", level: B1, definition: "To send a form to ask for a job or a place at a school.", example: "She applied for a job at the bank." }
+  - { slug: scholarship, headword: scholarship, pos: noun, ipa: "/ˈskɒləʃɪp/", level: B1, definition: "Money given to a good student to pay for their studies.", example: "He won a scholarship to study in London." }
+  - { slug: homesick, headword: homesick, pos: adjective, ipa: "/ˈhəʊmsɪk/", level: B1, definition: "Sad because you are far from home and miss your family.", example: "I felt homesick in my first week abroad." }
+  - { slug: hand-in, headword: hand in, pos: phrasal verb, ipa: "/hænd ˈɪn/", level: B1, definition: "To give your work to a teacher or a boss.", example: "Please hand in your homework on Monday." }
+  - { slug: pass, headword: pass, pos: verb, ipa: "/pɑːs/", level: B1, definition: "To get a good enough result in an exam.", example: "I hope I pass my driving test." }
+  - { slug: be-used-to, headword: be used to, pos: phrase, ipa: "/biː ˈjuːst tə/", level: B1, definition: "When something is normal for you because you have done it a lot.", example: "I'm used to getting up early." }
+  - { slug: overwhelming, headword: overwhelming, pos: adjective, ipa: "/ˌəʊvəˈwelmɪŋ/", level: B1, definition: "So big or so much that it is hard to deal with.", example: "The amount of work was overwhelming." }
+  - { slug: burn-the-midnight-oil, headword: burn the midnight oil, pos: idiom, ipa: "/bɜːn ðə ˌmɪdnaɪt ˈɔɪl/", level: B1, definition: "To work or study until very late at night.", example: "She burned the midnight oil before the exam." }
+  - { slug: on-the-side, headword: on the side, pos: phrase, ipa: "/ɒn ðə ˈsaɪd/", level: B1, definition: "On a small plate next to the main dish.", example: "Can I have the sauce on the side?" }
+  - { slug: split-the-bill, headword: split the bill, pos: phrase, ipa: "/splɪt ðə ˈbɪl/", level: B1, definition: "When each person pays part of the cost of a meal.", example: "Let's split the bill. It's fairer." }
+  - { slug: often, headword: often, pos: adverb, ipa: "/ˈɒfn/", level: B1, definition: "Many times.", example: "Do you often eat out?" }
+  - { slug: time-flies, headword: time flies, pos: idiom, ipa: "/ˈtaɪm flaɪz/", level: B1, definition: "Time seems to pass very quickly.", example: "Time flies when you're having fun." }
+  - { slug: such, headword: such, pos: determiner, ipa: "/sʌtʃ/", level: B1, definition: "We use \"such a\" before an adjective and a noun to make it stronger.", example: "It was such a nice day." }
+  - { slug: ask, headword: ask (if), pos: verb, ipa: "/ɑːsk/", level: B1, definition: "To say a question. We use \"ask if\" to report a yes or no question.", example: "She asked if I was hungry." }
+  - { slug: charming, headword: charming, pos: adjective, ipa: "/ˈtʃɑːmɪŋ/", level: B1, definition: "Very pleasant and easy to like.", example: "He's a charming young man." }
+  - { slug: hit-it-off, headword: hit it off, pos: idiom, ipa: "/hɪt ɪt ˈɒf/", level: B1, definition: "To like each other from the first time you meet.", example: "We hit it off right away." }
+  - { slug: cancel, headword: cancel, pos: verb, ipa: "/ˈkænsl/", level: B1, definition: "To decide that a planned event will not happen.", example: "They cancelled the match because of the rain." }
+  - { slug: suitcase, headword: suitcase, pos: noun, ipa: "/ˈsuːtkeɪs/", level: B1, definition: "A big bag or box for your clothes when you travel.", example: "My suitcase is too heavy." }
+  - { slug: booking, headword: booking, pos: noun, ipa: "/ˈbʊkɪŋ/", level: B1, definition: "A plan you make before, to have a room, a seat or a table.", example: "I have a booking for two nights." }
+  - { slug: by-the-time, headword: by the time, pos: phrase, ipa: "/baɪ ðə ˈtaɪm/", level: B1, definition: "Not later than the moment when something happens.", example: "By the time we arrived, the film had started." }
+  - { slug: finally, headword: finally, pos: adverb, ipa: "/ˈfaɪnəli/", level: B1, definition: "In the end, after a long time.", example: "The bus finally came after an hour." }
+  - { slug: turbulence, headword: turbulence, pos: noun, ipa: "/ˈtɜːbjələns/", level: B1, definition: "Strong, sudden winds that make a plane shake.", example: "Please sit down. We're expecting some turbulence." }
+  - { slug: play-it-by-ear, headword: play it by ear, pos: idiom, ipa: "/pleɪ ɪt baɪ ˈɪə/", level: B1, definition: "To decide what to do as things happen, with no plan.", example: "Let's not plan the weekend. We'll play it by ear." }
+  - { slug: identify, headword: identify, pos: verb, ipa: "/aɪˈdentɪfaɪ/", level: B2, definition: "To say who someone is or what something is.", example: "The police couldn't identify the driver." }
+  - { slug: lead-clue, headword: lead (clue), pos: noun, ipa: "/liːd/", level: B2, definition: "A piece of information that may help to solve a crime or a problem.", example: "The police are following a new lead." }
+  - { slug: tamper-with, headword: tamper with, pos: phrasal verb, ipa: "/ˈtæmpə wɪð/", level: B2, definition: "To change something secretly, so that it is damaged or wrong.", example: "Someone had tampered with the lock." }
+  - { slug: place-someone, headword: place (someone somewhere), pos: verb, ipa: "/pleɪs/", level: B2, definition: "To show that a person was in a place.", example: "Two people place him at the bar that night." }
+  - { slug: cant-have, headword: can't have, pos: phrase, ipa: "/ˈkɑːnt əv/", level: B2, definition: "We use it when we are sure that something did not happen.", example: "She can't have seen me. It was too dark." }
+  - { slug: last-seen, headword: last seen, pos: phrase, ipa: "/lɑːst ˈsiːn/", level: B2, definition: "The last time anyone saw a person who is now missing.", example: "He was last seen at the station." }
+  - { slug: alibi, headword: alibi, pos: noun, ipa: "/ˈæləbaɪ/", level: B2, definition: "Proof that you were in another place when a crime happened.", example: "She has a strong alibi. She was at work all day." }
+  - { slug: back-to-square-one, headword: back to square one, pos: idiom, ipa: "/bæk tə ˌskweə ˈwʌn/", level: B2, definition: "Back to the start, because your work gave no result.", example: "The plan failed, so we're back to square one." }
+  - { slug: cut-out, headword: cut out, pos: phrasal verb, ipa: "/kʌt ˈaʊt/", level: B2, definition: "To stop eating or doing something completely.", example: "I've cut out coffee." }
+  - { slug: in-shape, headword: in shape, pos: phrase, ipa: "/ɪn ˈʃeɪp/", level: B2, definition: "Fit and healthy.", example: "I run every day to stay in shape." }
+  - { slug: risk, headword: risk, pos: verb, ipa: "/rɪsk/", level: B2, definition: "To do something that could cause a bad result.", example: "Don't risk your health for this job." }
+  - { slug: cut-back-on, headword: cut back on, pos: phrasal verb, ipa: "/kʌt ˈbæk ɒn/", level: B2, definition: "To use, spend or eat less of something.", example: "We need to cut back on spending." }
+  - { slug: had-better, headword: had better ('d better), pos: phrase, ipa: "/hæd ˈbetə/", level: B2, definition: "We use it to give strong advice about what someone should do now.", example: "You'd better take a coat." }
+  - { slug: advise, headword: advise, pos: verb, ipa: "/ədˈvaɪz/", level: B2, definition: "To tell someone what you think they should do.", example: "The doctor advised me to rest." }
+  - { slug: sedentary, headword: sedentary, pos: adjective, ipa: "/ˈsedntri/", level: B2, definition: "With a lot of sitting and very little movement.", example: "Office work is often very sedentary." }
+  - { slug: fit-as-a-fiddle, headword: as fit as a fiddle, pos: idiom, ipa: "/əz ˈfɪt əz ə ˈfɪdl/", level: B2, definition: "Very healthy and strong.", example: "My grandma is ninety and as fit as a fiddle." }
+  - { slug: habit, headword: habit, pos: noun, ipa: "/ˈhæbɪt/", level: B2, definition: "Something you do often, usually without thinking.", example: "Biting your nails is a bad habit." }
+  - { slug: slip-my-mind, headword: slip someone's mind, pos: idiom, ipa: "/slɪp maɪ ˈmaɪnd/", level: B2, definition: "When you forget to do something.", example: "Sorry, your birthday slipped my mind." }
+  - { slug: reaction, headword: reaction, pos: noun, ipa: "/riˈækʃn/", level: B2, definition: "What you feel, say or do because of something.", example: "What was his reaction to the news?" }
+  - { slug: rather-than, headword: rather than, pos: phrase, ipa: "/ˈrɑːðə ðən/", level: B2, definition: "Instead of.", example: "Let's walk rather than take the bus." }
+  - { slug: interrupt, headword: interrupt, pos: verb, ipa: "/ˌɪntəˈrʌpt/", level: B2, definition: "To start speaking while another person is still speaking.", example: "Please don't interrupt me." }
+  - { slug: practise, headword: practise, pos: verb, ipa: "/ˈpræktɪs/", level: B2, definition: "To do something again and again to get better at it.", example: "She practises the piano every day." }
+  - { slug: self-esteem, headword: self-esteem, pos: noun, ipa: "/ˌself ɪˈstiːm/", level: B2, definition: "How much you like and believe in yourself.", example: "Sport can help build your self-esteem." }
+  - { slug: on-my-mind, headword: on someone's mind, pos: idiom, ipa: "/ɒn maɪ ˈmaɪnd/", level: B2, definition: "When you keep thinking or worrying about something.", example: "Sorry I'm quiet. I've got a lot on my mind." }
+  - { slug: raise-money, headword: raise money, pos: phrase, ipa: "/reɪz ˈmʌni/", level: B2, definition: "To collect money from people for a business or a good cause.", example: "We're raising money for the hospital." }
+  - { slug: break-even, headword: break even, pos: phrasal verb, ipa: "/breɪk ˈiːvn/", level: B2, definition: "To earn the same amount that you spend, with no profit and no loss.", example: "The shop finally broke even this year." }
+  - { slug: invest, headword: invest (in), pos: verb, ipa: "/ɪnˈvest/", level: B2, definition: "To put money into a business and hope to get more back.", example: "He invested all his savings in the company." }
+  - { slug: stand-out, headword: stand out, pos: phrasal verb, ipa: "/stænd ˈaʊt/", level: B2, definition: "To be easy to notice because you are different or better.", example: "Her red coat stood out in the crowd." }
+  - { slug: update, headword: update, pos: verb, ipa: "/ʌpˈdeɪt/", level: B2, definition: "To add new information or make something more modern.", example: "I need to update my phone." }
+  - { slug: thriving, headword: thriving, pos: adjective, ipa: "/ˈθraɪvɪŋ/", level: B2, definition: "Doing very well and growing.", example: "It's a small town with a thriving market." }
+  - { slug: eggs-in-one-basket, headword: put all your eggs in one basket, pos: idiom, ipa: "/pʊt ɔːl jər ˈeɡz ɪn wʌn ˈbɑːskɪt/", level: B2, definition: "To risk everything on one plan.", example: "Apply to more than one university. Don't put all your eggs in one basket." }
+  - { slug: restart, headword: restart, pos: verb, ipa: "/riːˈstɑːt/", level: B2, definition: "To turn a computer or a phone off and on again.", example: "Restart your laptop after the update." }
+  - { slug: agree, headword: agree, pos: verb, ipa: "/əˈɡriː/", level: B2, definition: "To say yes to something, or to have the same opinion.", example: "I agree with you." }
+  - { slug: hack, headword: hack, pos: verb, ipa: "/hæk/", level: B2, definition: "To get into a computer or an account without permission.", example: "Someone hacked my email." }
+  - { slug: addicted, headword: addicted (to), pos: adjective, ipa: "/əˈdɪktɪd/", level: B2, definition: "Not able to stop doing or using something.", example: "He's addicted to video games." }
+  - { slug: let-someone-do, headword: let someone do, pos: phrase, ipa: "/let ˈsʌmwʌn duː/", level: B2, definition: "To allow someone to do something. There is no \"to\" before the verb.", example: "My parents let me stay out late." }
+  - { slug: dodgy, headword: dodgy, pos: adjective, ipa: "/ˈdɒdʒi/", level: B2, definition: "An informal British word for something that seems not honest or not safe.", example: "I don't trust that dodgy website." }
+  - { slug: inaccurate, headword: inaccurate, pos: adjective, ipa: "/ɪnˈækjərət/", level: B2, definition: "Not correct or not exact.", example: "The map was old and inaccurate." }
+  - { slug: tech-savvy, headword: tech-savvy, pos: adjective, ipa: "/ˈtek ˌsævi/", level: B2, definition: "Good at using computers and new technology.", example: "My grandson is very tech-savvy." }
+  - { slug: iron-out, headword: iron out, pos: phrasal verb, ipa: "/ˈaɪən aʊt/", level: B2, definition: "To fix small problems.", example: "We still need to iron out a few details." }
+  - { slug: take-off-succeed, headword: take off (succeed), pos: phrasal verb, ipa: "/teɪk ˈɒf/", level: B2, definition: "To suddenly become successful or popular.", example: "Her career took off after the film." }
+  - { slug: guidebook, headword: guidebook, pos: noun, ipa: "/ˈɡaɪdbʊk/", level: B2, definition: "A book for tourists about a place.", example: "The guidebook says the castle opens at ten." }
+  - { slug: manage-to, headword: manage to, pos: phrase, ipa: "/ˈmænɪdʒ tə/", level: B2, definition: "To succeed in doing something hard.", example: "We managed to catch the last train." }
+  - { slug: atmosphere, headword: atmosphere, pos: noun, ipa: "/ˈætməsfɪə/", level: B2, definition: "The feeling or mood that a place gives you.", example: "The café has a warm, friendly atmosphere." }
+  - { slug: first-time, headword: it's the first time, pos: phrase, ipa: "/ɪts ðə ˈfɜːst taɪm/", level: B2, definition: "We use it with \"have\" and a past form to talk about a new experience.", example: "It's the first time I've seen snow." }
+  - { slug: where, headword: where (to describe a place), pos: adverb, ipa: "/weə/", level: B2, definition: "We use it after a place to say more about what happens there.", example: "This is the café where we met." }
+  - { slug: picturesque, headword: picturesque, pos: adjective, ipa: "/ˌpɪktʃəˈresk/", level: B2, definition: "Very pretty, like a picture.", example: "We stayed in a picturesque village by the sea." }
+  - { slug: spontaneous, headword: spontaneous, pos: adjective, ipa: "/spɒnˈteɪniəs/", level: B2, definition: "Doing things without planning them first.", example: "Let's be spontaneous and drive to the coast." }
+  - { slug: travel-bug, headword: the travel bug, pos: idiom, ipa: "/ðə ˈtrævl bʌɡ/", level: B2, definition: "A strong wish to travel all the time.", example: "After her first trip, she was bitten by the travel bug." }
+  - { slug: off-the-beaten-track, headword: off the beaten track, pos: idiom, ipa: "/ɒf ðə ˌbiːtn ˈtræk/", level: B2, definition: "Far from the places where tourists usually go.", example: "We found a lovely beach off the beaten track." }
+  - { slug: convince, headword: convince, pos: verb, ipa: "/kənˈvɪns/", level: C1, definition: "To make someone believe something or agree with you.", example: "She convinced me to come with her." }
+  - { slug: dodge, headword: dodge, pos: verb, ipa: "/dɒdʒ/", level: C1, definition: "To avoid something, like a question, in a clever way.", example: "The minister dodged every hard question." }
+  - { slug: pledge, headword: pledge, pos: verb, ipa: "/pledʒ/", level: C1, definition: "To make a serious promise, often in public.", example: "They pledged to build more homes." }
+  - { slug: concede, headword: concede, pos: verb, ipa: "/kənˈsiːd/", level: C1, definition: "To accept that something is true, or that you have lost.", example: "He conceded that he was wrong." }
+  - { slug: turnout, headword: turnout, pos: noun, ipa: "/ˈtɜːnaʊt/", level: C1, definition: "The number of people who vote in an election or come to an event.", example: "Turnout was low because of the rain." }
+  - { slug: rhetoric, headword: rhetoric, pos: noun, ipa: "/ˈretərɪk/", level: C1, definition: "Speech that sounds impressive but often has little real meaning.", example: "Voters are tired of empty rhetoric." }
+  - { slug: stick-to-your-guns, headword: stick to your guns, pos: idiom, ipa: "/stɪk tə jə ˈɡʌnz/", level: C1, definition: "To keep your opinion even when other people disagree.", example: "Everyone laughed at her plan, but she stuck to her guns." }
+  - { slug: cite, headword: cite, pos: verb, ipa: "/saɪt/", level: C1, definition: "To name a book or a study that you used in your work.", example: "You must cite every source in your essay." }
+  - { slug: back-up, headword: back up, pos: phrasal verb, ipa: "/bæk ˈʌp/", level: C1, definition: "To support an idea or a claim with facts.", example: "Can you back up that claim with data?" }
+  - { slug: generalise, headword: generalise, pos: verb, ipa: "/ˈdʒenrəlaɪz/", level: C1, definition: "To say something is true for most people after looking at only a few.", example: "You can't generalise from one bad trip." }
+  - { slug: plagiarism, headword: plagiarism, pos: noun, ipa: "/ˈpleɪdʒərɪzəm/", level: C1, definition: "Copying another person's work and saying it is yours.", example: "The student was punished for plagiarism." }
+  - { slug: should-you, headword: should you (= if you), pos: phrase, ipa: "/ʃʊd juː/", level: C1, definition: "A formal way to say \"if you\".", example: "Should you have any questions, please call us." }
+  - { slug: findings, headword: findings, pos: noun, ipa: "/ˈfaɪndɪŋz/", level: C1, definition: "The results of a study or a piece of research.", example: "The findings will be published next year." }
+  - { slug: contentious, headword: contentious, pos: adjective, ipa: "/kənˈtenʃəs/", level: C1, definition: "Likely to cause strong disagreement.", example: "The new law is highly contentious." }
+  - { slug: esoteric, headword: esoteric, pos: adjective, ipa: "/ˌesəˈterɪk/", level: C1, definition: "Understood by only a small group of people with special knowledge.", example: "His jokes are a bit esoteric." }
+  - { slug: dot-the-is, headword: dot the i's and cross the t's, pos: idiom, ipa: "/dɒt ði ˈaɪz ən krɒs ðə ˈtiːz/", level: C1, definition: "To check every small detail carefully.", example: "Before we sign, let's dot the i's and cross the t's." }
+  - { slug: bogged-down, headword: get bogged down, pos: idiom, ipa: "/ɡet ˌbɒɡd ˈdaʊn/", level: C1, definition: "To get stuck on something, so you can't make progress.", example: "Don't get bogged down in small details." }
+  - { slug: soar, headword: soar, pos: verb, ipa: "/sɔː/", level: C1, definition: "To rise very fast and very high.", example: "House prices have soared this year." }
+  - { slug: volatile, headword: volatile, pos: adjective, ipa: "/ˈvɒlətaɪl/", level: C1, definition: "Likely to change suddenly and without warning.", example: "Oil prices are very volatile." }
+  - { slug: crash, headword: crash, pos: noun, ipa: "/kræʃ/", level: C1, definition: "A sudden, big fall in prices or in the value of something.", example: "Many people lost money in the crash." }
+  - { slug: scale, headword: scale, pos: noun, ipa: "/skeɪl/", level: C1, definition: "How big or how serious something is.", example: "Nobody knew the scale of the damage." }
+  - { slug: expected, headword: be expected to, pos: phrase, ipa: "/ɪkˈspektɪd tə/", level: C1, definition: "When people think that something will happen.", example: "The rain is expected to stop tonight." }
+  - { slug: bankrupt, headword: bankrupt, pos: adjective, ipa: "/ˈbæŋkrʌpt/", level: C1, definition: "Officially unable to pay your debts.", example: "The airline went bankrupt last year." }
+  - { slug: smell-a-rat, headword: smell a rat, pos: idiom, ipa: "/smel ə ˈræt/", level: C1, definition: "To feel that something is wrong or dishonest.", example: "When he asked for cash, I smelled a rat." }
+  - { slug: improve, headword: improve, pos: verb, ipa: "/ɪmˈpruːv/", level: C1, definition: "To get better, or to make something better.", example: "Her English has improved a lot." }
+  - { slug: odds, headword: odds, pos: noun, ipa: "/ɒdz/", level: C1, definition: "How likely it is that something will happen.", example: "The odds of winning are very small." }
+  - { slug: stabilise, headword: stabilise, pos: verb, ipa: "/ˈsteɪbəlaɪz/", level: C1, definition: "To make a condition steady, so it stops getting worse.", example: "The doctors stabilised her before the flight." }
+  - { slug: full-recovery, headword: make a full recovery, pos: phrase, ipa: "/meɪk ə fʊl rɪˈkʌvəri/", level: C1, definition: "To become completely healthy again.", example: "Doctors expect him to make a full recovery." }
+  - { slug: x-ray, headword: X-ray, pos: noun, ipa: "/ˈeks reɪ/", level: C1, definition: "A picture of the inside of your body, used by doctors.", example: "The X-ray showed a broken arm." }
+  - { slug: results, headword: results, pos: noun, ipa: "/rɪˈzʌlts/", level: C1, definition: "What a test or a study shows.", example: "I'm waiting for my test results." }
+  - { slug: subside, headword: subside, pos: verb, ipa: "/səbˈsaɪd/", level: C1, definition: "To become less strong.", example: "The pain subsided after an hour." }
+  - { slug: out-of-the-woods, headword: out of the woods, pos: idiom, ipa: "/aʊt əv ðə ˈwʊdz/", level: C1, definition: "Out of danger or difficulty.", example: "The company is doing better, but it isn't out of the woods yet." }
+  - { slug: counter-offer, headword: counter offer, pos: noun, ipa: "/ˈkaʊntər ˌɒfə/", level: C1, definition: "A new offer made in reply to an offer you didn't accept.", example: "They rejected our price and made a counter offer." }
+  - { slug: non-negotiable, headword: non-negotiable, pos: adjective, ipa: "/ˌnɒn nɪˈɡəʊʃiəbl/", level: C1, definition: "Not possible to discuss or change.", example: "The deadline is non-negotiable." }
+  - { slug: stalemate, headword: stalemate, pos: noun, ipa: "/ˈsteɪlmeɪt/", level: C1, definition: "When neither side in an argument can win or move forward.", example: "The talks ended in stalemate." }
+  - { slug: extend, headword: extend, pos: verb, ipa: "/ɪkˈstend/", level: C1, definition: "To make something longer, in time or in space.", example: "They extended the deadline by a week." }
+  - { slug: provided, headword: provided (that), pos: conjunction, ipa: "/prəˈvaɪdɪd/", level: C1, definition: "Only if.", example: "You can come, provided you're on time." }
+  - { slug: adamant, headword: adamant, pos: adjective, ipa: "/ˈædəmənt/", level: C1, definition: "Very sure, and not willing to change your mind.", example: "She was adamant that she was right." }
+  - { slug: lopsided, headword: lopsided, pos: adjective, ipa: "/ˌlɒpˈsaɪdɪd/", level: C1, definition: "Not balanced, with one side much bigger or stronger.", example: "It was a lopsided game. We lost 7-0." }
+  - { slug: cards-close-to-chest, headword: keep your cards close to your chest, pos: idiom, ipa: "/kiːp jə ˈkɑːdz kləʊs tə jə ˈtʃest/", level: C1, definition: "To keep your plans or ideas secret.", example: "He keeps his cards close to his chest at work." }
+  - { slug: count-your-chickens, headword: don't count your chickens before they hatch, pos: idiom, ipa: "/dəʊnt kaʊnt jə ˈtʃɪkɪnz/", level: C1, definition: "Don't be sure of success before it really happens.", example: "We might win, but don't count your chickens before they hatch." }
+  - { slug: writers-block, headword: writer's block, pos: noun, ipa: "/ˌraɪtəz ˈblɒk/", level: C1, definition: "When a writer can't think of anything to write.", example: "She had writer's block for a whole year." }
+  - { slug: stilted, headword: stilted, pos: adjective, ipa: "/ˈstɪltɪd/", level: C1, definition: "Stiff and not natural, especially in speech or writing.", example: "The dialogue in the film felt stilted." }
+  - { slug: brainstorm, headword: brainstorm, pos: verb, ipa: "/ˈbreɪnstɔːm/", level: C1, definition: "To share many ideas quickly in a group.", example: "Let's brainstorm names for the new product." }
+  - { slug: believable, headword: believable, pos: adjective, ipa: "/bɪˈliːvəbl/", level: C1, definition: "Easy to believe, because it feels real or true.", example: "The characters are very believable." }
+  - { slug: latest, headword: latest, pos: adjective, ipa: "/ˈleɪtɪst/", level: C1, definition: "The newest or most recent.", example: "Have you read her latest book?" }
+  - { slug: convoluted, headword: convoluted, pos: adjective, ipa: "/ˈkɒnvəluːtɪd/", level: C1, definition: "So complicated that it is hard to follow.", example: "The film's plot was too convoluted." }
+  - { slug: overdo, headword: overdo (it), pos: verb, ipa: "/ˌəʊvəˈduː/", level: C1, definition: "To do too much of something.", example: "Exercise is good, but don't overdo it." }

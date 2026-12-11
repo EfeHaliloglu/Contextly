@@ -1,0 +1,147 @@
+slug: a2-city-life
+lang: en
+level: A2
+version: 1
+title: City Life
+theme: City
+description: Crowded streets, noisy neighbours and the underground. Ten questions about life in a big city.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Do you like living in the city?" }
+      - { speaker: B, line: "Yes, but it's very ___. There are always people and cars." }
+    options:
+      - { text: "busy", correct: true }
+      - { text: "bored", why_wrong: "\"Bored\" is how a person feels. A city can be \"busy\" or \"boring\"." }
+      - { text: "empty", why_wrong: "\"Empty\" means with no people. B says there are always people." }
+      - { text: "quiet", why_wrong: "\"Quiet\" means with little noise. Cars make a lot of noise." }
+      - { text: "lazy", why_wrong: "\"Lazy\" is for people who don't want to work." }
+    explanation: "\"Busy\" means full of people and things happening. B says there are always people and cars."
+    words: [busy]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "How do you get to work?" }
+      - { speaker: B, line: "I usually take the ___. It's faster than the bus." }
+    options:
+      - { text: "underground", correct: true }
+      - { text: "underwear", why_wrong: "\"Underwear\" is clothes you wear under your other clothes." }
+      - { text: "underline", why_wrong: "\"Underline\" means to draw a line under a word." }
+      - { text: "understand", why_wrong: "\"Understand\" is a verb about knowing what something means." }
+      - { text: "undertake", why_wrong: "\"Undertake\" means to start a job." }
+    explanation: "The \"underground\" is a train that runs under the city. In London, people call it the Tube."
+    words: [underground]
+
+  - key: q3
+    kind: scene
+    scene: A crowded street at rush hour. A tourist stands still and looks at a map. People walk around her.
+    context:
+      - { speaker: Man, line: "Excuse me, you're in the ___. Can you move to the side?" }
+    options:
+      - { text: "way", correct: true }
+      - { text: "road", why_wrong: "\"In the road\" means where the cars drive." }
+      - { text: "path", why_wrong: "\"In the path\" is not the usual phrase. We say \"in the way\"." }
+      - { text: "line", why_wrong: "\"In the line\" means waiting with other people." }
+      - { text: "side", why_wrong: "The man wants her to move to the side. She is not there now." }
+    explanation: "\"In the way\" means you are standing where other people need to go. The tourist is stopping people."
+    words: [in-the-way]
+
+  - key: q4
+    kind: scene
+    scene: A small flat in the city at two in the morning. A woman can't sleep. Loud music comes from the flat above.
+    context:
+      - { speaker: Woman, line: "This is too much. I'm going to ___ about the noise." }
+    options:
+      - { text: "complain", correct: true }
+      - { text: "complete", why_wrong: "\"Complete\" means to finish something." }
+      - { text: "compare", why_wrong: "\"Compare\" means to look at two things to see how they are different." }
+      - { text: "complex", why_wrong: "\"Complex\" means not simple. It is not a verb." }
+      - { text: "compose", why_wrong: "\"Compose\" means to write music." }
+    explanation: "\"Complain\" means to say that something is bad or wrong. The woman wants the music to stop."
+    words: [complain]
+
+  - key: q5
+    kind: grammar
+    prompt: "There are ___ cars in the city centre than in my town."
+    options:
+      - { text: "more", correct: true }
+      - { text: "most", why_wrong: "\"Most\" is for the biggest number in a group. With \"than\", we say \"more\"." }
+      - { text: "many", why_wrong: "\"Many\" doesn't go with \"than\". We say \"more\"." }
+      - { text: "much", why_wrong: "\"Much\" is for things we can't count. And with \"than\", we say \"more\"." }
+      - { text: "lot", why_wrong: "\"Lot\" needs \"a\" and \"of\". With \"than\", we say \"more\"." }
+    explanation: "We use \"more... than\" to talk about two numbers. The city has a bigger number of cars than the town."
+    grammar_tag: more-than
+    words: [centre]
+
+  - key: q6
+    kind: grammar
+    prompt: "The museum is ___ the bank and the café."
+    options:
+      - { text: "between", correct: true }
+      - { text: "among", why_wrong: "\"Among\" is for a group of three or more." }
+      - { text: "behind", why_wrong: "\"Behind\" needs one place, not two with \"and\"." }
+      - { text: "beside", why_wrong: "\"Beside\" means next to one thing." }
+      - { text: "across", why_wrong: "\"Across\" needs \"from\": \"across from the bank\"." }
+    explanation: "\"Between\" means in the middle of two things. The bank is on one side and the café is on the other."
+    grammar_tag: between-among
+    words: [between]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is your new flat nice?" }
+      - { speaker: B, line: "It's OK, but it's in a noisy area. Cars go past all night." }
+    prompt: "What does \"noisy\" mean here?"
+    options:
+      - { text: "very loud", correct: true }
+      - { text: "very dirty", why_wrong: "B talks about cars at night, not dirt." }
+      - { text: "very dark", why_wrong: "B does not talk about light." }
+      - { text: "very cheap", why_wrong: "B does not talk about money." }
+      - { text: "very old", why_wrong: "B does not talk about age." }
+    explanation: "\"Noisy\" means with a lot of loud sound. The cars make noise all night."
+    words: [noisy]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Why do you love this part of the city?" }
+      - { speaker: B, line: "It's really lively. There are always music and markets in the street." }
+    prompt: "What does \"lively\" mean here?"
+    options:
+      - { text: "full of life", correct: true }
+      - { text: "very quiet", why_wrong: "Music and markets are not quiet." }
+      - { text: "very safe", why_wrong: "B does not talk about danger. B talks about music and markets." }
+      - { text: "very green", why_wrong: "B does not talk about parks or trees." }
+      - { text: "very cheap", why_wrong: "B does not talk about money." }
+    explanation: "\"Lively\" means full of energy and things to do. B loves the music and the markets."
+    words: [lively]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Is the market open on Sundays?" }
+      - { speaker: B, line: "I'm not sure. Let's ___ it out." }
+    options:
+      - { text: "check", correct: true }
+      - { text: "look", why_wrong: "\"Look out\" means \"be careful\"." }
+      - { text: "take", why_wrong: "\"Take out\" means to bring something out of a bag or a box." }
+      - { text: "turn", why_wrong: "\"Turn out\" talks about a result." }
+      - { text: "point", why_wrong: "\"Point out\" means to show something to someone." }
+    explanation: "\"Check it out\" means to go and see, or to find out about something. They will find out if the market is open."
+    words: [check-it-out]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "Let's meet in front of the cinema at eight." }
+      - { speaker: B, line: "Great. See you ___!" }
+    options:
+      - { text: "then", correct: true }
+      - { text: "than", why_wrong: "\"Than\" is for comparing, like \"bigger than\"." }
+      - { text: "them", why_wrong: "\"Them\" is for other people. B will see A." }
+      - { text: "this", why_wrong: "\"See you this\" is not correct." }
+      - { text: "when", why_wrong: "\"When\" asks a question. We say \"See you then\"." }
+    explanation: "\"See you then\" means \"I will see you at that time\". They will meet at eight."
+    words: [see-you]

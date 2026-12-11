@@ -1,0 +1,147 @@
+slug: a1-party-time
+lang: en
+level: A1
+version: 1
+title: Party Time
+theme: Parties
+description: Cake, presents and a big surprise. Ten easy questions about birthdays and parties.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "When is your birthday?" }
+      - { speaker: B, line: "It's ___ May." }
+    options:
+      - { text: "in", correct: true }
+      - { text: "on", why_wrong: "We use \"on\" for days, like \"on Monday\". For months, we say \"in\"." }
+      - { text: "at", why_wrong: "\"At\" is for times, like \"at six\"." }
+      - { text: "to", why_wrong: "\"To\" shows where you go. It is not for months." }
+      - { text: "by", why_wrong: "\"By\" means \"not later than\". B tells us the month." }
+    explanation: "We use \"in\" with months: \"in May\", \"in June\". The birthday is in May."
+    words: [birthday]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Would you like some cake?" }
+      - { speaker: B, line: "Yes, ___. It looks great." }
+    options:
+      - { text: "please", correct: true }
+      - { text: "pleased", why_wrong: "\"Pleased\" means happy. To say yes to food, we say \"Yes, please\"." }
+      - { text: "pardon", why_wrong: "\"Pardon\" means \"Can you say that again?\"" }
+      - { text: "pleasure", why_wrong: "\"Pleasure\" is not used to say yes. We say \"Yes, please\"." }
+      - { text: "welcome", why_wrong: "\"Welcome\" is for when someone comes to your home." }
+    explanation: "We say \"Yes, please\" when we want something. B wants some cake."
+    words: [would-you-like]
+
+  - key: q3
+    kind: scene
+    scene: A living room full of balloons. The lights are off. A door opens, and all the friends jump out.
+    context:
+      - { speaker: Friends, line: "___! Happy birthday, Sara!" }
+    options:
+      - { text: "Surprise", correct: true }
+      - { text: "Surprised", why_wrong: "\"Surprised\" is how the girl feels. The friends shout \"Surprise\"." }
+      - { text: "Suppose", why_wrong: "\"Suppose\" means to think something is true." }
+      - { text: "Sunrise", why_wrong: "\"Sunrise\" is when the sun comes up in the morning." }
+      - { text: "Surface", why_wrong: "\"Surface\" is the top part of something." }
+    explanation: "We shout \"Surprise!\" at a party that someone did not know about. The girl didn't know about her party."
+    words: [surprise]
+
+  - key: q4
+    kind: scene
+    scene: A kitchen. A boy looks at a cake with ten candles on it. His family sings to him.
+    context:
+      - { speaker: Mum, line: "Don't forget to make a ___ before you blow!" }
+    options:
+      - { text: "wish", correct: true }
+      - { text: "want", why_wrong: "\"Want\" is a verb. We say \"make a wish\"." }
+      - { text: "hope", why_wrong: "We say \"make a wish\", not \"make a hope\"." }
+      - { text: "dream", why_wrong: "We \"have a dream\" when we sleep. On a birthday, we \"make a wish\"." }
+      - { text: "plan", why_wrong: "\"Make a plan\" is about what you will do. On a birthday, we make a wish." }
+    explanation: "\"Make a wish\" means to ask in your mind for something you want. People do it at a birthday, before they blow."
+    words: [make-a-wish]
+
+  - key: q5
+    kind: grammar
+    prompt: "We ___ a party last Saturday. It was fun."
+    options:
+      - { text: "had", correct: true }
+      - { text: "have", why_wrong: "\"Last Saturday\" is the past. We say \"had\", not \"have\"." }
+      - { text: "has", why_wrong: "\"Has\" is for he, she and it. And we need the past." }
+      - { text: "did", why_wrong: "We don't \"do\" a party. We \"have\" a party." }
+      - { text: "made", why_wrong: "We don't say \"made a party\". We say \"had a party\"." }
+    explanation: "\"Had\" is the past of \"have\". We say \"have a party\", and for the past, \"had a party\"."
+    grammar_tag: past-simple-irregular
+    words: [party]
+
+  - key: q6
+    kind: grammar
+    prompt: "There ___ any cake left. We ate it all."
+    options:
+      - { text: "isn't", correct: true }
+      - { text: "aren't", why_wrong: "\"Cake\" here is one thing, so we say \"isn't\"." }
+      - { text: "hasn't", why_wrong: "We don't use \"has\" after \"there\" here. We say \"there isn't\"." }
+      - { text: "doesn't", why_wrong: "\"There doesn't\" is not correct. We say \"there isn't\"." }
+      - { text: "don't", why_wrong: "\"There don't\" is not correct. We say \"there isn't\"." }
+    explanation: "We use \"there isn't any\" to say something is not there now. The cake is all gone."
+    grammar_tag: there-is-are
+    words: [be-left]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "How was the party?" }
+      - { speaker: B, line: "Brilliant! We danced all night." }
+    prompt: "What does \"brilliant\" mean here?"
+    options:
+      - { text: "very good", correct: true }
+      - { text: "very bad", why_wrong: "B had fun all night. It was not bad." }
+      - { text: "very long", why_wrong: "\"All night\" is long, but \"brilliant\" tells us B liked it." }
+      - { text: "very loud", why_wrong: "Music can be loud, but \"brilliant\" tells us B liked it." }
+      - { text: "very hot", why_wrong: "B does not talk about heat." }
+    explanation: "In British English, \"brilliant\" means very, very good. B liked the party a lot."
+    words: [brilliant]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Can I bring my friend to the party?" }
+      - { speaker: B, line: "Sure! The more, the better. Everyone is invited." }
+    prompt: "What does \"invited\" mean here?"
+    options:
+      - { text: "asked to come", correct: true }
+      - { text: "told to leave", why_wrong: "B wants people to come. B says \"the more, the better\"." }
+      - { text: "asked to pay", why_wrong: "B does not talk about money." }
+      - { text: "asked to cook", why_wrong: "B does not talk about food." }
+      - { text: "told to wait", why_wrong: "B says \"Sure\". Nobody has to wait." }
+    explanation: "\"Invited\" means someone asked you to come to a party. Everyone can come to this party."
+    words: [invite]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Are you coming to my party on Friday?" }
+      - { speaker: B, line: "Yes! I wouldn't ___ it for the world." }
+    options:
+      - { text: "miss", correct: true }
+      - { text: "lose", why_wrong: "\"Lose\" means you can't find something." }
+      - { text: "leave", why_wrong: "\"Leave\" means to go away from a place." }
+      - { text: "pass", why_wrong: "\"Pass\" means to go by. The phrase is \"miss it for the world\"." }
+      - { text: "fail", why_wrong: "\"Fail\" means to not do well. The phrase is \"I wouldn't miss it\"." }
+    explanation: "\"I wouldn't miss it for the world\" means \"I will come for sure\". B really wants to go."
+    words: [miss]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "Thank you for the party. I had a great time." }
+      - { speaker: B, line: "Thanks for coming. ___ care!" }
+    options:
+      - { text: "Take", correct: true }
+      - { text: "Have", why_wrong: "We say \"Take care\", not \"Have care\"." }
+      - { text: "Make", why_wrong: "\"Make care\" is not a phrase." }
+      - { text: "Get", why_wrong: "\"Get care\" is not a phrase. We say \"Take care\"." }
+      - { text: "Give", why_wrong: "\"Give care\" is not how we say goodbye." }
+    explanation: "\"Take care\" is a kind way to say goodbye. It means \"stay safe and well\"."
+    words: [take-care]

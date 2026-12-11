@@ -74,8 +74,8 @@ installs Playwright's Chromium. Screenshot tests are opt-in: `cd frontend && pnp
 
 ## Adding content
 
-Each test is one YAML file in `content/en/<level>/` (5–10 questions; the bank has 6 tests
-of 8 per level). Dictionary entries live in `content/en/words.yaml`; every question links
+Each test is one YAML file in `content/en/<level>/` (5–10 questions; the bank has 12 tests
+and 100 questions per level: ten tests of 8 and two of 10). Dictionary entries live in `content/en/words.yaml`; every question links
 at least one of them, and those are the words that go to the learner's Lexicon.
 
 ```yaml

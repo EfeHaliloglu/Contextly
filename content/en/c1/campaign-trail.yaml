@@ -1,0 +1,120 @@
+slug: c1-campaign-trail
+lang: en
+level: C1
+version: 1
+title: Campaign Trail
+theme: Politics
+description: Debates, promises and election night. The sharp language of people who want your vote.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Who are you voting for?" }
+      - { speaker: B, line: "I haven't decided. Neither candidate has ___ me yet." }
+    options:
+      - { text: "convinced", correct: true }
+      - { text: "convicted", why_wrong: "\"Convicted\" means found guilty by a court." }
+      - { text: "conveyed", why_wrong: "\"Conveyed\" means expressed or carried." }
+      - { text: "confined", why_wrong: "\"Confined\" means kept in a small space." }
+      - { text: "contained", why_wrong: "\"Contained\" means held something inside." }
+    explanation: "\"Convince\" means to make someone believe something or agree with you. B isn't sure who to vote for."
+    words: [convince]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Did you watch the debate last night?" }
+      - { speaker: B, line: "Yes. He kept ___ the question. He never gave a straight answer." }
+    options:
+      - { text: "dodging", correct: true }
+      - { text: "dragging", why_wrong: "\"Dragging\" means pulling something heavy along the ground." }
+      - { text: "dumping", why_wrong: "\"Dumping\" means throwing something away." }
+      - { text: "dipping", why_wrong: "\"Dipping\" means putting something quickly into a liquid." }
+      - { text: "dining", why_wrong: "\"Dining\" means eating dinner." }
+    explanation: "\"Dodge a question\" means to avoid answering it in a clever way. He never said what he really thought."
+    words: [dodge]
+
+  - key: q3
+    kind: scene
+    scene: A crowded town square. A candidate stands on a small stage and shouts into a microphone. Some people cheer; some boo.
+    context:
+      - { speaker: Candidate, line: "I ___ to cut taxes for every working family!" }
+    options:
+      - { text: "pledge", correct: true }
+      - { text: "plead", why_wrong: "\"Plead\" means to beg for something with strong feeling." }
+      - { text: "please", why_wrong: "\"Please\" means to make someone happy." }
+      - { text: "plunge", why_wrong: "\"Plunge\" means to fall or drop fast." }
+      - { text: "plague", why_wrong: "\"Plague\" means to cause trouble again and again." }
+    explanation: "\"Pledge\" means to make a serious promise in public. The candidate says taxes will go down."
+    words: [pledge]
+
+  - key: q4
+    kind: scene
+    scene: Election night in a TV studio. Results flash on a giant screen. The presenter turns to the camera.
+    context:
+      - { speaker: Presenter, line: "It's official. After a long night, the governing party has ___ defeat." }
+    options:
+      - { text: "conceded", correct: true }
+      - { text: "conceived", why_wrong: "\"Conceived\" means thought of an idea, or became pregnant." }
+      - { text: "concealed", why_wrong: "\"Concealed\" means hid something." }
+      - { text: "concluded", why_wrong: "\"Concluded\" means finished, or decided after thinking." }
+      - { text: "condensed", why_wrong: "\"Condensed\" means made shorter or thicker." }
+    explanation: "\"Concede defeat\" means to accept that you have lost. The party admits that the other side won."
+    words: [concede]
+
+  - key: q5
+    kind: grammar
+    prompt: "Had the turnout been higher, the result ___ different."
+    options:
+      - { text: "might have been", correct: true }
+      - { text: "might had been", why_wrong: "After \"might\", we use \"have\", not \"had\"." }
+      - { text: "might has been", why_wrong: "After \"might\", we use \"have\", not \"has\"." }
+      - { text: "might have be", why_wrong: "After \"have\", we need \"been\", not \"be\"." }
+      - { text: "would been", why_wrong: "\"Would been\" is not correct. We need \"would have been\"." }
+    explanation: "\"Had the turnout been higher\" means \"if more people had voted\". For a result in the past, we use \"might have been\"."
+    grammar_tag: inverted-conditional
+    words: [turnout]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "The minister, along with her advisers, were criticised for the decision." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "were criticised", correct: true }
+      - { text: "The minister", why_wrong: "\"The minister\" is correct. It is the main person in the sentence." }
+      - { text: "along with", why_wrong: "\"Along with\" is correct. It adds extra people." }
+      - { text: "her advisers", why_wrong: "\"Her advisers\" is correct." }
+      - { text: "the decision", why_wrong: "\"For the decision\" is correct." }
+    explanation: "The verb follows \"the minister\", which is one person. Words after \"along with\" don't change that, so we need \"was criticised\"."
+    grammar_tag: subject-verb-agreement
+    words: [minister]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "What did you think of his speech?" }
+      - { speaker: B, line: "Pure rhetoric. Lots of big words, but no real plan." }
+    prompt: "What does \"rhetoric\" mean here?"
+    options:
+      - { text: "impressive but empty", correct: true }
+      - { text: "honest and clear", why_wrong: "B says there was no real plan, so it wasn't clear." }
+      - { text: "short and simple", why_wrong: "B says there were lots of big words." }
+      - { text: "angry and loud", why_wrong: "B talks about the words, not the mood." }
+      - { text: "funny and warm", why_wrong: "B isn't talking about jokes or feelings." }
+    explanation: "\"Rhetoric\" here means speech that sounds impressive but has little real meaning. The speech had no plan."
+    words: [rhetoric]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Will the government change its position?" }
+      - { speaker: B, line: "Unlikely. They're going to stick to their ___." }
+    options:
+      - { text: "guns", correct: true }
+      - { text: "gums", why_wrong: "\"Gums\" are part of your mouth. The phrase is \"stick to your guns\"." }
+      - { text: "games", why_wrong: "\"Stick to their games\" is not a phrase." }
+      - { text: "gates", why_wrong: "\"Stick to their gates\" is not a phrase." }
+      - { text: "guards", why_wrong: "\"Stick to their guards\" is not the phrase." }
+    explanation: "\"Stick to your guns\" means to keep your opinion even when others disagree. The government won't change."
+    words: [stick-to-your-guns]

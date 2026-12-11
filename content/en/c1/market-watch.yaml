@@ -1,0 +1,118 @@
+slug: c1-market-watch
+lang: en
+level: C1
+version: 1
+title: Market Watch
+theme: Economics
+description: Soaring prices, nervous markets and a company that ran out of money. How people talk about the economy.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Why is everything so expensive these days?" }
+      - { speaker: B, line: "Inflation. Prices have ___ over the last two years." }
+    options:
+      - { text: "soared", correct: true }
+      - { text: "sought", why_wrong: "\"Sought\" is the past of \"seek\", which means to look for." }
+      - { text: "sowed", why_wrong: "\"Sowed\" means put seeds in the ground." }
+      - { text: "soaked", why_wrong: "\"Soaked\" means made very wet." }
+      - { text: "sorted", why_wrong: "\"Sorted\" means organised." }
+    explanation: "\"Soar\" means to rise very fast and very high. Prices have gone up a lot."
+    words: [soar]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Should I sell my shares now?" }
+      - { speaker: B, line: "I wouldn't. The market is very ___ right now. Wait until it calms down." }
+    options:
+      - { text: "volatile", correct: true }
+      - { text: "versatile", why_wrong: "\"Versatile\" means able to do many different things." }
+      - { text: "valuable", why_wrong: "\"Valuable\" means worth a lot of money." }
+      - { text: "visible", why_wrong: "\"Visible\" means easy to see." }
+      - { text: "verbal", why_wrong: "\"Verbal\" means spoken, not written." }
+    explanation: "\"Volatile\" means likely to change suddenly and without warning. Prices go up and down fast."
+    words: [volatile]
+
+  - key: q3
+    kind: scene
+    scene: A trading floor. Screens turn red one by one. Traders shout into their phones.
+    context:
+      - { speaker: Trader, line: "It's a ___! Everyone's selling at once!" }
+    options:
+      - { text: "crash", correct: true }
+      - { text: "crush", why_wrong: "A \"crush\" is a crowd pressed together, or a love for someone." }
+      - { text: "clash", why_wrong: "A \"clash\" is a fight or a strong disagreement." }
+      - { text: "cash", why_wrong: "\"Cash\" is money in notes and coins." }
+      - { text: "crack", why_wrong: "A \"crack\" is a thin line where something has broken." }
+    explanation: "A \"crash\" is a sudden, big fall in prices. Everyone is selling, so prices drop fast."
+    words: [crash]
+
+  - key: q4
+    kind: scene
+    scene: A central bank press conference. The governor reads a statement. Journalists type fast.
+    context:
+      - { speaker: Governor, line: "To bring inflation down, we have decided to ___ interest rates by half a percent." }
+    options:
+      - { text: "raise", correct: true }
+      - { text: "rise", why_wrong: "\"Rise\" doesn't take an object. We \"raise\" rates." }
+      - { text: "rinse", why_wrong: "\"Rinse\" means to wash with clean water." }
+      - { text: "ruin", why_wrong: "\"Ruin\" means to destroy." }
+      - { text: "risen", why_wrong: "\"Risen\" comes from \"rise\" and needs \"have\". We need \"raise\"." }
+    explanation: "\"Raise\" means to make something higher. Higher interest rates usually slow down rising prices."
+    words: [raise]
+
+  - key: q5
+    kind: grammar
+    prompt: "Only when prices fell ___ the true scale of the problem."
+    options:
+      - { text: "did we realise", correct: true }
+      - { text: "we realised", why_wrong: "After \"Only when\" at the start, we need \"did we realise\"." }
+      - { text: "we did realise", why_wrong: "The order is wrong. We need \"did we realise\"." }
+      - { text: "realised we", why_wrong: "This order is not possible. We need \"did we realise\"." }
+      - { text: "had we realise", why_wrong: "After \"had\", we need \"realised\". And here we need \"did we realise\"." }
+    explanation: "When \"Only when\" starts a sentence, the second part changes order: \"did\" + we + verb. It shows strong focus."
+    grammar_tag: inversion-only-when
+    words: [scale]
+
+  - key: q6
+    kind: grammar
+    prompt: "The economy is expected ___ by 2% next year."
+    options:
+      - { text: "to grow", correct: true }
+      - { text: "growing", why_wrong: "After \"is expected\", we need \"to\" + verb." }
+      - { text: "to growing", why_wrong: "After \"to\" here, we use \"grow\", not \"growing\"." }
+      - { text: "that grows", why_wrong: "\"Is expected that grows\" is not correct." }
+      - { text: "to grown", why_wrong: "After \"to\", we use \"grow\"." }
+    explanation: "\"Be expected to\" + verb means people think it will happen. Experts think the economy will grow."
+    grammar_tag: be-expected-to
+    words: [expected]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Why did the company close?" }
+      - { speaker: B, line: "It went bankrupt. It owed millions and couldn't pay." }
+    prompt: "What does \"bankrupt\" mean here?"
+    options:
+      - { text: "unable to pay debts", correct: true }
+      - { text: "sold to a rival", why_wrong: "B says it couldn't pay what it owed. Nobody bought it." }
+      - { text: "closed for holidays", why_wrong: "A holiday is short. The company closed because of money." }
+      - { text: "bought by its staff", why_wrong: "B talks about money it owed, not new owners." }
+      - { text: "too big to manage", why_wrong: "B talks about money it owed, not size." }
+    explanation: "\"Bankrupt\" means officially unable to pay your debts. The company owed millions and had to close."
+    words: [bankrupt]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Should we invest in that new start-up? They promise 40% a year." }
+      - { speaker: B, line: "Be careful. It sounds too good to be true. I smell a ___." }
+    options:
+      - { text: "rat", correct: true }
+      - { text: "cat", why_wrong: "\"Smell a cat\" is not a phrase." }
+      - { text: "dog", why_wrong: "\"Smell a dog\" is not the phrase. We say \"smell a rat\"." }
+      - { text: "bat", why_wrong: "\"Smell a bat\" is not a phrase." }
+      - { text: "pig", why_wrong: "\"Smell a pig\" is not a phrase." }
+    explanation: "\"Smell a rat\" means to feel that something is wrong or dishonest. B doesn't trust the offer."
+    words: [smell-a-rat]

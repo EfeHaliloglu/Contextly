@@ -1,0 +1,118 @@
+slug: a2-new-job
+lang: en
+level: A2
+version: 1
+title: New Job
+theme: Work
+description: Early starts, a strict boss and a coffee machine. Your first weeks in a new job.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "How's the new job?" }
+      - { speaker: B, line: "Good, but I have to get up ___ six every day." }
+    options:
+      - { text: "at", correct: true }
+      - { text: "in", why_wrong: "We use \"in\" for months and years. For clock times, we say \"at\"." }
+      - { text: "on", why_wrong: "We use \"on\" for days. For clock times, we say \"at\"." }
+      - { text: "to", why_wrong: "\"To\" shows where you go. For clock times, we say \"at\"." }
+      - { text: "for", why_wrong: "\"For\" is for how long, like \"for two hours\"." }
+    explanation: "We use \"at\" with clock times: \"at six\", \"at half past nine\". B starts the day early."
+    words: [get-up]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Do you like your boss?" }
+      - { speaker: B, line: "Yes, she's really nice. She always ___ me when I have a problem." }
+    options:
+      - { text: "helps", correct: true }
+      - { text: "help", why_wrong: "With \"she\", the verb needs an \"s\": \"she helps\"." }
+      - { text: "helped", why_wrong: "\"Always\" here means it happens often now, so we use \"helps\"." }
+      - { text: "helpes", why_wrong: "We add only \"s\" to \"help\": \"helps\"." }
+      - { text: "hopes", why_wrong: "\"Hope\" means to want something to happen. It needs \"that\" or \"to\"." }
+    explanation: "We use the present with \"always\" for things that happen again and again. With \"she\", we add \"s\": \"she helps\"."
+    words: [boss]
+
+  - key: q3
+    kind: scene
+    scene: An office on Monday morning. A young man stands at the door with a new bag. Everyone looks at him.
+    context:
+      - { speaker: Manager, line: "Everyone, this is Leo. It's his first day, so please make him feel ___." }
+    options:
+      - { text: "welcome", correct: true }
+      - { text: "welcoming", why_wrong: "\"Welcoming\" is how the team acts. Leo should feel \"welcome\"." }
+      - { text: "well come", why_wrong: "We write it as one word: \"welcome\"." }
+      - { text: "welcomes", why_wrong: "After \"feel\", we need \"welcome\", with no \"s\"." }
+      - { text: "comfort", why_wrong: "\"Comfort\" is a noun. We need \"welcome\" here." }
+    explanation: "\"Feel welcome\" means to feel happy and wanted in a new place. The manager wants the team to be friendly to Leo."
+    words: [welcome]
+
+  - key: q4
+    kind: scene
+    scene: A small café. The owner shows a new waiter how to use the coffee machine. The new waiter looks worried.
+    context:
+      - { speaker: Owner, line: "Don't worry. You'll ___ it quickly. It's easy." }
+    options:
+      - { text: "learn", correct: true }
+      - { text: "teach", why_wrong: "\"Teach\" means to help someone else learn. The new worker is the one learning." }
+      - { text: "know", why_wrong: "We say \"learn\" for getting a new skill. \"Know\" is not about the change." }
+      - { text: "study", why_wrong: "\"Study\" is for books and school. We don't say \"study a coffee machine\"." }
+      - { text: "remind", why_wrong: "\"Remind\" means to help someone remember." }
+    explanation: "\"Learn\" means to get a new skill. The new worker will soon know how to use the machine."
+    words: [learn]
+
+  - key: q5
+    kind: grammar
+    prompt: "I ___ my new job last month."
+    options:
+      - { text: "started", correct: true }
+      - { text: "starts", why_wrong: "\"Last month\" is the past. We say \"started\"." }
+      - { text: "starting", why_wrong: "\"Starting\" needs \"am\" or \"was\" before it. For a finished action, we say \"started\"." }
+      - { text: "startted", why_wrong: "We don't write two \"t\"s at the end. We write \"started\"." }
+      - { text: "am start", why_wrong: "\"Am start\" is not correct. We say \"started\"." }
+    explanation: "We use the past form for finished things at a time in the past. \"Last month\" tells us it is the past."
+    grammar_tag: past-simple
+    words: [job]
+
+  - key: q6
+    kind: grammar
+    prompt: "You ___ wear a suit. Jeans are fine here."
+    options:
+      - { text: "don't have to", correct: true }
+      - { text: "doesn't have to", why_wrong: "\"Doesn't\" is for he, she and it. With \"you\", we say \"don't\"." }
+      - { text: "haven't to", why_wrong: "We don't say \"haven't to\". We say \"don't have to\"." }
+      - { text: "not have to", why_wrong: "We need \"don't\": \"you don't have to\"." }
+      - { text: "don't must", why_wrong: "We never say \"don't must\". We say \"don't have to\"." }
+    explanation: "\"Don't have to\" means it is not necessary. You can wear a suit, but jeans are OK too."
+    grammar_tag: dont-have-to
+    words: [have-to]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "How was your first week?" }
+      - { speaker: B, line: "Busy! My boss is very strict. We can't be one minute late." }
+    prompt: "What does \"strict\" mean here?"
+    options:
+      - { text: "has many rules", correct: true }
+      - { text: "has many friends", why_wrong: "B talks about being late, not about friends." }
+      - { text: "is very funny", why_wrong: "B does not talk about jokes. B talks about rules." }
+      - { text: "is often late", why_wrong: "The boss does not like it when people are late." }
+      - { text: "is very young", why_wrong: "B does not talk about age." }
+    explanation: "A \"strict\" person wants you to follow the rules all the time. B can't be even one minute late."
+    words: [strict]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "My new job is really hard." }
+      - { speaker: B, line: "Don't worry. It takes time. Soon you'll ___ the hang of it." }
+    options:
+      - { text: "get", correct: true }
+      - { text: "take", why_wrong: "We say \"get the hang of it\", not \"take\"." }
+      - { text: "make", why_wrong: "\"Make the hang\" is not a phrase." }
+      - { text: "have", why_wrong: "\"Have the hang\" is not the usual phrase. We say \"get the hang of it\"." }
+      - { text: "find", why_wrong: "\"Find the hang\" is not a phrase." }
+    explanation: "\"Get the hang of it\" means to learn how to do something well. Soon the job will feel easy."
+    words: [get-the-hang-of]

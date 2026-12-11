@@ -56,7 +56,7 @@ def code(response: Any) -> str:
 
 async def test_list_tests_with_filters(learner: AsyncClient) -> None:
     tests = (await learner.get("/api/v1/tests")).json()
-    assert len(tests) == 30
+    assert len(tests) == 60
     assert [t["level"] for t in tests] == sorted(t["level"] for t in tests)  # A1 first
     b1 = next(t for t in tests if t["slug"] == B1)
     assert b1["question_count"] == 8
@@ -65,8 +65,8 @@ async def test_list_tests_with_filters(learner: AsyncClient) -> None:
     assert b1["best_score"] is None and b1["in_progress_attempt_id"] is None
 
     a2 = [t["slug"] for t in (await learner.get("/api/v1/tests?level=A2")).json()]
-    assert A2 in a2 and len(a2) == 6
-    assert len((await learner.get("/api/v1/tests?kind=vocab")).json()) == 30
+    assert A2 in a2 and len(a2) == 12
+    assert len((await learner.get("/api/v1/tests?kind=vocab")).json()) == 60
     hunts = (await learner.get("/api/v1/tests?kind=error_hunt")).json()
     assert hunts and all(t["level"] in {"B1", "B2", "C1"} for t in hunts)
     assert (await learner.get("/api/v1/tests/nope")).status_code == 404

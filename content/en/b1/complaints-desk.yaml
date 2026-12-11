@@ -1,0 +1,147 @@
+slug: b1-complaints-desk
+lang: en
+level: B1
+version: 1
+title: Complaints Desk
+theme: Customer service
+description: Refunds, broken phones and parcels that never come. Ten questions on how to complain well.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Can I help you?" }
+      - { speaker: B, line: "Yes, I'd like to ___ a complaint. My new laptop doesn't work." }
+    options:
+      - { text: "make", correct: true }
+      - { text: "give", why_wrong: "We don't say \"give a complaint\". We say \"make a complaint\"." }
+      - { text: "take", why_wrong: "\"Take a complaint\" is what the shop does. B is the one with the problem." }
+      - { text: "say", why_wrong: "We don't \"say\" a complaint. We \"make\" one." }
+      - { text: "put", why_wrong: "\"Put a complaint\" is not correct. We say \"make a complaint\"." }
+    explanation: "We \"make a complaint\" when we tell a company that something is wrong. The new laptop is broken."
+    words: [complaint]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "What would you like us to do?" }
+      - { speaker: B, line: "I'd like a ___, please. I want my money back." }
+    options:
+      - { text: "refund", correct: true }
+      - { text: "refuse", why_wrong: "\"Refuse\" means to say no." }
+      - { text: "reform", why_wrong: "\"Reform\" means to change a system to make it better." }
+      - { text: "reward", why_wrong: "A reward is something you get for doing something good." }
+      - { text: "remind", why_wrong: "\"Remind\" means to help someone remember." }
+    explanation: "A \"refund\" is money that a shop gives back to you. B doesn't want the laptop any more."
+    words: [refund]
+
+  - key: q3
+    kind: scene
+    scene: A busy phone shop. A man puts a broken phone on the counter. The screen is cracked.
+    context:
+      - { speaker: Worker, line: "I'm afraid it's not ___ by the warranty. You dropped it." }
+    options:
+      - { text: "covered", correct: true }
+      - { text: "coated", why_wrong: "\"Coated\" means covered with a thin layer, like paint." }
+      - { text: "carried", why_wrong: "\"Carried\" means held and moved." }
+      - { text: "counted", why_wrong: "\"Counted\" means added up numbers." }
+      - { text: "copied", why_wrong: "\"Copied\" means made the same again." }
+    explanation: "If something is \"covered\" by a \"warranty\", the company pays to fix it. A fall is not part of it."
+    words: [warranty]
+
+  - key: q4
+    kind: scene
+    scene: A hotel lobby. A guest stands at the desk with a long list of problems. The manager listens and nods.
+    context:
+      - { speaker: Manager, line: "I'm very sorry. Let me ___ it up to you. Dinner tonight is free." }
+    options:
+      - { text: "make", correct: true }
+      - { text: "take", why_wrong: "\"Take it up\" means to talk about a problem with someone." }
+      - { text: "give", why_wrong: "\"Give it up\" means to stop doing something." }
+      - { text: "pick", why_wrong: "\"Pick it up\" means to lift it, or to collect it." }
+      - { text: "set", why_wrong: "\"Set it up\" means to prepare or start something." }
+    explanation: "\"Make it up to you\" means to do something good because you did something bad before. The manager offers a free dinner."
+    words: [make-it-up-to]
+
+  - key: q5
+    kind: grammar
+    prompt: "My order ___ yet. I paid two weeks ago."
+    options:
+      - { text: "hasn't been sent", correct: true }
+      - { text: "hasn't sent", why_wrong: "\"Hasn't sent\" means the order did the sending. Someone else sends it, so we say \"hasn't been sent\"." }
+      - { text: "isn't been sent", why_wrong: "We don't say \"isn't been\". We say \"hasn't been\"." }
+      - { text: "hasn't been send", why_wrong: "After \"been\", we need \"sent\", not \"send\"." }
+      - { text: "didn't been sent", why_wrong: "We don't say \"didn't been\". With \"yet\", we say \"hasn't been\"." }
+    explanation: "\"Hasn't been sent\" means nobody has sent it so far. We care about the order, not the person who sends it."
+    grammar_tag: passive-present-perfect
+    words: [order]
+
+  - key: q6
+    kind: grammar
+    prompt: "I'm writing to complain ___ the service I got last week."
+    options:
+      - { text: "about", correct: true }
+      - { text: "upon", why_wrong: "\"Upon\" doesn't go with \"complain\"." }
+      - { text: "with", why_wrong: "We complain \"to\" a person and \"about\" a problem." }
+      - { text: "from", why_wrong: "\"Complain from\" is not correct." }
+      - { text: "into", why_wrong: "\"Into\" doesn't go with \"complain\"." }
+    explanation: "We \"complain about\" the problem and \"complain to\" a person. The writer had a problem with the service."
+    grammar_tag: complain-about
+    words: [complain]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did they fix the problem?" }
+      - { speaker: B, line: "Not really. The staff were very dismissive. They didn't even listen." }
+    prompt: "What does \"dismissive\" mean here?"
+    options:
+      - { text: "not interested", correct: true }
+      - { text: "very polite", why_wrong: "Polite people listen. These staff didn't." }
+      - { text: "very quick", why_wrong: "B doesn't talk about speed." }
+      - { text: "really kind", why_wrong: "B is unhappy with them. They weren't kind." }
+      - { text: "quite helpful", why_wrong: "They didn't fix the problem, so they weren't helpful." }
+    explanation: "\"Dismissive\" means showing that you think something is not important. The staff didn't care about the problem."
+    words: [dismissive]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did you get your money back?" }
+      - { speaker: B, line: "Yes, eventually. It took three weeks and five emails!" }
+    prompt: "What does \"eventually\" mean here?"
+    options:
+      - { text: "in the end", correct: true }
+      - { text: "very quickly", why_wrong: "Three weeks and five emails is not quick." }
+      - { text: "at the start", why_wrong: "B got the money after three weeks, not at the start." }
+      - { text: "never again", why_wrong: "B got the money, so it did happen." }
+      - { text: "every day", why_wrong: "B got the money one time, not every day." }
+    explanation: "\"Eventually\" means in the end, after a long time. B had to wait three weeks."
+    words: [eventually]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "They said they would call me back, but they never did." }
+      - { speaker: B, line: "Typical. They're ___ you around." }
+    options:
+      - { text: "messing", correct: true }
+      - { text: "missing", why_wrong: "\"Missing you\" means feeling sad because you are not with someone." }
+      - { text: "showing", why_wrong: "\"Show you around\" means to take you on a tour." }
+      - { text: "turning", why_wrong: "\"Turn you around\" means to change your direction." }
+      - { text: "passing", why_wrong: "\"Passing you around\" is not the phrase here." }
+    explanation: "\"Mess someone around\" means to treat them badly, for example by not doing what you promised. The company never called back."
+    words: [mess-around]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "I've asked them three times. Nothing happens." }
+      - { speaker: B, line: "Then go ___ their heads. Write to the manager." }
+    options:
+      - { text: "over", correct: true }
+      - { text: "under", why_wrong: "\"Under their heads\" is not a phrase." }
+      - { text: "past", why_wrong: "\"Go past\" is about moving by something, not about asking a boss." }
+      - { text: "behind", why_wrong: "\"Behind their heads\" is not the phrase. \"Behind their backs\" means in secret." }
+      - { text: "across", why_wrong: "\"Across their heads\" is not a phrase." }
+    explanation: "\"Go over someone's head\" means to talk to their boss because they don't help. B says to write to the manager."
+    words: [over-my-head]

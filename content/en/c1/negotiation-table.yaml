@@ -1,0 +1,147 @@
+slug: c1-negotiation-table
+lang: en
+level: C1
+version: 1
+title: Negotiation Table
+theme: Business
+description: Counter offers, long silences and a deal signed late at night. Ten questions on the art of the deal.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Did they accept our offer?" }
+      - { speaker: B, line: "Not quite. They came back with a ___ offer. They want ten percent more." }
+    options:
+      - { text: "counter", correct: true }
+      - { text: "country", why_wrong: "A \"country\" is a nation, like Spain." }
+      - { text: "council", why_wrong: "A \"council\" is a group that runs a town." }
+      - { text: "courier", why_wrong: "A \"courier\" is a person who delivers things." }
+      - { text: "contour", why_wrong: "A \"contour\" is the shape or outline of something." }
+    explanation: "A \"counter offer\" is a new offer made in reply to the first one. They want a better price."
+    words: [counter-offer]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Can we meet them halfway on the price?" }
+      - { speaker: B, line: "Unlikely. For them, price is ___-negotiable. They won't move on that." }
+    options:
+      - { text: "non", correct: true }
+      - { text: "un", why_wrong: "\"Un-negotiable\" is not the usual word. We say \"non-negotiable\"." }
+      - { text: "in", why_wrong: "\"In-negotiable\" is not a word." }
+      - { text: "dis", why_wrong: "\"Dis-negotiable\" is not a word." }
+      - { text: "im", why_wrong: "\"Im-negotiable\" is not a word." }
+    explanation: "\"Non-negotiable\" means it can't be discussed or changed. They won't change the price."
+    words: [non-negotiable]
+
+  - key: q3
+    kind: scene
+    scene: A glass meeting room. Two teams sit across a long table. Nobody has spoken for a full minute.
+    context:
+      - { speaker: Lawyer, line: "If neither side moves, we're heading for a ___." }
+    options:
+      - { text: "stalemate", correct: true }
+      - { text: "statement", why_wrong: "A \"statement\" is something you say or write officially." }
+      - { text: "stakeholder", why_wrong: "A \"stakeholder\" is a person with an interest in a business." }
+      - { text: "staircase", why_wrong: "A \"staircase\" is a set of stairs." }
+      - { text: "stagecoach", why_wrong: "A \"stagecoach\" is an old carriage pulled by horses." }
+    explanation: "A \"stalemate\" is when neither side can win or move forward. The talks are stuck."
+    words: [stalemate]
+
+  - key: q4
+    kind: scene
+    scene: Late evening. Coffee cups everywhere. Both teams look tired. One manager finally smiles and reaches out a hand.
+    context:
+      - { speaker: Manager, line: "OK. We'll accept your terms if you ___ the delivery date by two weeks." }
+    options:
+      - { text: "extend", correct: true }
+      - { text: "expand", why_wrong: "\"Expand\" means to make bigger in size, not in time." }
+      - { text: "extent", why_wrong: "\"Extent\" is a noun: how big or how far something is." }
+      - { text: "expend", why_wrong: "\"Expend\" means to use energy or money." }
+      - { text: "exceed", why_wrong: "\"Exceed\" means to go over a limit." }
+    explanation: "\"Extend\" a date means to make the time longer. The company wants two more weeks."
+    words: [extend]
+
+  - key: q5
+    kind: grammar
+    prompt: "We'll sign the contract ___ you lower the price."
+    options:
+      - { text: "provided", correct: true }
+      - { text: "provide", why_wrong: "\"Provide\" is a verb. To join the two parts, we need \"provided\" or \"providing\"." }
+      - { text: "unless", why_wrong: "\"Unless\" means \"if not\". The speaker will sign only if the price goes down." }
+      - { text: "although", why_wrong: "\"Although\" shows a contrast, not a condition." }
+      - { text: "whereas", why_wrong: "\"Whereas\" compares two different facts." }
+    explanation: "\"Provided\" means \"only if\". They will sign, but only if the price is lower."
+    grammar_tag: provided-that
+    words: [provided]
+
+  - key: q6
+    kind: grammar
+    prompt: "Not until the last minute ___ to a compromise."
+    options:
+      - { text: "did they agree", correct: true }
+      - { text: "they agreed", why_wrong: "After \"Not until\" at the start, the order changes: \"did they agree\"." }
+      - { text: "they did agree", why_wrong: "The order is wrong. \"Did\" comes before \"they\"." }
+      - { text: "agreed they", why_wrong: "This order is not possible." }
+      - { text: "do they agree", why_wrong: "\"Do\" is for now. The story is in the past." }
+    explanation: "When \"Not until\" starts a sentence, the order changes: \"did they agree\". It shows that the agreement came late."
+    grammar_tag: inversion-not-until
+    words: [compromise]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "How did their CEO react?" }
+      - { speaker: B, line: "She was adamant. She said she wouldn't accept anything under five million." }
+    prompt: "What does \"adamant\" mean here?"
+    options:
+      - { text: "refusing to change", correct: true }
+      - { text: "happy to talk", why_wrong: "She would not take less, so she was not open to talks." }
+      - { text: "unsure and quiet", why_wrong: "She said what she wanted, so she was sure." }
+      - { text: "angry and loud", why_wrong: "B doesn't say she was angry. B says she wouldn't change." }
+      - { text: "tired and bored", why_wrong: "B doesn't talk about how tired she was." }
+    explanation: "\"Adamant\" means very sure, with no plan to change your mind. She wants at least five million."
+    words: [adamant]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is the deal fair to both sides?" }
+      - { speaker: B, line: "Not at all. The terms are completely lopsided. We give everything, they give nothing." }
+    prompt: "What does \"lopsided\" mean here?"
+    options:
+      - { text: "unequal", correct: true }
+      - { text: "unclear", why_wrong: "B understands the terms well. The problem is that they are unfair." }
+      - { text: "untested", why_wrong: "B talks about who gives what, not about tests." }
+      - { text: "unlimited", why_wrong: "B talks about balance, not size." }
+      - { text: "unusual", why_wrong: "B doesn't say they are strange. B says they help one side." }
+    explanation: "\"Lopsided\" means not balanced, with one side much bigger. The deal is good for only one side."
+    words: [lopsided]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Should we tell them our lowest price now?" }
+      - { speaker: B, line: "No. Let's keep our cards close to our ___." }
+    options:
+      - { text: "chest", correct: true }
+      - { text: "heart", why_wrong: "\"Close to our heart\" means important to us. The phrase here is \"close to our chest\"." }
+      - { text: "chin", why_wrong: "\"Close to our chin\" is not the phrase." }
+      - { text: "face", why_wrong: "\"Close to our face\" is not the phrase." }
+      - { text: "chair", why_wrong: "\"Close to our chair\" is not a phrase." }
+    explanation: "\"Keep your cards close to your chest\" means to keep your plans secret. B doesn't want to show the lowest price."
+    words: [cards-close-to-chest]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "They've finally agreed. Can we celebrate?" }
+      - { speaker: B, line: "Not yet. Let's get it in writing first. Don't count your ___ before they hatch." }
+    options:
+      - { text: "chickens", correct: true }
+      - { text: "children", why_wrong: "\"Count your children\" is not the phrase." }
+      - { text: "chances", why_wrong: "\"Count your chances\" is not the phrase." }
+      - { text: "kittens", why_wrong: "Young cats don't come from eggs. The phrase is \"chickens\"." }
+      - { text: "checks", why_wrong: "\"Count your checks\" is not the phrase." }
+    explanation: "\"Don't count your chickens before they hatch\" means don't be sure of success too early. The deal isn't signed yet."
+    words: [count-your-chickens]

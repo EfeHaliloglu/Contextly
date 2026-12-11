@@ -1,0 +1,147 @@
+slug: b2-travel-writer
+lang: en
+level: B2
+version: 1
+title: Travel Writer
+theme: Travel writing
+description: Night markets, mountain villages and the travel bug. Ten questions from a life on the road.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "How did you get into travel writing?" }
+      - { speaker: B, line: "By accident. My blog about Asia ___ off, and a magazine called me." }
+    options:
+      - { text: "took", correct: true }
+      - { text: "went", why_wrong: "\"Went off\" means exploded or rang, like an alarm." }
+      - { text: "set", why_wrong: "\"Set off\" means started a trip." }
+      - { text: "got", why_wrong: "\"Got off\" means left a bus or a train." }
+      - { text: "came", why_wrong: "\"Came off\" means fell off or became separated." }
+    explanation: "\"Take off\" here means to suddenly become successful. Lots of people started to read the blog."
+    words: [take-off-succeed]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "What's the best part of the job?" }
+      - { speaker: B, line: "Meeting locals. They show you places that aren't in any ___." }
+    options:
+      - { text: "guidebook", correct: true }
+      - { text: "notebook", why_wrong: "A \"notebook\" is for your own notes." }
+      - { text: "textbook", why_wrong: "A \"textbook\" is for studying at school." }
+      - { text: "cookbook", why_wrong: "A \"cookbook\" has recipes." }
+      - { text: "logbook", why_wrong: "A \"logbook\" is a record of a trip, often for a ship or a car." }
+    explanation: "A \"guidebook\" is a book for tourists about a place. Locals know places that tourists don't."
+    words: [guidebook]
+
+  - key: q3
+    kind: scene
+    scene: A tiny village in the mountains of Peru. A travel writer sits with an old farmer. They have no language in common.
+    context:
+      - { speaker: Writer, line: "We didn't share a language, but somehow we ___ to understand each other." }
+    options:
+      - { text: "managed", correct: true }
+      - { text: "manage", why_wrong: "The story is in the past, so we need \"managed\"." }
+      - { text: "meant", why_wrong: "\"Meant to\" means planned to, or should have." }
+      - { text: "minded", why_wrong: "\"Minded\" means did not like something." }
+      - { text: "matched", why_wrong: "\"Matched\" means was the same as something." }
+    explanation: "\"Manage to\" means to succeed in doing something hard. They found a way to understand each other."
+    words: [manage-to]
+
+  - key: q4
+    kind: scene
+    scene: A crowded night market in Bangkok. Smoke rises from food stalls. The writer speaks into her phone, recording notes.
+    context:
+      - { speaker: Writer, line: "The ___ here is incredible. Music, voices, the smell of chilli everywhere." }
+    options:
+      - { text: "atmosphere", correct: true }
+      - { text: "attitude", why_wrong: "\"Attitude\" is how a person thinks or feels about something." }
+      - { text: "altitude", why_wrong: "\"Altitude\" is how high a place is." }
+      - { text: "audience", why_wrong: "An \"audience\" is the people who watch a show." }
+      - { text: "appetite", why_wrong: "\"Appetite\" is how much you want to eat." }
+    explanation: "The \"atmosphere\" of a place is the feeling it gives you. The market feels busy and exciting."
+    words: [atmosphere]
+
+  - key: q5
+    kind: grammar
+    prompt: "It's the first time I ___ to Japan."
+    options:
+      - { text: "have been", correct: true }
+      - { text: "am going", why_wrong: "\"It's the first time\" needs \"have been\": we talk about life until now." }
+      - { text: "had been", why_wrong: "\"Had been\" is for a story in the past. With \"It's\", we say \"have been\"." }
+      - { text: "will be", why_wrong: "\"Will be\" is for the future. We need \"have been\"." }
+      - { text: "has been", why_wrong: "\"Has\" is for he, she and it. With \"I\", we say \"have been\"." }
+    explanation: "After \"It's the first time\", we use \"have\" + past form. It talks about life up to now."
+    grammar_tag: first-time-perfect
+    words: [first-time]
+
+  - key: q6
+    kind: grammar
+    prompt: "The hotel ___ we stayed was right on the beach."
+    options:
+      - { text: "where", correct: true }
+      - { text: "which", why_wrong: "\"Which\" needs \"in\" here: \"in which we stayed\". Alone, we say \"where\"." }
+      - { text: "what", why_wrong: "\"What\" can't follow a noun like \"hotel\"." }
+      - { text: "when", why_wrong: "\"When\" is for times, not places." }
+      - { text: "that", why_wrong: "\"That\" needs \"at\" here: \"the hotel that we stayed at\"." }
+    explanation: "We use \"where\" to say more about a place. Here it means \"in which\" or \"at which\"."
+    grammar_tag: relative-where
+    words: [where]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is Lisbon worth visiting?" }
+      - { speaker: B, line: "Absolutely. The old town is so picturesque. Every street looks like a postcard." }
+    prompt: "What does \"picturesque\" mean here?"
+    options:
+      - { text: "very pretty", correct: true }
+      - { text: "full of tourists", why_wrong: "B talks about how it looks, not about people." }
+      - { text: "very expensive", why_wrong: "B doesn't talk about money." }
+      - { text: "rather dangerous", why_wrong: "B says it is worth visiting. B doesn't talk about danger." }
+      - { text: "quite crowded", why_wrong: "B talks about how the streets look, not about people." }
+    explanation: "\"Picturesque\" means very pretty, like a picture. Every street in the old town is lovely to look at."
+    words: [picturesque]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did you plan every day of your trip?" }
+      - { speaker: B, line: "No, I prefer to be spontaneous. I decide each morning." }
+    prompt: "What does \"spontaneous\" mean here?"
+    options:
+      - { text: "acting without planning", correct: true }
+      - { text: "travelling with friends", why_wrong: "B talks about plans, not about people." }
+      - { text: "saving lots of money", why_wrong: "B doesn't talk about money." }
+      - { text: "getting up very early", why_wrong: "B decides each morning, but that's not about time." }
+      - { text: "staying in one place", why_wrong: "B decides each day what to do. It's not about places." }
+    explanation: "\"Spontaneous\" means doing things without planning them first. B chooses what to do each day."
+    words: [spontaneous]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "You've been to forty countries! Aren't you tired of travelling?" }
+      - { speaker: B, line: "Never. I've been bitten by the travel ___." }
+    options:
+      - { text: "bug", correct: true }
+      - { text: "bee", why_wrong: "\"Bitten by the travel bee\" is not the phrase." }
+      - { text: "dog", why_wrong: "\"The travel dog\" is not a phrase." }
+      - { text: "fly", why_wrong: "\"The travel fly\" is not a phrase." }
+      - { text: "ant", why_wrong: "\"The travel ant\" is not a phrase." }
+    explanation: "\"Be bitten by the travel bug\" means to love travelling and want to do it all the time."
+    words: [travel-bug]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "Why did you go to such a small village?" }
+      - { speaker: B, line: "I wanted to get ___ the beaten track and see the real country." }
+    options:
+      - { text: "off", correct: true }
+      - { text: "out", why_wrong: "\"Out the beaten track\" is not the phrase. We say \"off\"." }
+      - { text: "from", why_wrong: "\"From the beaten track\" is not the phrase." }
+      - { text: "away", why_wrong: "\"Away the beaten track\" is not correct." }
+      - { text: "past", why_wrong: "\"Past the beaten track\" is not the phrase." }
+    explanation: "\"Off the beaten track\" means far from places tourists usually go. B wanted to see quiet, real places."
+    words: [off-the-beaten-track]

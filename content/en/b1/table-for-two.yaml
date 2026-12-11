@@ -1,0 +1,118 @@
+slug: b1-table-for-two
+lang: en
+level: B1
+version: 1
+title: Table for Two
+theme: Dating
+description: A first date, a long dinner and a bill to split. How people talk when they like each other.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: Waiter, line: "Are you ready to order?" }
+      - { speaker: Guest, line: "Yes. I'd like the fish, and could I have a salad ___ the side?" }
+    options:
+      - { text: "on", correct: true }
+      - { text: "at", why_wrong: "\"At the side\" is about a place, like a road. For food, we say \"on the side\"." }
+      - { text: "by", why_wrong: "\"By the side\" means next to something." }
+      - { text: "in", why_wrong: "\"In the side\" is not used for food." }
+      - { text: "to", why_wrong: "\"To the side\" means moving away from the middle." }
+    explanation: "\"On the side\" means on a small plate next to the main dish. The guest wants a salad with the fish."
+    words: [on-the-side]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "This was a lovely evening." }
+      - { speaker: B, line: "It was. Let's ___ the bill. I'll pay half." }
+    options:
+      - { text: "split", correct: true }
+      - { text: "spill", why_wrong: "\"Spill\" means to drop a drink by mistake." }
+      - { text: "spit", why_wrong: "\"Spit\" means to push something out of your mouth." }
+      - { text: "slip", why_wrong: "\"Slip\" means to fall on a wet floor." }
+      - { text: "spend", why_wrong: "We spend money, but we \"split\" a bill." }
+    explanation: "\"Split the bill\" means each person pays part of it. B wants to pay half."
+    words: [split-the-bill]
+
+  - key: q3
+    kind: scene
+    scene: A small Italian restaurant. Candles on the table. Two people on a first date sit in silence. Nobody knows what to say.
+    context:
+      - { speaker: Man, line: "So... um... do you come here ___?" }
+    options:
+      - { text: "often", correct: true }
+      - { text: "always", why_wrong: "\"Always\" doesn't fit at the end of this question. We ask \"Do you come here often?\"" }
+      - { text: "rarely", why_wrong: "\"Rarely\" means not often. It is a strange way to start a talk." }
+      - { text: "ever", why_wrong: "\"Ever\" goes before \"come\" in a question. At the end, we say \"often\"." }
+      - { text: "never", why_wrong: "\"Never\" doesn't work in this question. It means not at all." }
+    explanation: "\"Do you come here often?\" is a well-known question to start a talk. \"Often\" means many times."
+    words: [often]
+
+  - key: q4
+    kind: scene
+    scene: The same restaurant, two hours later. The two are laughing loudly. The waiter has brought the bill twice.
+    context:
+      - { speaker: Woman, line: "I can't believe how late it is. Time really ___ when you're having fun." }
+    options:
+      - { text: "flies", correct: true }
+      - { text: "flys", why_wrong: "We change \"y\" to \"ies\": \"flies\"." }
+      - { text: "flows", why_wrong: "Water flows. The phrase is \"time flies\"." }
+      - { text: "flew", why_wrong: "\"Flew\" is the past. The phrase is in the present: \"time flies\"." }
+      - { text: "floats", why_wrong: "\"Floats\" means stays on top of water." }
+    explanation: "\"Time flies\" means time seems to pass very quickly. They are enjoying the evening so much."
+    words: [time-flies]
+
+  - key: q5
+    kind: grammar
+    prompt: "It was ___ a nice evening that we didn't want to leave."
+    options:
+      - { text: "such", correct: true }
+      - { text: "very", why_wrong: "\"Very\" doesn't work with \"that\" like this. We say \"such a nice evening that\"." }
+      - { text: "real", why_wrong: "\"Real\" is not used like this. We say \"such a nice evening\"." }
+      - { text: "much", why_wrong: "\"Much\" can't go before \"a nice evening\"." }
+      - { text: "quite", why_wrong: "\"Quite a nice evening\" is fine alone, but \"that\" for a result needs \"such\"." }
+    explanation: "We use \"such a\" + adjective + noun + \"that\" to show a result. The evening was so nice, so they stayed."
+    grammar_tag: so-such
+    words: [such]
+
+  - key: q6
+    kind: grammar
+    prompt: "At the end of the night, he asked me ___ I wanted to see him again."
+    options:
+      - { text: "if", correct: true }
+      - { text: "do", why_wrong: "\"Do\" is not used after \"asked me\". We say \"if\" or \"whether\"." }
+      - { text: "is", why_wrong: "\"Is\" doesn't fit. We need \"if\" to report a yes or no question." }
+      - { text: "so", why_wrong: "\"So\" shows a result. We need \"if\"." }
+      - { text: "as", why_wrong: "\"As\" doesn't report a question. We say \"if\"." }
+    explanation: "To report a yes or no question, we use \"if\". His real question was \"Do you want to see me again?\""
+    grammar_tag: reported-questions
+    words: [ask]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "How was the date?" }
+      - { speaker: B, line: "A bit awkward at first, but he was so charming. I really liked him." }
+    prompt: "What does \"charming\" mean here?"
+    options:
+      - { text: "very pleasant", correct: true }
+      - { text: "very serious", why_wrong: "B liked him. \"Charming\" is about being nice, not serious." }
+      - { text: "rather rude", why_wrong: "Rude people are not nice. B really liked him." }
+      - { text: "quite boring", why_wrong: "B really liked him, so he was not boring." }
+      - { text: "very nervous", why_wrong: "The start was awkward, but \"charming\" is a good thing." }
+    explanation: "\"Charming\" means very pleasant and easy to like. B enjoyed being with him."
+    words: [charming]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "So, will you see him again?" }
+      - { speaker: B, line: "Definitely. We really ___ it off." }
+    options:
+      - { text: "hit", correct: true }
+      - { text: "set", why_wrong: "\"Set off\" means to start a trip." }
+      - { text: "took", why_wrong: "\"Take off\" means to leave the ground, or to remove clothes." }
+      - { text: "got", why_wrong: "\"Get off\" means to leave a bus or a train." }
+      - { text: "cut", why_wrong: "\"Cut off\" means to stop a phone call, or to stop a supply." }
+    explanation: "\"Hit it off\" means to like each other from the start. B and the man got on very well."
+    words: [hit-it-off]

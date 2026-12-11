@@ -1,0 +1,118 @@
+slug: a2-lost-and-found
+lang: en
+level: A2
+version: 1
+title: Lost and Found
+theme: Everyday problems
+description: Keys, wallets and a bike that is gone. What to say when things go missing.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "What's wrong?" }
+      - { speaker: B, line: "I can't ___ my keys. I looked everywhere." }
+    options:
+      - { text: "find", correct: true }
+      - { text: "look", why_wrong: "\"Look\" needs \"for\": \"look for my keys\"." }
+      - { text: "search", why_wrong: "\"Search\" needs \"for\" here: \"search for my keys\"." }
+      - { text: "lose", why_wrong: "\"Lose\" is what happened before. Now B wants to get them back." }
+      - { text: "meet", why_wrong: "We meet people, not keys." }
+    explanation: "\"Find\" means to see something after you look for it. B looked, but the keys are not there."
+    words: [find]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Is this your wallet?" }
+      - { speaker: B, line: "Oh yes! Thank you so much. Where ___ you find it?" }
+    options:
+      - { text: "did", correct: true }
+      - { text: "are", why_wrong: "\"Are\" does not go with \"find\" here. We say \"did you find\"." }
+      - { text: "were", why_wrong: "We don't use \"were\" with \"find\" here. We say \"did you find\"." }
+      - { text: "have", why_wrong: "\"Have you find\" is not correct. It would need \"found\"." }
+      - { text: "does", why_wrong: "\"Does\" is for he, she and it, and for now." }
+    explanation: "We use \"did\" to ask about the past: \"Where did you find it?\" A found the wallet before."
+    words: [wallet]
+
+  - key: q3
+    kind: scene
+    scene: A train station. A woman tells the man at the information desk that she left her bag on a train.
+    context:
+      - { speaker: Man, line: "OK. Can you ___ your bag? Is it big or small?" }
+    options:
+      - { text: "describe", correct: true }
+      - { text: "describes", why_wrong: "After \"can you\", the verb has no \"s\"." }
+      - { text: "decide", why_wrong: "\"Decide\" means to choose." }
+      - { text: "design", why_wrong: "\"Design\" means to plan and draw how to make something." }
+      - { text: "deliver", why_wrong: "\"Deliver\" means to take things to people, like letters." }
+    explanation: "\"Describe\" means to say what something looks like. The man needs to know what the bag looks like."
+    words: [describe]
+
+  - key: q4
+    kind: scene
+    scene: A police station. A boy has found a phone in the park. He gives it to a police officer.
+    context:
+      - { speaker: Officer, line: "Thank you. That was very ___ of you." }
+    options:
+      - { text: "kind", correct: true }
+      - { text: "kindly", why_wrong: "We say \"very kind of you\". \"Kindly\" does not go here." }
+      - { text: "lucky", why_wrong: "\"Lucky\" means good things happen to you by chance. It is not about what the boy did." }
+      - { text: "happy", why_wrong: "\"Happy of you\" is not correct. We say \"kind of you\"." }
+      - { text: "kinder", why_wrong: "\"Kinder\" is for two people. We say \"very kind of you\"." }
+    explanation: "\"That's very kind of you\" is a way to say thank you for a nice thing. The boy gave back the phone."
+    words: [kind]
+
+  - key: q5
+    kind: grammar
+    prompt: "Someone ___ my bike last night!"
+    options:
+      - { text: "stole", correct: true }
+      - { text: "stealed", why_wrong: "\"Stealed\" is not a word. The past of \"steal\" is \"stole\"." }
+      - { text: "stolen", why_wrong: "\"Stolen\" needs \"has\" or \"was\" before it." }
+      - { text: "steals", why_wrong: "\"Steals\" is for now. \"Last night\" tells us it is the past." }
+      - { text: "stoled", why_wrong: "\"Stoled\" is not a word. We say \"stole\"." }
+    explanation: "\"Stole\" is the past of \"steal\". It means someone took the bike without asking, and kept it."
+    grammar_tag: past-simple-irregular
+    words: [steal]
+
+  - key: q6
+    kind: grammar
+    prompt: "Have you seen my glasses? I can't find them ___."
+    options:
+      - { text: "anywhere", correct: true }
+      - { text: "somewhere", why_wrong: "We use \"somewhere\" in yes sentences. After \"can't\", we say \"anywhere\"." }
+      - { text: "nowhere", why_wrong: "\"Nowhere\" already means \"not anywhere\". We don't use it with \"can't\"." }
+      - { text: "everywhere", why_wrong: "\"Can't find them everywhere\" means you find them in some places." }
+      - { text: "elsewhere", why_wrong: "\"Elsewhere\" means in another place. It doesn't fit here." }
+    explanation: "We use \"anywhere\" after \"not\" or \"can't\". The speaker looked in every place, and the glasses are not there."
+    grammar_tag: some-any
+    words: [anywhere]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did you find your ring?" }
+      - { speaker: B, line: "Yes! It was in my coat pocket. I was so relieved." }
+    prompt: "What does \"relieved\" mean here?"
+    options:
+      - { text: "no longer worried", correct: true }
+      - { text: "very angry again", why_wrong: "B found the ring, so B is not angry." }
+      - { text: "a bit hungry", why_wrong: "B does not talk about food." }
+      - { text: "very tired now", why_wrong: "B does not talk about sleep." }
+      - { text: "really surprised", why_wrong: "B may be surprised, but \"relieved\" means the worry has gone." }
+    explanation: "\"Relieved\" means you feel better because a worry or a problem has gone. B found the ring."
+    words: [relieved]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Where's my phone? I had it a minute ago!" }
+      - { speaker: B, line: "Calm down. Let's ___ for it together." }
+    options:
+      - { text: "look", correct: true }
+      - { text: "seek", why_wrong: "\"Seek\" is a very formal word, and it does not take \"for\" here." }
+      - { text: "find", why_wrong: "\"Find\" does not take \"for\". We say \"look for it\"." }
+      - { text: "watch", why_wrong: "\"Watch\" is for TV or something that moves. We say \"look for\"." }
+      - { text: "wait", why_wrong: "\"Wait for it\" means stay until it comes. A phone can't come to you." }
+    explanation: "\"Look for\" means to try to find something. B wants to help A find the phone."
+    words: [look-for]

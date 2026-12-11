@@ -1,0 +1,118 @@
+slug: b1-study-abroad
+lang: en
+level: B1
+version: 1
+title: Study Abroad
+theme: Education
+description: Applications, essays and missing home. Student life in another country.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Have you chosen a university yet?" }
+      - { speaker: B, line: "Yes, I've ___ to a university in Canada." }
+    options:
+      - { text: "applied", correct: true }
+      - { text: "replied", why_wrong: "\"Reply\" means to answer a message." }
+      - { text: "supplied", why_wrong: "\"Supply\" means to give things that people need." }
+      - { text: "implied", why_wrong: "\"Imply\" means to suggest something without saying it." }
+      - { text: "appealed", why_wrong: "\"Appeal\" means to ask for a decision to be changed." }
+    explanation: "\"Apply to\" a university means to send a form to ask for a place there. B wants to study in Canada."
+    words: [apply]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "How do you pay for your studies?" }
+      - { speaker: B, line: "I got a ___. It pays for everything except my rent." }
+    options:
+      - { text: "scholarship", correct: true }
+      - { text: "friendship", why_wrong: "A \"friendship\" is the relationship between friends." }
+      - { text: "membership", why_wrong: "A \"membership\" lets you be part of a club." }
+      - { text: "partnership", why_wrong: "A \"partnership\" is when people work together in a business." }
+      - { text: "leadership", why_wrong: "\"Leadership\" means being in charge of a group." }
+    explanation: "A \"scholarship\" is money given to a good student to pay for their studies. B doesn't have to pay most costs."
+    words: [scholarship]
+
+  - key: q3
+    kind: scene
+    scene: A student flat in Madrid. Emma has lived there for two months. She is on a video call with her mum.
+    context:
+      - { speaker: Emma, line: "At first I felt so ___, but now I've made lots of friends." }
+    options:
+      - { text: "homesick", correct: true }
+      - { text: "seasick", why_wrong: "\"Seasick\" means ill on a boat." }
+      - { text: "carsick", why_wrong: "\"Carsick\" means ill in a car." }
+      - { text: "homemade", why_wrong: "\"Homemade\" is for food you make at home." }
+      - { text: "homeless", why_wrong: "\"Homeless\" means you have no home at all." }
+    explanation: "\"Homesick\" means sad because you are far from home and miss your family. Now Emma feels better."
+    words: [homesick]
+
+  - key: q4
+    kind: scene
+    scene: A lecture hall. The professor finishes speaking. Students start to pack their bags.
+    context:
+      - { speaker: Professor, line: "Before you go, don't forget to ___ your essays by Friday." }
+    options:
+      - { text: "hand in", correct: true }
+      - { text: "hand out", why_wrong: "\"Hand out\" means to give things to many people. The teacher does that." }
+      - { text: "hand over", why_wrong: "\"Hand over\" means to give something because you must. We don't use it for homework." }
+      - { text: "hold in", why_wrong: "\"Hold in\" means to keep a feeling inside." }
+      - { text: "give up", why_wrong: "\"Give up\" means to stop trying." }
+    explanation: "\"Hand in\" means to give your work to a teacher. The essays must be with the professor by Friday."
+    words: [hand-in]
+
+  - key: q5
+    kind: grammar
+    prompt: "If I ___ harder, I'll pass the exam."
+    options:
+      - { text: "study", correct: true }
+      - { text: "studied", why_wrong: "\"Studied\" is for a dream or something unlikely. With \"I'll pass\", we use \"study\"." }
+      - { text: "studies", why_wrong: "\"Studies\" is for he, she and it." }
+      - { text: "studys", why_wrong: "With \"I\", we say \"study\". And for he or she, we write \"studies\"." }
+      - { text: "studyed", why_wrong: "This is not a word. The past is \"studied\"." }
+    explanation: "After \"if\", we use the present to talk about a real future. \"If I study, I'll pass\" means it is possible."
+    grammar_tag: first-conditional
+    words: [pass]
+
+  - key: q6
+    kind: grammar
+    prompt: "I'm still not used to ___ in English all day."
+    options:
+      - { text: "speaking", correct: true }
+      - { text: "spoken", why_wrong: "\"Spoken\" needs \"have\" or \"be\" before it." }
+      - { text: "speaks", why_wrong: "After \"used to\" here, we need the \"-ing\" form." }
+      - { text: "to speak", why_wrong: "\"Used to to speak\" is not correct. We say \"used to speaking\"." }
+      - { text: "speeking", why_wrong: "This is a spelling mistake. We write \"speaking\"." }
+    explanation: "\"Be used to\" + \"-ing\" means something is normal for you. Speaking English all day still feels new."
+    grammar_tag: be-used-to
+    words: [be-used-to]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "How are your classes?" }
+      - { speaker: B, line: "Hard. The reading list is overwhelming. Fifty books in one term!" }
+    prompt: "What does \"overwhelming\" mean here?"
+    options:
+      - { text: "too much to manage", correct: true }
+      - { text: "very easy to read", why_wrong: "B says the classes are hard." }
+      - { text: "full of old ideas", why_wrong: "B talks about how many books, not about ideas." }
+      - { text: "very short and fun", why_wrong: "Fifty books in one term is not short." }
+      - { text: "too boring to read", why_wrong: "B doesn't say the books are boring. B talks about how many there are." }
+    explanation: "\"Overwhelming\" means so big or so much that you can't deal with it. Fifty books is too many."
+    words: [overwhelming]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Your exams start tomorrow!" }
+      - { speaker: B, line: "I know. I'm going to ___ the midnight oil tonight." }
+    options:
+      - { text: "burn", correct: true }
+      - { text: "light", why_wrong: "\"Light the midnight oil\" is not the phrase. We say \"burn\"." }
+      - { text: "spill", why_wrong: "\"Spill\" means to drop a liquid by mistake." }
+      - { text: "boil", why_wrong: "\"Boil the midnight oil\" is not a phrase." }
+      - { text: "pour", why_wrong: "\"Pour the midnight oil\" is not a phrase." }
+    explanation: "\"Burn the midnight oil\" means to work or study until very late at night. B will study late."
+    words: [burn-the-midnight-oil]

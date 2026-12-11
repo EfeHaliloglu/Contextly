@@ -1,0 +1,147 @@
+slug: a2-into-the-wild
+lang: en
+level: A2
+version: 1
+title: Into the Wild
+theme: Nature
+description: Tents, muddy paths and a bear in the forest. Ten questions for a weekend outside.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Shall we go camping this weekend?" }
+      - { speaker: B, line: "Good idea. I'll bring the ___ and you bring the food." }
+    options:
+      - { text: "tent", correct: true }
+      - { text: "tend", why_wrong: "\"Tend\" is a verb, not a thing you can bring." }
+      - { text: "test", why_wrong: "A test is for school. We sleep in a \"tent\" when we camp." }
+      - { text: "text", why_wrong: "A text is a message on a phone." }
+      - { text: "tenth", why_wrong: "\"Tenth\" is the number 10 in a list." }
+    explanation: "A \"tent\" is a small house that you carry and sleep in when you go camping."
+    words: [tent]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "How far is the lake?" }
+      - { speaker: B, line: "About two hours ___ foot." }
+    options:
+      - { text: "on", correct: true }
+      - { text: "by", why_wrong: "We say \"by car\" or \"by bus\", but \"on foot\" for walking." }
+      - { text: "at", why_wrong: "\"At foot\" is not correct. We say \"on foot\"." }
+      - { text: "in", why_wrong: "\"In foot\" is not correct. We say \"on foot\"." }
+      - { text: "to", why_wrong: "\"To foot\" is not correct. We say \"on foot\"." }
+    explanation: "\"On foot\" means walking. It takes two hours to walk to the lake."
+    words: [on-foot]
+
+  - key: q3
+    kind: scene
+    scene: A forest path. Two friends are walking. One stops and points at a big brown animal between the trees.
+    context:
+      - { speaker: Friend, line: "Look, a bear! Stay ___ and don't run." }
+    options:
+      - { text: "still", correct: true }
+      - { text: "steal", why_wrong: "\"Steal\" means to take something that is not yours." }
+      - { text: "stall", why_wrong: "A \"stall\" is a small shop in a market." }
+      - { text: "style", why_wrong: "\"Style\" is about how things look, like clothes." }
+      - { text: "steel", why_wrong: "\"Steel\" is a strong metal." }
+    explanation: "\"Stay still\" means do not move at all. If you move fast, a bear can come after you."
+    words: [still]
+
+  - key: q4
+    kind: scene
+    scene: A mountain at sunset. A family sits on a big rock. Below them, the valley is gold and green.
+    context:
+      - { speaker: Mum, line: "Wow, what a ___ view! Take a photo." }
+    options:
+      - { text: "beautiful", correct: true }
+      - { text: "beautifully", why_wrong: "\"Beautifully\" tells us how you do something. Before \"view\", we need \"beautiful\"." }
+      - { text: "beautify", why_wrong: "\"Beautify\" is a verb. It means to make something more beautiful." }
+      - { text: "powerful", why_wrong: "\"Powerful\" means very strong. We don't say this about a view." }
+      - { text: "dreadful", why_wrong: "\"Dreadful\" means very bad. Mum is happy with the view." }
+    explanation: "\"Beautiful\" means very nice to look at. Mum loves the view from the mountain."
+    words: [view]
+
+  - key: q5
+    kind: grammar
+    prompt: "You ___ light a fire here. It's dangerous."
+    options:
+      - { text: "mustn't", correct: true }
+      - { text: "needn't", why_wrong: "\"Needn't\" means it is not necessary. Here it is not allowed." }
+      - { text: "don't must", why_wrong: "We never say \"don't must\". We say \"mustn't\"." }
+      - { text: "mustn't to", why_wrong: "We don't put \"to\" after \"mustn't\"." }
+      - { text: "haven't to", why_wrong: "We don't say \"haven't to\". And here it is not allowed, so we say \"mustn't\"." }
+    explanation: "\"Mustn't\" (must not) means it is not allowed. A fire here is dangerous, so you can't light one."
+    grammar_tag: mustnt
+    words: [mustnt]
+
+  - key: q6
+    kind: grammar
+    prompt: "I've never ___ a real wolf."
+    options:
+      - { text: "seen", correct: true }
+      - { text: "saw", why_wrong: "After \"I've never\", we need \"seen\", not \"saw\"." }
+      - { text: "see", why_wrong: "After \"I've\", we need the form \"seen\"." }
+      - { text: "sees", why_wrong: "\"Sees\" is for he, she and it, now. After \"I've\", we need \"seen\"." }
+      - { text: "sawn", why_wrong: "\"Sawn\" is about cutting wood. We need \"seen\"." }
+    explanation: "\"I've never seen\" means not one time in my life. After \"have\", we use the form \"seen\"."
+    grammar_tag: present-perfect-experience
+    words: [wolf]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Was the walk OK?" }
+      - { speaker: B, line: "Yes, but the path was very muddy. Look at my boots!" }
+    prompt: "What does \"muddy\" mean here?"
+    options:
+      - { text: "wet and dirty", correct: true }
+      - { text: "dry and hot", why_wrong: "B says to look at the boots. They are not dry." }
+      - { text: "long and dark", why_wrong: "B talks about the boots, so it is about wet ground." }
+      - { text: "full of rocks", why_wrong: "Rocks don't make boots dirty like this. Wet earth does." }
+      - { text: "very narrow", why_wrong: "B does not talk about how wide the path is." }
+    explanation: "\"Muddy\" means full of \"mud\": wet, soft, dirty earth. Now the boots are dirty."
+    words: [muddy]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did you see any animals?" }
+      - { speaker: B, line: "Only a few birds. The forest was very peaceful." }
+    prompt: "What does \"peaceful\" mean here?"
+    options:
+      - { text: "quiet and calm", correct: true }
+      - { text: "loud and busy", why_wrong: "B saw only a few birds. It was not busy." }
+      - { text: "dark and cold", why_wrong: "B does not talk about light or heat." }
+      - { text: "big and old", why_wrong: "B does not talk about size or age." }
+      - { text: "full of people", why_wrong: "B saw only a few birds, not many people." }
+    explanation: "\"Peaceful\" means quiet and calm, with no noise or trouble. B enjoyed the quiet forest."
+    words: [peaceful]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Do you want to go back now?" }
+      - { speaker: B, line: "Not yet. Let's ___ on to the top." }
+    options:
+      - { text: "carry", correct: true }
+      - { text: "take", why_wrong: "\"Take on\" means to start a big job." }
+      - { text: "turn", why_wrong: "\"Turn on\" is for lights and machines." }
+      - { text: "hold", why_wrong: "\"Hold on\" means \"wait a moment\"." }
+      - { text: "look", why_wrong: "\"Look on\" means to watch something and not help." }
+    explanation: "\"Carry on\" means to keep going and not stop. B wants to walk to the top."
+    words: [carry-on]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "This trip was great. I feel so relaxed." }
+      - { speaker: B, line: "Me too. It's good to get ___ from the city sometimes." }
+    options:
+      - { text: "away", correct: true }
+      - { text: "off", why_wrong: "\"Get off\" is for buses and trains." }
+      - { text: "over", why_wrong: "\"Get over\" means to feel better after something bad." }
+      - { text: "back", why_wrong: "\"Get back\" means to return. They want to leave the city." }
+      - { text: "down", why_wrong: "\"Get down\" means to go lower." }
+    explanation: "\"Get away\" means to leave home and go somewhere for a rest. They left the city for nature."
+    words: [get-away]

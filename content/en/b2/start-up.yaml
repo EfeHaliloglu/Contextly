@@ -1,0 +1,120 @@
+slug: b2-start-up
+lang: en
+level: B2
+version: 1
+title: Start-up
+theme: Business
+description: Investors, pitches and a company that might make it. The language of small businesses with big plans.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "How's your business going?" }
+      - { speaker: B, line: "Slowly. We need to ___ more money before we can hire anyone." }
+    options:
+      - { text: "raise", correct: true }
+      - { text: "rise", why_wrong: "\"Rise\" doesn't take an object. Prices rise, but you \"raise\" money." }
+      - { text: "arise", why_wrong: "\"Arise\" means to happen, like a problem." }
+      - { text: "rouse", why_wrong: "\"Rouse\" means to wake someone up." }
+      - { text: "erase", why_wrong: "\"Erase\" means to remove completely." }
+    explanation: "\"Raise money\" means to collect money from people, for example investors. The company needs money to grow."
+    words: [raise-money]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Is the new app making a profit?" }
+      - { speaker: B, line: "Not yet, but we hope to ___ even by next year." }
+    options:
+      - { text: "break", correct: true }
+      - { text: "make", why_wrong: "\"Make even\" is not the phrase. We say \"break even\"." }
+      - { text: "come", why_wrong: "\"Come even\" is not a phrase." }
+      - { text: "keep", why_wrong: "\"Keep even\" is not the phrase." }
+      - { text: "stay", why_wrong: "\"Stay even\" is not the phrase for money." }
+    explanation: "\"Break even\" means you earn the same amount you spend, with no profit and no loss."
+    words: [break-even]
+
+  - key: q3
+    kind: scene
+    scene: A tiny office above a café. Three young founders stare at a laptop. An email has arrived from a big investor.
+    context:
+      - { speaker: Founder, line: "They loved the pitch! They want to ___ in us!" }
+    options:
+      - { text: "invest", correct: true }
+      - { text: "invent", why_wrong: "\"Invent\" means to make something new for the first time." }
+      - { text: "insist", why_wrong: "\"Insist\" means to say firmly that something must happen." }
+      - { text: "involve", why_wrong: "\"Involve\" means to include someone." }
+      - { text: "inspect", why_wrong: "\"Inspect\" means to look at something carefully." }
+    explanation: "\"Invest in\" means to put money into a business and hope to get more back. The investor wants to give them money."
+    words: [invest]
+
+  - key: q4
+    kind: scene
+    scene: A conference hall. A young woman has two minutes on stage to present her idea to a panel of judges.
+    context:
+      - { speaker: Judge, line: "Interesting. But what makes your product ___ from all the others?" }
+    options:
+      - { text: "stand out", correct: true }
+      - { text: "stand up", why_wrong: "\"Stand up\" means to get up on your feet." }
+      - { text: "stand by", why_wrong: "\"Stand by\" means to wait and be ready, or to support someone." }
+      - { text: "stand for", why_wrong: "\"Stand for\" means to be a short form of something, like \"UK\"." }
+      - { text: "stand in", why_wrong: "\"Stand in\" means to take the place of another person for a short time." }
+    explanation: "\"Stand out\" means to be easy to notice because it is different or better. The judge wants to know why it is special."
+    words: [stand-out]
+
+  - key: q5
+    kind: grammar
+    prompt: "The website needs ___ before the launch."
+    options:
+      - { text: "updating", correct: true }
+      - { text: "update", why_wrong: "After \"needs\" here, we use \"updating\" or \"to be updated\"." }
+      - { text: "updated", why_wrong: "\"Needs updated\" is used in some places, but standard English says \"needs updating\"." }
+      - { text: "to update", why_wrong: "\"Needs to update\" means the website does the work itself." }
+      - { text: "updates", why_wrong: "\"Updates\" doesn't fit after \"needs\"." }
+    explanation: "\"Needs\" + \"-ing\" means something has to be done to it. Someone must update the website."
+    grammar_tag: need-ing
+    words: [update]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "The company has grown a lot since it has launched last year." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "has launched", correct: true }
+      - { text: "The company", why_wrong: "\"The company\" is correct." }
+      - { text: "has grown", why_wrong: "\"Has grown\" is correct. The growth goes on until now." }
+      - { text: "since it", why_wrong: "\"Since it\" is correct. \"Since\" can start the past time." }
+      - { text: "last year", why_wrong: "\"Last year\" is correct. It is a finished time." }
+    explanation: "With a finished time like \"last year\", we use the simple past: \"since it launched last year\". We don't use \"has\" there."
+    grammar_tag: present-perfect-vs-past
+    words: [launch]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is the business doing well?" }
+      - { speaker: B, line: "Very. Sales have tripled this year. It's thriving." }
+    prompt: "What does \"thriving\" mean here?"
+    options:
+      - { text: "growing fast", correct: true }
+      - { text: "closing down", why_wrong: "Sales are three times higher, so it is not closing." }
+      - { text: "losing money", why_wrong: "Sales are up a lot. It is not losing money." }
+      - { text: "staying small", why_wrong: "Higher sales mean it is getting bigger." }
+      - { text: "moving abroad", why_wrong: "B talks about sales, not about where it is." }
+    explanation: "\"Thriving\" means doing very well and growing. Sales are three times higher than before."
+    words: [thriving]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Should we spend all our money on ads?" }
+      - { speaker: B, line: "No. Let's not put all our eggs in one ___." }
+    options:
+      - { text: "basket", correct: true }
+      - { text: "bucket", why_wrong: "\"Bucket\" is not the word in this phrase." }
+      - { text: "bowl", why_wrong: "\"One bowl\" is not the phrase. We say \"one basket\"." }
+      - { text: "nest", why_wrong: "Eggs are in a nest in nature, but the phrase is \"one basket\"." }
+      - { text: "pocket", why_wrong: "\"One pocket\" is not the phrase." }
+    explanation: "\"Don't put all your eggs in one basket\" means don't risk everything on one plan. B wants to spread the money."
+    words: [eggs-in-one-basket]

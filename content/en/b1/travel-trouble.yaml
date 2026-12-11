@@ -1,0 +1,120 @@
+slug: b1-travel-trouble
+lang: en
+level: B1
+version: 1
+title: Travel Trouble
+theme: Travel
+description: Cancelled flights, lost bags and missed trains. What to say when a trip goes wrong.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Why are you still at the airport?" }
+      - { speaker: B, line: "My flight was ___. The new one leaves tomorrow morning." }
+    options:
+      - { text: "cancelled", correct: true }
+      - { text: "cancelling", why_wrong: "We need \"cancelled\" here. The flight did not happen." }
+      - { text: "concealed", why_wrong: "\"Concealed\" means hidden." }
+      - { text: "collected", why_wrong: "\"Collected\" means picked up or brought together." }
+      - { text: "controlled", why_wrong: "\"Controlled\" means someone had power over it." }
+    explanation: "\"Cancelled\" means it will not happen. The flight did not go, so B has a new one tomorrow."
+    words: [cancel]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Did you have a good trip?" }
+      - { speaker: B, line: "Not really. The airline ___ my suitcase. I'm still waiting for it." }
+    options:
+      - { text: "lost", correct: true }
+      - { text: "missed", why_wrong: "We miss a flight or a bus. When a bag can't be found, it is \"lost\"." }
+      - { text: "broke", why_wrong: "If it was broken, B would have it. B is still waiting for it." }
+      - { text: "lent", why_wrong: "\"Lent\" means gave for a short time." }
+      - { text: "sold", why_wrong: "\"Sold\" means gave for money." }
+    explanation: "When an airline \"loses\" a bag, nobody knows where it is. B is waiting for it to be found."
+    words: [suitcase]
+
+  - key: q3
+    kind: scene
+    scene: A train platform. A screen says the train is 90 minutes late. A man throws his hands in the air.
+    context:
+      - { speaker: Man, line: "Ninety minutes? I'm going to ___ my connection in Paris!" }
+    options:
+      - { text: "miss", correct: true }
+      - { text: "lose", why_wrong: "\"Lose\" is for things you can't find. For trains, we say \"miss\"." }
+      - { text: "skip", why_wrong: "\"Skip\" means to not do something on purpose. The man wants the train." }
+      - { text: "pass", why_wrong: "\"Pass\" means to go past something." }
+      - { text: "fail", why_wrong: "\"Fail\" means not to succeed, like in a test." }
+    explanation: "\"Miss a connection\" means you arrive too late for your next train or flight. The delay will make the man late."
+    words: [connection]
+
+  - key: q4
+    kind: scene
+    scene: A hotel in Rome at midnight. A tired couple stands at the desk. The receptionist looks at her screen and frowns.
+    context:
+      - { speaker: Receptionist, line: "I'm sorry, there's no ___ under your name." }
+    options:
+      - { text: "booking", correct: true }
+      - { text: "booker", why_wrong: "A \"booker\" is a person who books things. We need \"booking\"." }
+      - { text: "booked", why_wrong: "After \"no\", we need a noun: \"booking\"." }
+      - { text: "bookmark", why_wrong: "A \"bookmark\" keeps your place in a book or on a website." }
+      - { text: "bookcase", why_wrong: "A \"bookcase\" is furniture for books." }
+    explanation: "A \"booking\" is a plan you make before, for a room or a seat. The hotel can't find one with their name."
+    words: [booking]
+
+  - key: q5
+    kind: grammar
+    prompt: "By the time we got to the gate, the plane ___."
+    options:
+      - { text: "had left", correct: true }
+      - { text: "has left", why_wrong: "\"Has left\" is about now. The story is in the past, so we need \"had left\"." }
+      - { text: "leaves", why_wrong: "\"Leaves\" is for now or for train times." }
+      - { text: "had leave", why_wrong: "After \"had\", we need \"left\", not \"leave\"." }
+      - { text: "is left", why_wrong: "\"Is left\" means it is still there. The plane is gone." }
+    explanation: "We use \"had left\" for something that happened before another past event. The plane went first, then they arrived."
+    grammar_tag: past-perfect
+    words: [by-the-time]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "We was waiting at the bus stop for two hours when it finally arrived." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "We was", correct: true }
+      - { text: "waiting", why_wrong: "\"Waiting\" is correct. It shows an action that went on for some time." }
+      - { text: "bus stop", why_wrong: "\"Bus stop\" is correct." }
+      - { text: "two hours", why_wrong: "\"For two hours\" is correct. It tells us how long." }
+      - { text: "finally", why_wrong: "\"Finally\" is correct. It means \"in the end, after a long time\"." }
+    explanation: "With \"we\", we use \"were\", not \"was\": \"We were waiting\". \"Was\" is only for I, he, she and it."
+    grammar_tag: was-were
+    words: [finally]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "How was the flight?" }
+      - { speaker: B, line: "Awful. There was so much turbulence. My coffee went everywhere." }
+    prompt: "What does \"turbulence\" mean here?"
+    options:
+      - { text: "the plane shaking", correct: true }
+      - { text: "the plane landing", why_wrong: "Landing is the end of the flight. The coffee went everywhere in the air." }
+      - { text: "a very loud baby", why_wrong: "A baby can't make coffee go everywhere." }
+      - { text: "bad food on board", why_wrong: "B talks about coffee moving, not bad food." }
+      - { text: "a broken window", why_wrong: "B talks about the plane moving, not about a window." }
+    explanation: "\"Turbulence\" is when strong winds make a plane shake. That is why the coffee went everywhere."
+    words: [turbulence]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "How was your trip to Scotland?" }
+      - { speaker: B, line: "Great, but we had to ___ it by ear. Nothing went to plan." }
+    options:
+      - { text: "play", correct: true }
+      - { text: "hear", why_wrong: "\"Hear it by ear\" is not a phrase. We say \"play it by ear\"." }
+      - { text: "take", why_wrong: "\"Take it by ear\" is not a phrase." }
+      - { text: "make", why_wrong: "\"Make it by ear\" is not a phrase." }
+      - { text: "keep", why_wrong: "\"Keep it by ear\" is not a phrase." }
+    explanation: "\"Play it by ear\" means to decide what to do as things happen, with no plan. Their plans kept changing."
+    words: [play-it-by-ear]

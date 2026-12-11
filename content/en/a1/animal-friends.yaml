@@ -1,0 +1,119 @@
+slug: a1-animal-friends
+lang: en
+level: A1
+version: 1
+title: Animal Friends
+theme: Animals
+description: Cats, cows and a rabbit in a pet shop. Simple words about the animals around you.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Do you like cats?" }
+      - { speaker: B, line: "No, I ___. I like dogs." }
+    options:
+      - { text: "don't", correct: true }
+      - { text: "doesn't", why_wrong: "\"Doesn't\" is for he, she and it. With \"I\", we say \"don't\"." }
+      - { text: "am not", why_wrong: "We answer \"Do you...?\" with \"I don't\", not \"I am not\"." }
+      - { text: "isn't", why_wrong: "\"Isn't\" is for he, she and it. It goes with \"Is...?\" questions." }
+      - { text: "didn't", why_wrong: "\"Didn't\" is for the past. A asks about now." }
+    explanation: "We answer \"Do you...?\" with \"Yes, I do\" or \"No, I don't\". B does not like cats."
+    words: [cat]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Where is the cat?" }
+      - { speaker: B, line: "She's ___ the bed. I can see her tail." }
+    options:
+      - { text: "under", correct: true }
+      - { text: "over", why_wrong: "\"Over\" means above something, but not on it. A cat can't stay in the air." }
+      - { text: "into", why_wrong: "\"Into\" is for moving inside a place. The cat is not moving now." }
+      - { text: "onto", why_wrong: "\"Onto\" is for moving to the top of something. The cat is not moving now." }
+      - { text: "across", why_wrong: "\"Across\" means from one side to the other side." }
+    explanation: "\"Under\" means below something. The cat is below the bed, and B can see her tail."
+    words: [under]
+
+  - key: q3
+    kind: scene
+    scene: A farm in the morning. A little girl points at a big brown animal in the field.
+    context:
+      - { speaker: Girl, line: "Dad, what's that?" }
+      - { speaker: Dad, line: "That's a ___. It gives us milk." }
+    options:
+      - { text: "cow", correct: true }
+      - { text: "pig", why_wrong: "A \"pig\" is a farm animal, but we don't get milk from it." }
+      - { text: "hen", why_wrong: "A \"hen\" is a bird. It gives us eggs, not milk." }
+      - { text: "dog", why_wrong: "A dog lives with people, but it does not give us milk." }
+      - { text: "bee", why_wrong: "A \"bee\" is very small and makes honey. It is not a big animal." }
+    explanation: "A \"cow\" is a big farm animal. We get milk from them."
+    words: [cow]
+
+  - key: q4
+    kind: scene
+    scene: A pet shop. A boy holds a small white rabbit. His mum is next to him.
+    context:
+      - { speaker: Boy, line: "Mum, can we ___ him home? Please?" }
+    options:
+      - { text: "take", correct: true }
+      - { text: "make", why_wrong: "We \"make\" food or things. We don't make a rabbit." }
+      - { text: "give", why_wrong: "\"Give\" needs a person: \"give him to me\". We say \"take him home\"." }
+      - { text: "send", why_wrong: "We send letters. We don't send a rabbit home." }
+      - { text: "put", why_wrong: "\"Put\" needs a word like \"in\" or \"on\". We say \"take him home\"." }
+    explanation: "\"Take\" means to go with someone or something to another place. The boy wants the rabbit to come home with them."
+    words: [rabbit]
+
+  - key: q5
+    kind: grammar
+    prompt: "There are ten ___ on the farm."
+    options:
+      - { text: "sheep", correct: true }
+      - { text: "sheeps", why_wrong: "\"Sheep\" does not change. One sheep, two sheep." }
+      - { text: "sheepes", why_wrong: "This is not a word. One sheep, ten sheep." }
+      - { text: "a sheep", why_wrong: "We can't use \"a\" with \"ten\". \"A\" is for one." }
+      - { text: "sheepy", why_wrong: "\"Sheepy\" is not a word." }
+    explanation: "\"Sheep\" is the same for one and for many. We say \"one sheep\" and \"ten sheep\"."
+    grammar_tag: irregular-plurals
+    words: [sheep]
+
+  - key: q6
+    kind: grammar
+    prompt: "Birds ___ fly, but fish can't."
+    options:
+      - { text: "can", correct: true }
+      - { text: "cans", why_wrong: "We never add \"s\" to \"can\"." }
+      - { text: "are", why_wrong: "\"Are fly\" is not correct. We need \"can\" + verb." }
+      - { text: "does", why_wrong: "\"Does\" is for questions and \"not\". Here we say \"can fly\"." }
+      - { text: "has", why_wrong: "\"Has\" is for things we own. To say we are able to do something, we use \"can\"." }
+    explanation: "We use \"can\" to say we are able to do something. Birds are able to fly. Fish are not."
+    grammar_tag: can-ability
+    words: [fly]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Why is the cat so loud?" }
+      - { speaker: B, line: "She's hungry. She wants her dinner." }
+    prompt: "What does \"hungry\" mean here?"
+    options:
+      - { text: "wants food", correct: true }
+      - { text: "wants sleep", why_wrong: "B says she wants her dinner, not her bed." }
+      - { text: "feels cold", why_wrong: "B does not talk about the weather. B talks about dinner." }
+      - { text: "feels sad", why_wrong: "B does not say the cat is sad. B says she wants her dinner." }
+      - { text: "wants water", why_wrong: "Water is a drink. B talks about dinner, so the cat wants food." }
+    explanation: "\"Hungry\" means you want to eat. The cat wants her dinner."
+    words: [hungry]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "We're going on holiday. Can you ___ our dog?" }
+      - { speaker: B, line: "Of course. I love dogs." }
+    options:
+      - { text: "look after", correct: true }
+      - { text: "look at", why_wrong: "\"Look at\" means to see with your eyes. A wants help with the dog for many days." }
+      - { text: "look for", why_wrong: "\"Look for\" means to try to find something you lost." }
+      - { text: "look like", why_wrong: "\"Look like\" means to be the same as someone in how you look." }
+      - { text: "look out", why_wrong: "\"Look out\" means \"be careful\"." }
+    explanation: "\"Look after\" means to take care of someone or something. B will give the dog food and walks."
+    words: [look-after]

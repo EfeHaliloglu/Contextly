@@ -1,0 +1,118 @@
+slug: a1-feeling-fine
+lang: en
+level: A1
+version: 1
+title: Feeling Fine
+theme: Body and health
+description: Headaches, teeth and a bad night. Simple words to say how you feel.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "What's wrong?" }
+      - { speaker: B, line: "I have a ___. My head hurts." }
+    options:
+      - { text: "headache", correct: true }
+      - { text: "headband", why_wrong: "A \"headband\" is a thing you wear on your head." }
+      - { text: "toothache", why_wrong: "\"Toothache\" is a pain in a tooth, not in the head." }
+      - { text: "backache", why_wrong: "\"Backache\" is a pain in your back." }
+      - { text: "earache", why_wrong: "\"Earache\" is a pain in your ear. B says the head hurts." }
+    explanation: "A \"headache\" is a pain in your head. B says the head hurts."
+    words: [headache]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "You look tired." }
+      - { speaker: B, line: "Yes, I ___ well last night." }
+    options:
+      - { text: "didn't sleep", correct: true }
+      - { text: "don't sleep", why_wrong: "\"Last night\" is the past, so we say \"didn't sleep\"." }
+      - { text: "didn't slept", why_wrong: "After \"didn't\", we use \"sleep\", not \"slept\"." }
+      - { text: "wasn't sleep", why_wrong: "We don't use \"wasn't\" with \"sleep\". We say \"didn't sleep\"." }
+      - { text: "not slept", why_wrong: "We need \"didn't\" here: \"I didn't sleep\"." }
+    explanation: "To say \"no\" about the past, we use \"didn't\" + verb: \"I didn't sleep\". B is tired after a bad night."
+    words: [tired]
+
+  - key: q3
+    kind: scene
+    scene: A doctor's room. A boy sits on a chair. His arm is red and he looks sad.
+    context:
+      - { speaker: Doctor, line: "OK. Show me your arm. Where does it ___?" }
+    options:
+      - { text: "hurt", correct: true }
+      - { text: "hurts", why_wrong: "After \"does\", the verb has no \"s\": \"Where does it hurt?\"" }
+      - { text: "pain", why_wrong: "\"Pain\" is a noun here. We ask \"Where does it hurt?\"" }
+      - { text: "sick", why_wrong: "\"Sick\" is not a verb. We ask \"Where does it hurt?\"" }
+      - { text: "hurted", why_wrong: "\"Hurted\" is not a word. After \"does\", we say \"hurt\"." }
+    explanation: "We ask \"Where does it hurt?\" to find the place of the pain. After \"does\", the verb has no \"s\"."
+    words: [doctor, hurt]
+
+  - key: q4
+    kind: scene
+    scene: A school playground. A girl falls and cuts her knee. Her friend runs to her.
+    context:
+      - { speaker: Friend, line: "Are you OK? ___ me help you." }
+    options:
+      - { text: "Let", correct: true }
+      - { text: "Make", why_wrong: "\"Make me help\" means someone says I must help. We say \"Let me help\"." }
+      - { text: "Have", why_wrong: "\"Have me help you\" is not correct here." }
+      - { text: "Give", why_wrong: "\"Give me help\" means you want help. The friend wants to give help." }
+      - { text: "Get", why_wrong: "\"Get me help\" means you want someone to bring help for you." }
+    explanation: "\"Let me help you\" is a nice way to offer help. The friend wants to help the girl."
+    words: [let-me]
+
+  - key: q5
+    kind: grammar
+    prompt: "Brush your ___ two times a day."
+    options:
+      - { text: "teeth", correct: true }
+      - { text: "tooths", why_wrong: "\"Tooth\" changes for two or more: \"teeth\". We don't say \"tooths\"." }
+      - { text: "tooth", why_wrong: "\"Tooth\" is for one. We brush all of them, so we say \"teeth\"." }
+      - { text: "teeths", why_wrong: "\"Teeth\" is already for two or more. We don't add \"s\"." }
+      - { text: "toothes", why_wrong: "This is not a word. One tooth, many teeth." }
+    explanation: "One \"tooth\", many \"teeth\". Some words change in the middle for two or more."
+    grammar_tag: irregular-plurals
+    words: [teeth]
+
+  - key: q6
+    kind: grammar
+    prompt: "How ___ you feel today?"
+    options:
+      - { text: "do", correct: true }
+      - { text: "are", why_wrong: "\"Are\" does not go with \"feel\" like this. We say \"How do you feel?\"" }
+      - { text: "is", why_wrong: "\"Is\" is for he, she and it, and it doesn't go with \"feel\" here." }
+      - { text: "did", why_wrong: "\"Did\" is for the past. A asks about today." }
+      - { text: "am", why_wrong: "\"Am\" only goes with \"I\"." }
+    explanation: "We ask \"How do you feel?\" to know if someone is well. In questions, \"do\" goes with \"you\"."
+    grammar_tag: do-questions
+    words: [feel]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Do you want to play football?" }
+      - { speaker: B, line: "No, I'm too weak today. I was ill all week." }
+    prompt: "What does \"weak\" mean here?"
+    options:
+      - { text: "not strong", correct: true }
+      - { text: "not happy", why_wrong: "B does not talk about feelings. B was ill, so the body is not strong." }
+      - { text: "not hungry", why_wrong: "B does not talk about food." }
+      - { text: "very busy", why_wrong: "B does not talk about work. B was ill." }
+      - { text: "very late", why_wrong: "B does not talk about time. B was ill." }
+    explanation: "\"Weak\" means not strong. After a week of being ill, B has no energy to play."
+    words: [weak]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "I feel ill. I think I need to ___ down." }
+      - { speaker: B, line: "OK. Go to your room and rest." }
+    options:
+      - { text: "lie", correct: true }
+      - { text: "lay", why_wrong: "\"Lay\" needs a thing after it, like \"lay the table\". We say \"lie down\"." }
+      - { text: "fall", why_wrong: "\"Fall down\" means to drop to the floor when you don't want to." }
+      - { text: "put", why_wrong: "\"Put down\" means to place something on a table or the floor." }
+      - { text: "slow", why_wrong: "\"Slow down\" means to go less fast." }
+    explanation: "\"Lie down\" means to put your body flat, for example on a bed. A wants to rest."
+    words: [lie-down]

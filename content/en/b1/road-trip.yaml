@@ -1,0 +1,147 @@
+slug: b1-road-trip
+lang: en
+level: B1
+version: 1
+title: Road Trip
+theme: Driving
+description: Long drives, empty roads and a car that won't start. Ten questions for life behind the wheel.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Can you drive for a bit? I'm tired." }
+      - { speaker: B, line: "Sure. Let's ___ places at the next petrol station." }
+    options:
+      - { text: "swap", correct: true }
+      - { text: "share", why_wrong: "\"Share places\" is not the phrase. We \"swap\" places." }
+      - { text: "swing", why_wrong: "\"Swing\" means to move from side to side." }
+      - { text: "sweep", why_wrong: "\"Sweep\" means to clean the floor with a brush." }
+      - { text: "spin", why_wrong: "\"Spin\" means to turn round and round." }
+    explanation: "\"Swap\" means to change one thing for another. The two drivers will change seats."
+    words: [swap]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Do we need to stop for petrol?" }
+      - { speaker: B, line: "Yes, we're ___ low. The light came on a minute ago." }
+    options:
+      - { text: "running", correct: true }
+      - { text: "walking", why_wrong: "We don't say \"walking low\". We say \"running low\"." }
+      - { text: "sitting", why_wrong: "\"Sitting low\" is about where something is, not about fuel." }
+      - { text: "keeping", why_wrong: "\"Keeping low\" means hiding. It is not about fuel." }
+      - { text: "turning", why_wrong: "\"Turning low\" is not a phrase." }
+    explanation: "\"Run low on\" something means there is not much left. The car needs fuel soon."
+    words: [run-low]
+
+  - key: q3
+    kind: scene
+    scene: A motorway at night. Blue lights flash behind a car. The driver stops at the side of the road. A police officer walks over.
+    context:
+      - { speaker: Officer, line: "Do you know how fast you were ___? This is a 70 zone." }
+    options:
+      - { text: "going", correct: true }
+      - { text: "riding", why_wrong: "\"Riding\" is for bikes and horses, not cars." }
+      - { text: "walking", why_wrong: "People walk. A car does not walk." }
+      - { text: "flying", why_wrong: "Planes fly. Cars don't." }
+      - { text: "sailing", why_wrong: "Boats sail. Cars don't." }
+    explanation: "\"How fast were you going?\" means \"What was your speed?\" The officer thinks the driver went over 70."
+    words: [speed]
+
+  - key: q4
+    kind: scene
+    scene: A quiet country road. The car makes a strange noise and stops. Smoke comes from the front.
+    context:
+      - { speaker: Driver, line: "Great. We've ___ down, and there's no town for miles." }
+    options:
+      - { text: "broken", correct: true }
+      - { text: "broke", why_wrong: "After \"we've\", we need \"broken\", not \"broke\"." }
+      - { text: "slowed", why_wrong: "\"Slowed down\" means went slower. The car has stopped." }
+      - { text: "calmed", why_wrong: "\"Calm down\" means to relax." }
+      - { text: "settled", why_wrong: "\"Settle down\" means to start a quiet life." }
+    explanation: "\"Break down\" means a car or a machine stops working. Now they are stuck far from any town."
+    words: [break-down]
+
+  - key: q5
+    kind: grammar
+    prompt: "We'll arrive ___ two hours if the traffic is OK."
+    options:
+      - { text: "in", correct: true }
+      - { text: "on", why_wrong: "\"On\" is for days and dates. For time from now, we say \"in\"." }
+      - { text: "at", why_wrong: "\"At\" is for clock times, like \"at two\"." }
+      - { text: "by", why_wrong: "\"By two hours\" is not correct. \"By\" goes with a time, like \"by five\"." }
+      - { text: "for", why_wrong: "\"For two hours\" tells us how long, not when we arrive." }
+    explanation: "\"In\" + a time means after that much time from now. They will arrive two hours from now."
+    grammar_tag: in-time
+    words: [traffic]
+
+  - key: q6
+    kind: grammar
+    prompt: "We're lost. You should have ___ left at the lights."
+    options:
+      - { text: "turned", correct: true }
+      - { text: "turning", why_wrong: "After \"should have\", we need \"turned\"." }
+      - { text: "turns", why_wrong: "After \"should have\", we need the past form \"turned\"." }
+      - { text: "to turn", why_wrong: "We don't use \"to\" after \"should have\"." }
+      - { text: "turnt", why_wrong: "This is not a correct form. We say \"turned\"." }
+    explanation: "\"Should have\" + past form talks about a mistake in the past. They didn't turn left, and now they're lost."
+    grammar_tag: should-have
+    words: [should-have]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is it far to the next town?" }
+      - { speaker: B, line: "Not really. Let's take a short detour. We can see the castle and still get there tonight." }
+    prompt: "What does \"detour\" mean here?"
+    options:
+      - { text: "a different way", correct: true }
+      - { text: "a broken road", why_wrong: "B wants to go there to see the castle, so it isn't a problem." }
+      - { text: "a long stop", why_wrong: "B says it is short and they will still arrive tonight." }
+      - { text: "a fast road", why_wrong: "A \"detour\" is about the way you go, not the speed." }
+      - { text: "a place to eat", why_wrong: "B talks about seeing a castle, not food." }
+    explanation: "A \"detour\" is a longer, different way to go somewhere. B wants to go a different way to see a castle."
+    words: [detour]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "How was the drive through the mountains?" }
+      - { speaker: B, line: "Scary! The road was so narrow. Only one car could pass." }
+    prompt: "What does \"narrow\" mean here?"
+    options:
+      - { text: "not wide", correct: true }
+      - { text: "very long", why_wrong: "B talks about how many cars could pass, not about length." }
+      - { text: "very old", why_wrong: "B does not talk about age." }
+      - { text: "very busy", why_wrong: "Only one car could pass, so B talks about size." }
+      - { text: "very dark", why_wrong: "B does not talk about light." }
+    explanation: "\"Narrow\" means not wide. The road had space for only one car."
+    words: [narrow]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Are we lost?" }
+      - { speaker: B, line: "No idea. Let's pull ___ and look at the map." }
+    options:
+      - { text: "over", correct: true }
+      - { text: "away", why_wrong: "\"Pull away\" means to start moving and leave." }
+      - { text: "back", why_wrong: "\"Pull back\" means to move away." }
+      - { text: "down", why_wrong: "\"Pull down\" means to destroy a building." }
+      - { text: "apart", why_wrong: "\"Pull apart\" means to separate." }
+    explanation: "\"Pull over\" means to drive to the side of the road and stop. They want to stop and check the map."
+    words: [pull-over]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "We've been driving for hours. Are we nearly there?" }
+      - { speaker: B, line: "Not yet. We're in the middle of ___!" }
+    options:
+      - { text: "nowhere", correct: true }
+      - { text: "anywhere", why_wrong: "The phrase is \"the middle of nowhere\"." }
+      - { text: "somewhere", why_wrong: "\"The middle of somewhere\" is not the phrase." }
+      - { text: "everywhere", why_wrong: "\"The middle of everywhere\" is not a phrase." }
+      - { text: "elsewhere", why_wrong: "\"The middle of elsewhere\" is not a phrase." }
+    explanation: "\"In the middle of nowhere\" means very far from any town or people. There's nothing around them."
+    words: [middle-of-nowhere]

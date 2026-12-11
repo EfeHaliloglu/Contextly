@@ -1,0 +1,118 @@
+slug: c1-medical-drama
+lang: en
+level: C1
+version: 1
+title: Medical Drama
+theme: Film & TV
+description: Night shifts, hard choices and patients who pull through. Original scenes from a hospital series.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: Dr Okafor, line: "How's the patient in room six?" }
+      - { speaker: Nurse, line: "Her condition has ___ overnight. She's breathing on her own now." }
+    options:
+      - { text: "improved", correct: true }
+      - { text: "approved", why_wrong: "\"Approved\" means officially accepted." }
+      - { text: "impressed", why_wrong: "\"Impressed\" means made someone admire you." }
+      - { text: "imposed", why_wrong: "\"Imposed\" means forced a rule on people." }
+      - { text: "improvised", why_wrong: "\"Improvised\" means made up without planning." }
+    explanation: "\"Improve\" means to get better. The patient can now breathe without help."
+    words: [improve]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Is the surgery risky?" }
+      - { speaker: B, line: "All surgery has risks, but the ___ of success are very good." }
+    options:
+      - { text: "odds", correct: true }
+      - { text: "ends", why_wrong: "\"Ends\" are the last parts of things." }
+      - { text: "adds", why_wrong: "\"Adds\" is a verb. We need \"odds\"." }
+      - { text: "orders", why_wrong: "\"Orders\" are instructions, or things you buy." }
+      - { text: "rods", why_wrong: "\"Rods\" are long thin sticks." }
+    explanation: "The \"odds\" of something are how likely it is to happen. The operation will very probably go well."
+    words: [odds]
+
+  - key: q3
+    kind: scene
+    scene: An emergency room at three in the morning. A man is brought in after a car crash. Monitors beep loudly.
+    context:
+      - { speaker: Surgeon, line: "His blood pressure's dropping. We need to ___ him before we can operate." }
+    options:
+      - { text: "stabilise", correct: true }
+      - { text: "sterilise", why_wrong: "\"Sterilise\" means to clean tools so they are completely safe." }
+      - { text: "standardise", why_wrong: "\"Standardise\" means to make things the same." }
+      - { text: "specialise", why_wrong: "\"Specialise\" means to study or work in one area." }
+      - { text: "symbolise", why_wrong: "\"Symbolise\" means to be a sign of something." }
+    explanation: "\"Stabilise\" means to make a condition steady so it stops getting worse. The man is too weak for surgery now."
+    words: [stabilise]
+
+  - key: q4
+    kind: scene
+    scene: A quiet hospital corridor. A young doctor tells a family that the operation went well. The mother starts to cry with relief.
+    context:
+      - { speaker: Doctor, line: "He's going to make a full ___. He'll be home in a week." }
+    options:
+      - { text: "recovery", correct: true }
+      - { text: "discovery", why_wrong: "A \"discovery\" is finding something new." }
+      - { text: "delivery", why_wrong: "A \"delivery\" is bringing something to a place." }
+      - { text: "recover", why_wrong: "\"Recover\" is a verb. After \"a full\", we need the noun \"recovery\"." }
+      - { text: "receiver", why_wrong: "A \"receiver\" is the part of a phone you hold, or a person who gets something." }
+    explanation: "\"Make a full recovery\" means to become completely healthy again. The boy will be well soon."
+    words: [full-recovery]
+
+  - key: q5
+    kind: grammar
+    prompt: "___ the X-ray, the doctor saw the broken bone at once."
+    options:
+      - { text: "Looking at", correct: true }
+      - { text: "Looked at", why_wrong: "\"Looked at\" would mean someone else looked at the doctor. We need \"Looking at\"." }
+      - { text: "To look at", why_wrong: "\"To look at\" shows a purpose. Here we need \"Looking at\"." }
+      - { text: "Being look", why_wrong: "\"Being look\" is not correct." }
+      - { text: "Look at", why_wrong: "\"Look at\" here sounds like an order. We need \"Looking at\"." }
+    explanation: "\"Looking at the X-ray\" means \"while she was looking at it\". The doctor did both things at the same time."
+    grammar_tag: participle-clause
+    words: [x-ray]
+
+  - key: q6
+    kind: grammar
+    prompt: "Your test results will ___ to you by Friday."
+    options:
+      - { text: "be sent", correct: true }
+      - { text: "be send", why_wrong: "After \"be\", we need \"sent\", not \"send\"." }
+      - { text: "been sent", why_wrong: "\"Will been\" is not correct. We need \"will be sent\"." }
+      - { text: "have sent", why_wrong: "\"Will have sent\" means the results do the sending." }
+      - { text: "being sent", why_wrong: "\"Will being\" is not correct." }
+    explanation: "\"Will be sent\" means someone will send them. We care about the results, not the person sending them."
+    grammar_tag: passive-future
+    words: [results]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is the new treatment working?" }
+      - { speaker: B, line: "Yes. Her symptoms have subsided. She's sleeping well again." }
+    prompt: "What does \"subsided\" mean here?"
+    options:
+      - { text: "become less strong", correct: true }
+      - { text: "become much worse", why_wrong: "She's sleeping well, so things are better." }
+      - { text: "come back again", why_wrong: "B says the treatment is working, so they didn't come back." }
+      - { text: "stayed the same", why_wrong: "B says she's sleeping well again, so something changed." }
+      - { text: "moved somewhere else", why_wrong: "B doesn't talk about a new place in the body." }
+    explanation: "\"Subside\" means to become less strong. Her illness is not as bad now, so she can sleep."
+    words: [subside]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Is the patient going to be OK?" }
+      - { speaker: B, line: "She's stable, but she isn't out of the ___ yet." }
+    options:
+      - { text: "woods", correct: true }
+      - { text: "words", why_wrong: "\"Out of the words\" is not the phrase." }
+      - { text: "water", why_wrong: "\"Out of the water\" is not the phrase here." }
+      - { text: "weeds", why_wrong: "\"Out of the weeds\" is about details. The phrase here is \"out of the woods\"." }
+      - { text: "walls", why_wrong: "\"Out of the walls\" is not a phrase." }
+    explanation: "\"Out of the woods\" means out of danger. The patient is better, but there is still some risk."
+    words: [out-of-the-woods]

@@ -1,0 +1,120 @@
+slug: b1-gig-night
+lang: en
+level: B1
+version: 1
+title: Gig Night
+theme: Music
+description: Sold-out tickets, catchy songs and a band that won't stop. Everyday English about live music.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Are you going to the concert on Saturday?" }
+      - { speaker: B, line: "I wanted to, but the tickets ___ in ten minutes." }
+    options:
+      - { text: "sold out", correct: true }
+      - { text: "sold off", why_wrong: "\"Sell off\" means to sell things for little money to get rid of them." }
+      - { text: "sold up", why_wrong: "\"Sell up\" means to sell your house or your business." }
+      - { text: "ran up", why_wrong: "\"Run up\" means to make a bill bigger." }
+      - { text: "gave out", why_wrong: "\"Give out\" means to stop working, or to hand things to people." }
+    explanation: "\"Sold out\" means all the tickets are gone. People bought them all in ten minutes."
+    words: [sold-out]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "What kind of music are you ___?" }
+      - { speaker: B, line: "Mostly jazz, but I listen to everything." }
+    options:
+      - { text: "into", correct: true }
+      - { text: "onto", why_wrong: "\"Onto\" is about moving to the top of something." }
+      - { text: "about", why_wrong: "\"About\" doesn't work here. We say \"into\" for things we like." }
+      - { text: "upon", why_wrong: "\"Upon\" means \"on\". It doesn't show what you like." }
+      - { text: "over", why_wrong: "\"Over\" doesn't show what you like." }
+    explanation: "In informal English, \"be into\" something means to like it a lot. B likes jazz the most."
+    words: [be-into]
+
+  - key: q3
+    kind: scene
+    scene: A small music club. A band is on stage. Suddenly the singer's microphone stops working. The crowd goes quiet.
+    context:
+      - { speaker: Singer, line: "Sorry, everyone. We're having some technical ___. Give us a minute." }
+    options:
+      - { text: "difficulties", correct: true }
+      - { text: "difference", why_wrong: "\"Difference\" means the way two things are not the same." }
+      - { text: "directions", why_wrong: "\"Directions\" tell you how to get somewhere." }
+      - { text: "decisions", why_wrong: "\"Decisions\" are choices." }
+      - { text: "definitions", why_wrong: "\"Definitions\" explain what words mean." }
+    explanation: "\"Technical difficulties\" means problems with machines or equipment. The microphone doesn't work."
+    words: [technical-difficulties]
+
+  - key: q4
+    kind: scene
+    scene: A packed concert hall. The band finishes the last song and walks off. The crowd shouts and claps for more.
+    context:
+      - { speaker: Fan, line: "Come back! We want an ___!" }
+    options:
+      - { text: "encore", correct: true }
+      - { text: "entry", why_wrong: "An \"entry\" is a way in, or something written in a list." }
+      - { text: "ending", why_wrong: "The crowd wants more, not the end." }
+      - { text: "engine", why_wrong: "An engine is the part of a car that makes it move." }
+      - { text: "enemy", why_wrong: "An enemy is someone who fights against you." }
+    explanation: "An \"encore\" is an extra song at the end of a show, because the crowd asks for more."
+    words: [encore]
+
+  - key: q5
+    kind: grammar
+    prompt: "This is the best concert I've ___ been to."
+    options:
+      - { text: "ever", correct: true }
+      - { text: "never", why_wrong: "\"Never\" would mean you didn't go. With \"the best\", we say \"ever\"." }
+      - { text: "even", why_wrong: "\"Even\" shows surprise. It doesn't fit here." }
+      - { text: "every", why_wrong: "\"Every\" needs a noun after it, like \"every day\"." }
+      - { text: "always", why_wrong: "\"Always\" doesn't go with \"the best... I've\". We say \"ever\"." }
+    explanation: "After \"the best\" + \"I've\", we use \"ever\". It means \"in my whole life\"."
+    grammar_tag: superlative-ever
+    words: [ever]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "The band have played in this city many times, but the tickets was never this cheap." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "tickets was", correct: true }
+      - { text: "have played", why_wrong: "\"Have played\" is correct. In British English, \"the band\" can take \"have\"." }
+      - { text: "this city", why_wrong: "\"In this city\" is correct." }
+      - { text: "many times", why_wrong: "\"Many times\" is correct." }
+      - { text: "this cheap", why_wrong: "\"This cheap\" is correct. It means \"as cheap as now\"." }
+    explanation: "\"Tickets\" means more than one, so we need \"were\": \"the tickets were never this cheap\"."
+    grammar_tag: was-were
+    words: [ticket]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did you like the new album?" }
+      - { speaker: B, line: "Yes! The first song is so catchy. I can't stop singing it." }
+    prompt: "What does \"catchy\" mean here?"
+    options:
+      - { text: "easy to remember", correct: true }
+      - { text: "hard to understand", why_wrong: "B can't stop singing it, so it is not hard." }
+      - { text: "far too long", why_wrong: "B does not talk about how long the song is." }
+      - { text: "full of bad words", why_wrong: "B does not talk about the words in the song." }
+      - { text: "a bit too loud", why_wrong: "B does not talk about how loud it is." }
+    explanation: "A \"catchy\" song is easy to remember and stays in your head. B keeps singing it."
+    words: [catchy]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "I heard you saw the band live. Were they good?" }
+      - { speaker: B, line: "They were amazing. They really ___ the house down." }
+    options:
+      - { text: "brought", correct: true }
+      - { text: "broke", why_wrong: "\"Broke the house down\" is not the phrase. We say \"brought\"." }
+      - { text: "pulled", why_wrong: "\"Pulled down\" a house means destroyed it. It is not about a great show." }
+      - { text: "knocked", why_wrong: "\"Knocked down\" means hit so it falls. It is not the phrase here." }
+      - { text: "turned", why_wrong: "\"Turned down\" means said no to something." }
+    explanation: "\"Bring the house down\" means to make the whole crowd cheer and clap a lot. The show was a big hit."
+    words: [bring-the-house-down]

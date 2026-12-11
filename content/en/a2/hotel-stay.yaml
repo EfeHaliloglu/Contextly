@@ -1,0 +1,118 @@
+slug: a2-hotel-stay
+lang: en
+level: A2
+version: 1
+title: Hotel Stay
+theme: Travel
+description: Bookings, breakfast and a shower with no hot water. What to say from check-in to check-out.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: Receptionist, line: "Good evening. Can I help you?" }
+      - { speaker: Guest, line: "Yes, I ___ a room for two nights. My name is Lee." }
+    options:
+      - { text: "booked", correct: true }
+      - { text: "bought", why_wrong: "We don't buy a hotel room. We \"book\" it, so it is ready for us." }
+      - { text: "booking", why_wrong: "\"I booking\" is not correct. We need \"booked\"." }
+      - { text: "ordered", why_wrong: "We order food. For hotel rooms, we say \"book\"." }
+      - { text: "rented", why_wrong: "We rent a flat or a car for a longer time. For a hotel, we say \"book\"." }
+    explanation: "\"Book\" means to ask for a room or a seat before you go. The guest did this before coming to the hotel."
+    words: [book]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "What time is breakfast?" }
+      - { speaker: B, line: "It's ___ seven to ten, in the room on the left." }
+    options:
+      - { text: "from", correct: true }
+      - { text: "since", why_wrong: "\"Since\" is for something that started in the past and goes on now." }
+      - { text: "until", why_wrong: "\"Until\" tells us the end time only. We say \"from seven to ten\"." }
+      - { text: "after", why_wrong: "\"After\" doesn't go with \"to\". We say \"from seven to ten\"." }
+      - { text: "till", why_wrong: "\"Till\" means \"until\". It doesn't go with \"to\"." }
+    explanation: "We use \"from... to...\" for the start and the end of a time. Breakfast starts at seven and ends at ten."
+    words: [breakfast]
+
+  - key: q3
+    kind: scene
+    scene: A hotel room at night. A woman turns on the shower. Only cold water comes out. She calls the front desk.
+    context:
+      - { speaker: Woman, line: "There's no hot water in my room. Can you send someone to ___ it?" }
+    options:
+      - { text: "fix", correct: true }
+      - { text: "fit", why_wrong: "\"Fit\" means to be the right size, or to put something in a place." }
+      - { text: "fill", why_wrong: "\"Fill\" means to make something full. The water is there, but it is cold." }
+      - { text: "mix", why_wrong: "\"Mix\" means to put two things together." }
+      - { text: "pay", why_wrong: "\"Pay\" is about money. The woman wants someone to repair the problem." }
+    explanation: "\"Fix\" means to make something work again. The woman wants hot water in her room."
+    words: [fix]
+
+  - key: q4
+    kind: scene
+    scene: A hotel at eleven in the morning. A family with big bags stands at the front desk.
+    context:
+      - { speaker: Receptionist, line: "Sorry, your room isn't ready yet. You can ___ at two o'clock." }
+    options:
+      - { text: "check in", correct: true }
+      - { text: "check out", why_wrong: "\"Check out\" means to leave the hotel at the end of your stay." }
+      - { text: "check up", why_wrong: "\"Check up\" means to look at something to see that it is OK." }
+      - { text: "look in", why_wrong: "\"Look in\" means to make a short visit." }
+      - { text: "get off", why_wrong: "We \"get off\" a bus or a train." }
+    explanation: "\"Check in\" means to arrive at a hotel and get your key. The family can do this at two o'clock."
+    words: [check-in]
+
+  - key: q5
+    kind: grammar
+    prompt: "Our room was nice, but it was ___ small for four people."
+    options:
+      - { text: "too", correct: true }
+      - { text: "two", why_wrong: "\"Two\" is the number 2. We need \"too\", which means \"more than is OK\"." }
+      - { text: "much", why_wrong: "\"Much small\" is not correct. We say \"too small\"." }
+      - { text: "more", why_wrong: "\"More small\" is not correct. We say \"smaller\" or \"too small\"." }
+      - { text: "lot", why_wrong: "\"Lot small\" is not English. We say \"too small\"." }
+    explanation: "\"Too\" means more than is OK. The room was small, and four people could not stay in it well."
+    grammar_tag: too-enough
+    words: [too]
+
+  - key: q6
+    kind: grammar
+    prompt: "Your bags look heavy. ___ help you with them."
+    options:
+      - { text: "I'll", correct: true }
+      - { text: "I'm", why_wrong: "\"I'm help\" is not correct. To offer help now, we say \"I'll\"." }
+      - { text: "I've", why_wrong: "\"I've help\" is not correct. \"I've\" needs a past form, like \"helped\"." }
+      - { text: "Let", why_wrong: "\"Let help you\" needs \"me\": \"Let me help you\"." }
+      - { text: "I do", why_wrong: "\"I do help\" is not the way to offer help now." }
+    explanation: "We use \"I'll\" (I will) when we offer to do something now. The speaker sees heavy bags and offers help."
+    grammar_tag: will-offers
+    words: [i-will]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "How was your hotel?" }
+      - { speaker: B, line: "Lovely. The bed was really comfortable. I slept for ten hours." }
+    prompt: "What does \"comfortable\" mean here?"
+    options:
+      - { text: "soft and nice", correct: true }
+      - { text: "hard and cold", why_wrong: "B slept for ten hours, so the bed was not bad." }
+      - { text: "small and dark", why_wrong: "B does not talk about size or light." }
+      - { text: "old and broken", why_wrong: "B slept very well, so the bed was not broken." }
+      - { text: "new and cheap", why_wrong: "B does not talk about money or age." }
+    explanation: "\"Comfortable\" means it feels nice and soft for your body. B slept very well."
+    words: [comfortable]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Is the hotel far from the beach?" }
+      - { speaker: B, line: "No, it's a stone's ___ away." }
+    options:
+      - { text: "throw", correct: true }
+      - { text: "walk", why_wrong: "\"A stone's walk\" is not a phrase. We say \"a stone's throw\"." }
+      - { text: "jump", why_wrong: "\"A stone's jump\" is not a phrase." }
+      - { text: "drop", why_wrong: "\"A stone's drop\" is not a phrase." }
+      - { text: "kick", why_wrong: "\"A stone's kick\" is not a phrase." }
+    explanation: "\"A stone's throw\" means very near. You can walk from the hotel to the beach in a few minutes."
+    words: [a-stones-throw]

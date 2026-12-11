@@ -1,0 +1,147 @@
+slug: c1-faculty-lounge
+lang: en
+level: C1
+version: 1
+title: Faculty Lounge
+theme: Academic life
+description: Theses, citations and theories nobody agrees on. Ten questions from the world of research.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Have you finished your thesis?" }
+      - { speaker: B, line: "Almost. I need to ___ my sources properly." }
+    options:
+      - { text: "cite", correct: true }
+      - { text: "site", why_wrong: "A \"site\" is a place, or a website." }
+      - { text: "sight", why_wrong: "\"Sight\" is the ability to see." }
+      - { text: "seat", why_wrong: "A \"seat\" is a place to sit." }
+      - { text: "cater", why_wrong: "\"Cater\" means to provide food, or to meet needs." }
+    explanation: "\"Cite\" means to name the books or studies you used. In academic work, you must show where ideas came from."
+    words: [cite]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "What did your supervisor say about the draft?" }
+      - { speaker: B, line: "She said my argument is sound, but I need more evidence to ___ it." }
+    options:
+      - { text: "back up", correct: true }
+      - { text: "back off", why_wrong: "\"Back off\" means to move away, or to stop pushing." }
+      - { text: "back down", why_wrong: "\"Back down\" means to give up your position in an argument." }
+      - { text: "back out", why_wrong: "\"Back out\" means to decide not to do something you agreed to do." }
+      - { text: "back into", why_wrong: "\"Back into\" means to drive backwards into something." }
+    explanation: "\"Back up\" an argument means to support it with evidence. The argument is good, but it needs more proof."
+    words: [back-up]
+
+  - key: q3
+    kind: scene
+    scene: A conference room. A young researcher presents her findings. An older professor raises his hand and frowns.
+    context:
+      - { speaker: Professor, line: "Your sample is tiny. How can you ___ from only twelve people?" }
+    options:
+      - { text: "generalise", correct: true }
+      - { text: "generate", why_wrong: "\"Generate\" means to produce or create." }
+      - { text: "germinate", why_wrong: "\"Germinate\" is what a seed does when it starts to grow." }
+      - { text: "gentrify", why_wrong: "\"Gentrify\" means to change a poor area so that richer people move in." }
+      - { text: "glamorise", why_wrong: "\"Glamorise\" means to make something seem more exciting than it is." }
+    explanation: "\"Generalise\" means to say that something is true for most people after looking at a few. Twelve people are too few for that."
+    words: [generalise]
+
+  - key: q4
+    kind: scene
+    scene: A university office late at night. A professor reads an essay and stops. She finds the same text on a website.
+    context:
+      - { speaker: Professor, line: "This paragraph is word for word from an online article. It's ___." }
+    options:
+      - { text: "plagiarism", correct: true }
+      - { text: "pluralism", why_wrong: "\"Pluralism\" is when many groups or ideas live side by side." }
+      - { text: "patriotism", why_wrong: "\"Patriotism\" is love for your country." }
+      - { text: "paganism", why_wrong: "\"Paganism\" is an old kind of religion." }
+      - { text: "pragmatism", why_wrong: "\"Pragmatism\" means a focus on what works in real life." }
+    explanation: "\"Plagiarism\" means copying the work of another person and saying it is yours. The student copied an article."
+    words: [plagiarism]
+
+  - key: q5
+    kind: grammar
+    prompt: "___ you need more time for the essay, please email me."
+    options:
+      - { text: "Should", correct: true }
+      - { text: "Would", why_wrong: "\"Would you need\" is a question, not an \"if\" idea." }
+      - { text: "Could", why_wrong: "\"Could you need\" doesn't work here." }
+      - { text: "Shall", why_wrong: "\"Shall\" is for offers and suggestions." }
+      - { text: "Must", why_wrong: "\"Must you need\" is not correct." }
+    explanation: "\"Should you need\" means \"if you need\". It is a formal way to start an \"if\" idea."
+    grammar_tag: should-inversion
+    words: [should-you]
+
+  - key: q6
+    kind: grammar
+    prompt: "The findings, ___ were published last month, surprised everyone."
+    options:
+      - { text: "which", correct: true }
+      - { text: "that", why_wrong: "We don't use \"that\" for extra facts set apart like this. We need \"which\"." }
+      - { text: "what", why_wrong: "\"What\" can't follow a noun like \"findings\"." }
+      - { text: "whom", why_wrong: "\"Whom\" is for people." }
+      - { text: "whose", why_wrong: "\"Whose\" shows that something belongs to someone." }
+    explanation: "We use \"which\" to add extra facts about a thing. Here it tells us when the findings came out."
+    grammar_tag: relative-which
+    words: [findings]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is the theory widely accepted?" }
+      - { speaker: B, line: "Not really. It's still quite contentious. Experts argue about it all the time." }
+    prompt: "What does \"contentious\" mean here?"
+    options:
+      - { text: "causing disagreement", correct: true }
+      - { text: "widely respected", why_wrong: "Experts argue about it, so it is not accepted by all." }
+      - { text: "rarely discussed", why_wrong: "Experts argue about it all the time, so it is discussed a lot." }
+      - { text: "poorly written", why_wrong: "B talks about arguments, not about writing." }
+      - { text: "simple to test", why_wrong: "B doesn't talk about tests. B talks about arguments." }
+    explanation: "\"Contentious\" means likely to cause disagreement. Experts can't agree on the theory."
+    words: [contentious]
+
+  - key: q8
+    kind: vocab
+    context:
+      - { speaker: A, line: "What did you think of the guest lecture?" }
+      - { speaker: B, line: "Fascinating, but very esoteric. Only a few people in the room understood it." }
+    prompt: "What does \"esoteric\" mean here?"
+    options:
+      - { text: "understood by few", correct: true }
+      - { text: "full of jokes", why_wrong: "B doesn't talk about jokes. B says few people understood it." }
+      - { text: "far too short", why_wrong: "B doesn't talk about length." }
+      - { text: "badly organised", why_wrong: "B says it was fascinating. B talks about how hard it was." }
+      - { text: "rather boring", why_wrong: "B found it fascinating, not boring." }
+    explanation: "\"Esoteric\" means understood by only a small number of people with special knowledge. Most people in the room were lost."
+    words: [esoteric]
+
+  - key: q9
+    kind: idiom
+    context:
+      - { speaker: A, line: "Did the committee accept your proposal?" }
+      - { speaker: B, line: "Not yet. They want me to ___ the i's and cross the t's first." }
+    options:
+      - { text: "dot", correct: true }
+      - { text: "mark", why_wrong: "\"Mark the i's\" is not the phrase." }
+      - { text: "fix", why_wrong: "\"Fix the i's\" is not the phrase." }
+      - { text: "tick", why_wrong: "\"Tick the i's\" is not the phrase." }
+      - { text: "spot", why_wrong: "\"Spot the i's\" is not the phrase." }
+    explanation: "\"Dot the i's and cross the t's\" means to check every small detail carefully. The proposal needs to be perfect."
+    words: [dot-the-is]
+
+  - key: q10
+    kind: idiom
+    context:
+      - { speaker: A, line: "Should I mention the other study in my paper?" }
+      - { speaker: B, line: "Yes, but don't get bogged ___ in details. Keep it short." }
+    options:
+      - { text: "down", correct: true }
+      - { text: "over", why_wrong: "\"Bogged over\" is not the phrase." }
+      - { text: "off", why_wrong: "\"Bogged off\" is not the phrase." }
+      - { text: "into", why_wrong: "\"Bogged into\" is not the phrase." }
+      - { text: "out", why_wrong: "\"Bogged out\" is not a phrase." }
+    explanation: "\"Get bogged down\" means to get stuck on something so you can't move forward. Too many details would slow the paper down."
+    words: [bogged-down]
