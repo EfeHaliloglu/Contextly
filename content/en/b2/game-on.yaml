@@ -1,0 +1,118 @@
+slug: b2-game-on
+lang: en
+level: B2
+version: 1
+title: Game On
+theme: Sport & competition
+description: Finals, comebacks and referees nobody agrees with. The language of winning and losing.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Did you watch the final?" }
+      - { speaker: B, line: "Yes! They were losing 2-0, but they ___ and won 3-2." }
+    options:
+      - { text: "came back", correct: true }
+      - { text: "came out", why_wrong: "\"Come out\" means to appear, or to be made public." }
+      - { text: "came over", why_wrong: "\"Come over\" means to visit someone's home." }
+      - { text: "came across", why_wrong: "\"Come across\" means to find something by chance." }
+      - { text: "came along", why_wrong: "\"Come along\" means to go somewhere with someone." }
+    explanation: "In sport, \"come back\" means to win after you were losing. The team was two goals down and still won."
+    words: [come-back]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "How's your training going?" }
+      - { speaker: B, line: "It's hard, but I'm ___ to finish the marathon this year." }
+    options:
+      - { text: "determined", correct: true }
+      - { text: "determining", why_wrong: "\"Determining\" means deciding or finding out. It does not describe a feeling." }
+      - { text: "designed", why_wrong: "\"Designed\" means planned and made for a purpose." }
+      - { text: "delighted", why_wrong: "\"Delighted\" means very happy. It does not mean you won't give up." }
+      - { text: "destined", why_wrong: "\"Destined\" means sure to happen because of fate, not because of your work." }
+    explanation: "\"Determined\" means you really want to do something and won't stop trying. Training is hard, but B won't give up."
+    words: [determined]
+
+  - key: q3
+    kind: scene
+    scene: A football stadium in heavy rain. The home team's best player falls near the goal. The crowd goes quiet as the referee runs over.
+    context:
+      - { speaker: Commentator, line: "The referee says it was a ___. He thinks the player went down on purpose." }
+    options:
+      - { text: "dive", correct: true }
+      - { text: "dip", why_wrong: "\"A dip\" is a short swim, or a small drop." }
+      - { text: "jump", why_wrong: "A jump means going up into the air." }
+      - { text: "trip", why_wrong: "A trip is when your foot hits something by accident. The referee thinks it was on purpose." }
+      - { text: "dash", why_wrong: "A dash is a short, fast run." }
+    explanation: "In football, a \"dive\" is when a player falls on purpose to win a free kick. The referee doesn't believe the fall."
+    words: [dive, referee]
+
+  - key: q4
+    kind: scene
+    scene: A tennis court. A young player has lost the first set badly. Her coach kneels next to her chair during the break.
+    context:
+      - { speaker: Coach, line: "Forget the first set. Stay focused and take it one point ___ a time." }
+    options:
+      - { text: "at", correct: true }
+      - { text: "in", why_wrong: "We don't say \"one point in a time\". The phrase is \"one at a time\"." }
+      - { text: "by", why_wrong: "\"One by one\" is right, but \"one by a time\" is not." }
+      - { text: "for", why_wrong: "\"For a time\" means for a while. It does not fit here." }
+      - { text: "on", why_wrong: "\"On a time\" is not English." }
+    explanation: "\"One at a time\" means one after the other, not all together. The coach wants her to think only about the next point."
+    words: [one-at-a-time]
+
+  - key: q5
+    kind: grammar
+    prompt: "We lost every game last month. It's time we ___ training harder."
+    options:
+      - { text: "started", correct: true }
+      - { text: "starting", why_wrong: "After \"It's time we\", we need the past form: \"started\"." }
+      - { text: "starts", why_wrong: "\"Starts\" is for he, she and it, not \"we\"." }
+      - { text: "to start", why_wrong: "\"It's time to start\" is right, but after \"It's time we\", we say \"started\"." }
+      - { text: "did start", why_wrong: "We don't use \"did\" here. After \"It's time we\", we say \"started\"." }
+    explanation: "\"It's time we\" + the past form means we should do it now, and maybe it is already late. The team needs to train harder."
+    grammar_tag: its-time-past
+    words: [its-time]
+
+  - key: q6
+    kind: grammar
+    prompt: "You won't make the team ___ you train every day."
+    options:
+      - { text: "unless", correct: true }
+      - { text: "until", why_wrong: "\"Until\" means up to a time. We need \"unless\", which means \"if not\"." }
+      - { text: "except", why_wrong: "\"Except\" means \"but not\". It can't mean \"if not\" here." }
+      - { text: "without", why_wrong: "\"Without\" needs a noun or an \"-ing\" form after it: \"without training\"." }
+      - { text: "whether", why_wrong: "\"Whether\" is for two choices, like \"whether or not\"." }
+    explanation: "\"Unless\" means \"if not\". You won't make the team if you don't train every day."
+    grammar_tag: unless
+    words: [unless]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did the new player do well?" }
+      - { speaker: B, line: "She was outstanding. She scored twice and set up the third goal." }
+    prompt: "What does \"outstanding\" mean here?"
+    options:
+      - { text: "extremely good", correct: true }
+      - { text: "still waiting", why_wrong: "\"Outstanding\" can mean \"not done yet\", like a bill. Here B talks about how well she played." }
+      - { text: "very nervous", why_wrong: "B talks about goals, not feelings. She played very well." }
+      - { text: "rather tired", why_wrong: "B doesn't say she was tired. B praises her game." }
+      - { text: "a bit lucky", why_wrong: "Two goals and a third set up is not luck. B says she played very well." }
+    explanation: "\"Outstanding\" means extremely good, much better than others. She scored two goals and helped with the third."
+    words: [outstanding]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Who do you think will win the league?" }
+      - { speaker: B, line: "No idea. With one game left, it's neck and ___." }
+    options:
+      - { text: "neck", correct: true }
+      - { text: "head", why_wrong: "\"Neck and head\" is not the phrase. We say \"neck and neck\"." }
+      - { text: "back", why_wrong: "\"Neck and back\" is about your body, not about a close race." }
+      - { text: "chin", why_wrong: "\"Neck and chin\" is not a phrase in English." }
+      - { text: "arm", why_wrong: "\"Neck and arm\" is not a phrase. The same word comes twice: \"neck and neck\"." }
+    explanation: "\"Neck and neck\" means two people or teams are exactly level in a race. Either team could still win."
+    words: [neck-and-neck]

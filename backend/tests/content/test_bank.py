@@ -7,7 +7,7 @@ from app.core.paths import CONTENT_DIR
 from app.models.enums import Level
 from app.services import placement
 
-TESTS_PER_LEVEL = 4
+TESTS_PER_LEVEL = 6
 QUESTIONS_PER_TEST = 8
 MIX = {"scene": 2, "daily": 2, "grammar": 2, "vocab": 1, "idiom": 1}
 
@@ -17,7 +17,7 @@ def test_the_bank_is_clean() -> None:
     assert [str(i) for i in result.issues] == []
 
 
-def test_every_level_has_four_tests_of_eight_questions() -> None:
+def test_every_level_has_six_tests_of_eight_questions() -> None:
     bank = check_bank(CONTENT_DIR).bank
     per_level = Counter(t.level for t in bank.tests.values())
     assert per_level == dict.fromkeys(Level, TESTS_PER_LEVEL)

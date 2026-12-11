@@ -1,0 +1,118 @@
+slug: a2-sports-club
+lang: en
+level: A2
+version: 1
+title: Sports Club
+theme: Sport
+description: Matches, races and a very heavy gym. How to talk about the sports you play and watch.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Do you want to play tennis on Saturday?" }
+      - { speaker: B, line: "Sorry, I can't. I'm ___ football with my brother." }
+    options:
+      - { text: "playing", correct: true }
+      - { text: "doing", why_wrong: "We \"do\" sports like yoga, but we \"play\" games with a ball." }
+      - { text: "going", why_wrong: "\"Going football\" is not correct. We say \"playing football\"." }
+      - { text: "making", why_wrong: "We don't \"make\" football. We \"play\" it." }
+      - { text: "winning", why_wrong: "\"Winning\" means doing better than the other team. B can't know that before Saturday." }
+    explanation: "We \"play\" games with a ball, like football and tennis. B already has plans for Saturday."
+    words: [play]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Did your team win last night?" }
+      - { speaker: B, line: "No, we ___ 3-1. It was a bad game." }
+    options:
+      - { text: "lost", correct: true }
+      - { text: "losed", why_wrong: "\"Losed\" is not a word. The past of \"lose\" is \"lost\"." }
+      - { text: "missed", why_wrong: "We miss a ball or a bus. For a game, we say \"lost\"." }
+      - { text: "loose", why_wrong: "\"Loose\" means not tight, like loose clothes." }
+      - { text: "beat", why_wrong: "\"Beat\" needs a team after it: \"we beat them\". And B did not win." }
+    explanation: "\"Lost\" is the past of \"lose\". It means the other team won the game."
+    words: [lose]
+
+  - key: q3
+    kind: scene
+    scene: A gym. A man is lifting very heavy weights. His face is red. A trainer walks over.
+    context:
+      - { speaker: Trainer, line: "That's too heavy for you. Stop, or you might ___ yourself." }
+    options:
+      - { text: "hurt", correct: true }
+      - { text: "pain", why_wrong: "We don't say \"pain yourself\". We say \"hurt yourself\"." }
+      - { text: "break", why_wrong: "We break a leg or an arm, not \"yourself\"." }
+      - { text: "lose", why_wrong: "\"Lose yourself\" means to forget the world around you." }
+      - { text: "fall", why_wrong: "We say \"fall over\", not \"fall yourself\"." }
+    explanation: "\"Hurt yourself\" means to give your body pain. It is too heavy for the man, so he could hurt his back."
+    words: [hurt]
+
+  - key: q4
+    kind: scene
+    scene: A park early in the morning. Two friends are running. One stops and breathes very hard.
+    context:
+      - { speaker: Runner, line: "Wait! I can't run any more. I'm out of ___." }
+    options:
+      - { text: "breath", correct: true }
+      - { text: "breathe", why_wrong: "\"Breathe\" is the verb. After \"out of\", we need the noun \"breath\"." }
+      - { text: "power", why_wrong: "\"Out of power\" is used for machines, not people." }
+      - { text: "money", why_wrong: "\"Out of money\" means you have no money left." }
+      - { text: "order", why_wrong: "\"Out of order\" means a machine does not work." }
+    explanation: "\"Out of breath\" means you can't breathe well after running. The runner needs to stop for a moment."
+    words: [out-of-breath]
+
+  - key: q5
+    kind: grammar
+    prompt: "Tom is the ___ runner in our club."
+    options:
+      - { text: "fastest", correct: true }
+      - { text: "faster", why_wrong: "\"Faster\" is for two people. With \"the\" and a group, we say \"fastest\"." }
+      - { text: "most fast", why_wrong: "We don't say \"most fast\". Short words take \"-est\": \"fastest\"." }
+      - { text: "more fast", why_wrong: "We don't say \"more fast\". We say \"faster\" or \"fastest\"." }
+      - { text: "quickly", why_wrong: "\"Quickly\" tells us how you do something. Before \"runner\", we need \"fastest\"." }
+    explanation: "We use \"the\" + \"-est\" to say who is number one in a group. Nobody in the club runs as fast as Tom."
+    grammar_tag: superlatives
+    words: [fast]
+
+  - key: q6
+    kind: grammar
+    prompt: "I ___ swim when I was five, but I couldn't ride a bike."
+    options:
+      - { text: "could", correct: true }
+      - { text: "would", why_wrong: "\"Would\" talks about a wish or a plan. It does not say what you were able to do." }
+      - { text: "should", why_wrong: "\"Should\" gives advice. It does not say what you were able to do." }
+      - { text: "might", why_wrong: "\"Might\" means maybe. The speaker is sure." }
+      - { text: "must", why_wrong: "\"Must\" means it is necessary. It does not fit the past here." }
+    explanation: "\"Could\" is the past of \"can\". The speaker was able to swim at the age of five."
+    grammar_tag: could-past
+    words: [swim]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Do you want to go running?" }
+      - { speaker: B, line: "Not today. I'm still sore after yesterday's game. My legs hurt." }
+    prompt: "What does \"sore\" mean here?"
+    options:
+      - { text: "in pain", correct: true }
+      - { text: "very fit", why_wrong: "\"Fit\" means healthy and strong. B says the legs hurt." }
+      - { text: "very happy", why_wrong: "B is not happy. B says the legs hurt." }
+      - { text: "too slow", why_wrong: "B does not talk about speed. B talks about pain." }
+      - { text: "very cold", why_wrong: "B does not talk about the weather. B says the legs hurt." }
+    explanation: "\"Sore\" means a part of your body hurts. B played a game yesterday, and now the legs are in pain."
+    words: [sore]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "I'm going to run my first race tomorrow." }
+      - { speaker: B, line: "Good ___! I'm sure you'll do well." }
+    options:
+      - { text: "luck", correct: true }
+      - { text: "lucky", why_wrong: "\"Lucky\" tells us about a person. We say \"Good luck\" to wish someone well." }
+      - { text: "chance", why_wrong: "\"Good chance\" means it will probably happen. It is not a wish." }
+      - { text: "work", why_wrong: "\"Good work\" is for after a job is done. The race is tomorrow." }
+      - { text: "life", why_wrong: "\"Good life\" means a happy life. It is not a wish for a race." }
+    explanation: "We say \"Good luck\" before something hard, like a test or a race. It means \"I hope it goes well\"."
+    words: [good-luck]

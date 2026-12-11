@@ -1,0 +1,120 @@
+slug: b2-green-planet
+lang: en
+level: B2
+version: 1
+title: Green Planet
+theme: Environment
+description: Plastic, forests and wind farms. How people argue about the future of the planet.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Why do you take the train to work now?" }
+      - { speaker: B, line: "I'm trying to ___ my carbon footprint." }
+    options:
+      - { text: "reduce", correct: true }
+      - { text: "reject", why_wrong: "\"Reject\" means to say no to something." }
+      - { text: "remove", why_wrong: "\"Remove\" means to take all of it away. The train makes it smaller, not zero." }
+      - { text: "refuse", why_wrong: "\"Refuse\" means to say you will not do something." }
+      - { text: "replace", why_wrong: "\"Replace\" means to put something new in place of the old one." }
+    explanation: "\"Reduce\" means to make something smaller. Your \"carbon footprint\" is how much bad gas your life adds to the air."
+    words: [reduce, carbon-footprint]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Do you need a bag?" }
+      - { speaker: B, line: "No, thanks. I always bring my own. I'm trying to ___ plastic." }
+    options:
+      - { text: "cut down on", correct: true }
+      - { text: "put up with", why_wrong: "\"Put up with\" means to accept something bad without complaining." }
+      - { text: "run out of", why_wrong: "\"Run out of\" means to have none left." }
+      - { text: "look down on", why_wrong: "\"Look down on\" means to think you are better than someone." }
+      - { text: "get away with", why_wrong: "\"Get away with\" means to do something wrong and not be caught." }
+    explanation: "\"Cut down on\" means to use less of something. B brings a bag to use less plastic."
+    words: [cut-down-on]
+
+  - key: q3
+    kind: scene
+    scene: A beach covered in rubbish. Volunteers in yellow gloves are filling bags. A local reporter talks to one of them.
+    context:
+      - { speaker: Volunteer, line: "We do this every month. If we don't, all this plastic ___ up in the sea." }
+    options:
+      - { text: "ends", correct: true }
+      - { text: "goes", why_wrong: "\"Goes up\" means rises. It does not mean that something finally arrives somewhere." }
+      - { text: "turns", why_wrong: "\"Turns up\" means arrives or appears without a plan." }
+      - { text: "makes", why_wrong: "\"Makes up\" means tells a story that isn't true, or becomes friends again." }
+      - { text: "takes", why_wrong: "\"Takes up\" means starts a hobby, or fills space." }
+    explanation: "\"End up\" means to finally be in a place you didn't plan. Without the clean-up, the plastic gets into the sea."
+    words: [end-up]
+
+  - key: q4
+    kind: scene
+    scene: A town meeting. People are angry about a new airport. A young woman stands up to speak.
+    context:
+      - { speaker: Woman, line: "This project will ___ the forest where hundreds of birds live." }
+    options:
+      - { text: "destroy", correct: true }
+      - { text: "destruct", why_wrong: "\"Destruct\" is very rare. The normal verb is \"destroy\"." }
+      - { text: "defeat", why_wrong: "\"Defeat\" means to win against someone in a fight or a game." }
+      - { text: "deprive", why_wrong: "\"Deprive\" needs \"of\": \"deprive the birds of a home\"." }
+      - { text: "discard", why_wrong: "\"Discard\" means to throw away something you don't need." }
+    explanation: "\"Destroy\" means to damage something so badly that it is gone. The airport would end the forest and the birds' home."
+    words: [destroy]
+
+  - key: q5
+    kind: grammar
+    prompt: "A new wind farm ___ near the coast right now."
+    options:
+      - { text: "is being built", correct: true }
+      - { text: "is building", why_wrong: "\"The wind farm is building\" means it does the work itself. We need \"is being built\"." }
+      - { text: "is been built", why_wrong: "\"Been\" goes after \"has\" or \"have\", not after \"is\"." }
+      - { text: "being built", why_wrong: "We need \"is\" before \"being built\"." }
+      - { text: "was being built", why_wrong: "\"Was\" is for the past, but \"right now\" talks about the present." }
+    explanation: "\"Is being built\" means the work is happening now and someone else does it. We care about the wind farm, not the builders."
+    grammar_tag: passive-present-continuous
+    words: [wind-farm]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "The city should spend more money on clean energy, isn't it?" }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "isn't it", correct: true }
+      - { text: "The city", why_wrong: "\"The city\" is correct. It tells us who should spend." }
+      - { text: "should spend", why_wrong: "\"Should spend\" is correct. \"Should\" gives advice or an opinion." }
+      - { text: "more money", why_wrong: "\"More money\" is correct." }
+      - { text: "clean energy", why_wrong: "\"Clean energy\" is correct. It means power from the sun or the wind." }
+    explanation: "The short question at the end must match the start. \"The city should...\" needs \"shouldn't it?\", not \"isn't it?\"."
+    grammar_tag: question-tags
+    words: [clean-energy]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Do you think the new recycling plan will work?" }
+      - { speaker: B, line: "Honestly, I'm sceptical. They've promised the same thing three times before." }
+    prompt: "What does \"sceptical\" mean here?"
+    options:
+      - { text: "full of doubt", correct: true }
+      - { text: "very excited", why_wrong: "B is not excited. B doesn't believe the plan will work." }
+      - { text: "badly informed", why_wrong: "B knows the history of the plan, so B is well informed." }
+      - { text: "deeply bored", why_wrong: "\"Sceptical\" is about belief, not about being bored." }
+      - { text: "rather angry", why_wrong: "B may be unhappy, but \"sceptical\" means not believing." }
+    explanation: "\"Sceptical\" means you have doubts and don't easily believe something. The plan failed before, so B doesn't trust it."
+    words: [sceptical]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "I recycle all my bottles. That should help the planet." }
+      - { speaker: B, line: "It helps, but it's only a drop in the ___. Big companies make most of the waste." }
+    options:
+      - { text: "ocean", correct: true }
+      - { text: "river", why_wrong: "We don't say \"a drop in the river\". The phrase is \"a drop in the ocean\"." }
+      - { text: "glass", why_wrong: "\"A drop in the glass\" is not a phrase." }
+      - { text: "lake", why_wrong: "\"A drop in the lake\" is not used. We say \"a drop in the ocean\"." }
+      - { text: "rain", why_wrong: "\"A drop in the rain\" is not a phrase." }
+    explanation: "\"A drop in the ocean\" means a very small amount that changes very little. Bottles help, but only a little."
+    words: [drop-in-the-ocean]

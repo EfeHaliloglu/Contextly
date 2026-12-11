@@ -1,0 +1,118 @@
+slug: a1-around-town
+lang: en
+level: A1
+version: 1
+title: Around Town
+theme: Places in town
+description: Banks, parks, bus stops and museums. Simple words to find your way in a new town.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Excuse me, where is the bank?" }
+      - { speaker: B, line: "It's ___ the post office. Look, there it is." }
+    options:
+      - { text: "next to", correct: true }
+      - { text: "next of", why_wrong: "We say \"next to\", not \"next of\"." }
+      - { text: "near of", why_wrong: "We say \"near\" with no \"of\" after it: \"near the post office\"." }
+      - { text: "in front", why_wrong: "\"In front\" needs \"of\" after it: \"in front of the post office\"." }
+      - { text: "between", why_wrong: "\"Between\" needs two places: \"between the bank and the shop\"." }
+    explanation: "\"Next to\" means very close, at the side of something. The bank is at the side of the post office."
+    words: [next-to, bank]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "How do I get to the station?" }
+      - { speaker: B, line: "Go ___ this road and turn right at the lights." }
+    options:
+      - { text: "along", correct: true }
+      - { text: "over", why_wrong: "\"Over\" means above something, like a bridge over a river." }
+      - { text: "under", why_wrong: "\"Under\" means below something. You walk on the road, not under it." }
+      - { text: "into", why_wrong: "\"Into\" means going inside a place, like a room." }
+      - { text: "onto", why_wrong: "\"Onto\" means moving to the top of something, like a table." }
+    explanation: "\"Go along\" a road means to walk on it, from one end to the other. Then you turn right."
+    words: [along]
+
+  - key: q3
+    kind: scene
+    scene: A busy street in the city. A tourist with a big map stops a young woman.
+    context:
+      - { speaker: Tourist, line: "Sorry, ___ a supermarket near here?" }
+    options:
+      - { text: "is there", correct: true }
+      - { text: "are there", why_wrong: "We use \"are there\" for two or more things. \"A supermarket\" is one." }
+      - { text: "there is", why_wrong: "In a question, \"is\" comes first: \"Is there...?\"" }
+      - { text: "has there", why_wrong: "\"Has there\" is not used here. We ask \"Is there...?\"" }
+      - { text: "have you", why_wrong: "The woman does not have a shop. We ask \"Is there...?\" to find a place." }
+    explanation: "We use \"Is there...?\" to ask if one thing is in a place. The tourist wants to find a shop near here."
+    words: [supermarket]
+
+  - key: q4
+    kind: scene
+    scene: A bus stop in the rain. An old man looks at his watch. A woman is waiting too.
+    context:
+      - { speaker: Man, line: "Excuse me, what time does the next bus ___?" }
+    options:
+      - { text: "come", correct: true }
+      - { text: "comes", why_wrong: "After \"does\", the verb has no \"s\". We say \"does it come\"." }
+      - { text: "came", why_wrong: "\"Came\" is for the past. The man asks about the next bus." }
+      - { text: "coming", why_wrong: "We need \"come\" after \"does\". \"Coming\" is not right here." }
+      - { text: "comed", why_wrong: "\"Comed\" is not a word. The past of \"come\" is \"came\"." }
+    explanation: "After \"does\", the verb has no \"s\". The man wants to know when the bus will be here."
+    words: [bus-stop, late]
+
+  - key: q5
+    kind: grammar
+    prompt: "My flat is ___ the second floor."
+    options:
+      - { text: "on", correct: true }
+      - { text: "in", why_wrong: "We use \"in\" for a room or a building, not for a floor." }
+      - { text: "at", why_wrong: "\"At\" is for a point, like \"at the door\". For floors, we say \"on\"." }
+      - { text: "to", why_wrong: "\"To\" shows where you are going. The flat does not move." }
+      - { text: "by", why_wrong: "\"By\" means next to. The flat is not next to the floor." }
+    explanation: "We use \"on\" with floors: \"on the first floor\", \"on the second floor\". It tells you how high the flat is."
+    grammar_tag: prepositions-floor
+    words: [floor]
+
+  - key: q6
+    kind: grammar
+    prompt: "Look! The children ___ in the park."
+    options:
+      - { text: "are playing", correct: true }
+      - { text: "is playing", why_wrong: "\"Is\" is for one person. \"The children\" are many, so we say \"are\"." }
+      - { text: "are play", why_wrong: "After \"are\", we need the \"-ing\" form: \"are playing\"." }
+      - { text: "were playing", why_wrong: "\"Were\" is for the past. \"Look!\" tells us it is happening now." }
+      - { text: "do playing", why_wrong: "We don't use \"do\" here. We say \"are playing\"." }
+    explanation: "We use \"are\" + \"-ing\" for things that are happening now. \"Look!\" shows that the children are playing at this moment."
+    grammar_tag: present-continuous
+    words: [park]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is the museum far from here?" }
+      - { speaker: B, line: "No, it's very close. It's a five-minute walk." }
+    prompt: "What does \"close\" mean here?"
+    options:
+      - { text: "near", correct: true }
+      - { text: "shut", why_wrong: "\"Close\" can mean \"shut\", like a door. But here B talks about how far the museum is." }
+      - { text: "far", why_wrong: "B says \"No\" to \"far\". So the museum is not far." }
+      - { text: "big", why_wrong: "B talks about how far the museum is, not how big it is." }
+      - { text: "busy", why_wrong: "B does not talk about people. B says the walk is short." }
+    explanation: "Here \"close\" means near, not far away. You can walk there in five minutes."
+    words: [close]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Thank you for your help." }
+      - { speaker: B, line: "You're ___. Have a nice day." }
+    options:
+      - { text: "welcome", correct: true }
+      - { text: "welcomed", why_wrong: "\"Welcomed\" is a different form. We say \"You're welcome\"." }
+      - { text: "thankful", why_wrong: "\"Thankful\" means you feel thanks. A is the one who says thank you." }
+      - { text: "pleased", why_wrong: "\"I'm pleased\" means happy. It is not the answer to \"thank you\"." }
+      - { text: "helpful", why_wrong: "\"You're helpful\" talks about A. It is not an answer to \"thank you\"." }
+    explanation: "\"You're welcome\" is a nice answer when someone says \"thank you\". It means \"I was happy to help\"."
+    words: [youre-welcome]

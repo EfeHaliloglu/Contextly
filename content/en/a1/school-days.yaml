@@ -1,0 +1,118 @@
+slug: a1-school-days
+lang: en
+level: A1
+version: 1
+title: School Days
+theme: School
+description: Lessons, teachers and late buses. The words you hear every day in class.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "What's your favourite subject?" }
+      - { speaker: B, line: "I ___ maths. It's fun." }
+    options:
+      - { text: "love", correct: true }
+      - { text: "loves", why_wrong: "\"Loves\" is for he, she or it. With \"I\", we say \"love\"." }
+      - { text: "lovely", why_wrong: "\"Lovely\" means very nice. It tells us about a thing. It is not something you do." }
+      - { text: "hate", why_wrong: "\"Hate\" means you don't like it at all. But B says it is fun." }
+      - { text: "miss", why_wrong: "\"I miss maths\" means you are sad because it is not there. B has these lessons now." }
+    explanation: "\"I love maths\" means I like it very much. B says it is fun, so B likes it."
+    words: [favourite]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Can I borrow your pen?" }
+      - { speaker: B, line: "Sure. ___ you are." }
+    options:
+      - { text: "Here", correct: true }
+      - { text: "There", why_wrong: "We say \"There you are\" when we find someone. To give something, we say \"Here you are\"." }
+      - { text: "This", why_wrong: "\"This you are\" is not English." }
+      - { text: "Take", why_wrong: "\"Take you are\" is not correct. You can say \"Take it\"." }
+      - { text: "Where", why_wrong: "\"Where\" asks a question. B is giving the pen." }
+    explanation: "We say \"Here you are\" when we give something to someone. B gives the pen to A."
+    words: [here-you-are]
+
+  - key: q3
+    kind: scene
+    scene: A classroom at nine o'clock. The teacher stands at the board. A boy runs in. His face is very red.
+    context:
+      - { speaker: Boy, line: "Sorry I'm late. I ___ my bus." }
+    options:
+      - { text: "missed", correct: true }
+      - { text: "lost", why_wrong: "We lose things like keys. When a bus goes without you, you \"miss\" it." }
+      - { text: "left", why_wrong: "\"Left\" means you went away from it. The boy was not on the bus." }
+      - { text: "passed", why_wrong: "\"Passed\" means you went by it. It does not mean you were late for it." }
+      - { text: "forgot", why_wrong: "\"Forgot\" means not remembered. We don't say \"forgot my bus\"." }
+    explanation: "\"Miss the bus\" means you are too late and the bus goes without you. So the boy is late for class."
+    words: [miss, late]
+
+  - key: q4
+    kind: scene
+    scene: An English lesson. The teacher writes a long new word on the board. Many students look at each other.
+    context:
+      - { speaker: Student, line: "Sorry, can you ___ that, please? I don't understand." }
+    options:
+      - { text: "repeat", correct: true }
+      - { text: "return", why_wrong: "\"Return\" means to come or go back to a place." }
+      - { text: "replay", why_wrong: "\"Replay\" is for a game or a video, not for words a teacher says." }
+      - { text: "remind", why_wrong: "\"Remind\" means to help someone remember something." }
+      - { text: "answer", why_wrong: "We answer a question. The student wants to hear the word again." }
+    explanation: "\"Repeat\" means to say something again. The student did not understand, so they want to hear it one more time."
+    words: [repeat]
+
+  - key: q5
+    kind: grammar
+    prompt: "I ___ at school yesterday. I was ill."
+    options:
+      - { text: "wasn't", correct: true }
+      - { text: "weren't", why_wrong: "\"Weren't\" is for you, we and they. With \"I\", we say \"wasn't\"." }
+      - { text: "isn't", why_wrong: "\"Isn't\" is for now. \"Yesterday\" tells us it is the past." }
+      - { text: "didn't", why_wrong: "We don't use \"didn't\" with \"be\". We say \"I wasn't\"." }
+      - { text: "am not", why_wrong: "\"Am not\" is for now. \"Yesterday\" tells us it is the past." }
+    explanation: "\"Wasn't\" (was not) is the past of \"am not\" and \"isn't\". We use it with I, he, she and it."
+    grammar_tag: was-were
+    words: [ill]
+
+  - key: q6
+    kind: grammar
+    prompt: "This is my teacher. ___ name is Mrs Kay."
+    options:
+      - { text: "Her", correct: true }
+      - { text: "She", why_wrong: "\"She\" is the person. Before a thing she has, we use \"her\"." }
+      - { text: "His", why_wrong: "\"His\" is for a man or a boy. \"Mrs\" tells us the teacher is a woman." }
+      - { text: "Hers", why_wrong: "\"Hers\" goes alone, with no word after it. Before \"name\", we say \"her\"." }
+      - { text: "Its", why_wrong: "\"Its\" is for things and animals, not for people." }
+    explanation: "We use \"her\" before a thing that a woman or a girl has. \"Mrs Kay\" is a woman, so we say \"her name\"."
+    grammar_tag: possessive-her-his
+    words: [teacher]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "How was the test?" }
+      - { speaker: B, line: "Easy. I knew all the answers." }
+    prompt: "What does \"easy\" mean here?"
+    options:
+      - { text: "not hard", correct: true }
+      - { text: "very long", why_wrong: "B does not talk about time. B says the test was not hard." }
+      - { text: "very late", why_wrong: "B does not talk about the time of the test." }
+      - { text: "not fair", why_wrong: "B is happy with the test. B knew all the answers." }
+      - { text: "too hard", why_wrong: "\"Too hard\" is the opposite. B knew all the answers." }
+    explanation: "\"Easy\" means not hard. B knew all the answers, so the test was easy for B."
+    words: [easy]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: Teacher, line: "Who knows the answer?" }
+      - { speaker: Teacher, line: "Please ___ your hand. Don't shout." }
+    options:
+      - { text: "put up", correct: true }
+      - { text: "put on", why_wrong: "\"Put on\" is for clothes, like a coat." }
+      - { text: "take up", why_wrong: "\"Take up\" means to start doing a new sport." }
+      - { text: "pick up", why_wrong: "\"Pick up\" means to take something from the floor." }
+      - { text: "give up", why_wrong: "\"Give up\" means to stop trying." }
+    explanation: "\"Put up your hand\" means to move your hand up in the air. In class, we do this when we want to speak."
+    words: [put-up-your-hand]

@@ -1,0 +1,120 @@
+slug: c1-courtroom
+lang: en
+level: C1
+version: 1
+title: Courtroom
+theme: Law & justice
+description: Witnesses, loopholes and juries that take their time. Original scenes from inside the court.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Do you think he did it?" }
+      - { speaker: B, line: "Maybe, but the evidence is weak. You can't ___ someone without proof." }
+    options:
+      - { text: "convict", correct: true }
+      - { text: "convince", why_wrong: "\"Convince\" means to make someone believe something." }
+      - { text: "confront", why_wrong: "\"Confront\" means to face someone about a problem. You don't need proof for that." }
+      - { text: "consult", why_wrong: "\"Consult\" means to ask someone for advice." }
+      - { text: "conceal", why_wrong: "\"Conceal\" means to hide something." }
+    explanation: "\"Convict\" means a court officially says someone is guilty of a crime. Without proof, a court can't do that."
+    words: [convict]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Why did they let her go?" }
+      - { speaker: B, line: "Her lawyer found a ___ in the contract. Legally, she'd done nothing wrong." }
+    options:
+      - { text: "loophole", correct: true }
+      - { text: "keyhole", why_wrong: "A \"keyhole\" is the hole in a door for a key." }
+      - { text: "pothole", why_wrong: "A \"pothole\" is a hole in the surface of a road." }
+      - { text: "manhole", why_wrong: "A \"manhole\" is a hole in the street with a metal cover, for workers." }
+      - { text: "foothold", why_wrong: "A \"foothold\" is a safe place for your foot, or a first strong position." }
+    explanation: "A \"loophole\" is a small gap in a law or a contract that lets people avoid a rule. She used it, and it was legal."
+    words: [loophole, contract]
+
+  - key: q3
+    kind: scene
+    scene: A packed courtroom. The defence lawyer slowly turns to the witness, who has been nervous all morning.
+    context:
+      - { speaker: Lawyer, line: "So you're telling the court you saw everything clearly, ___ it was pitch dark?" }
+    options:
+      - { text: "even though", correct: true }
+      - { text: "as though", why_wrong: "\"As though\" means \"as if\". It compares; it does not show a contrast." }
+      - { text: "in spite", why_wrong: "\"In spite\" needs \"of\" after it: \"in spite of the dark\"." }
+      - { text: "now that", why_wrong: "\"Now that\" gives a reason, not a contrast." }
+      - { text: "given that", why_wrong: "\"Given that\" gives a reason. The lawyer is pointing to a contrast." }
+    explanation: "\"Even though\" joins two facts that seem not to fit together. The lawyer suggests that nobody can see well in total darkness."
+    words: [even-though, pitch-dark]
+
+  - key: q4
+    kind: scene
+    scene: Outside a courthouse. Cameras flash. A famous businessman pushes past reporters, his lawyer at his side.
+    context:
+      - { speaker: Lawyer, line: "My client has no further ___. Please let us through." }
+    options:
+      - { text: "comment", correct: true }
+      - { text: "commitment", why_wrong: "\"Commitment\" means a promise or a duty." }
+      - { text: "commerce", why_wrong: "\"Commerce\" means buying and selling." }
+      - { text: "command", why_wrong: "A \"command\" is an order, like in the army." }
+      - { text: "community", why_wrong: "A \"community\" is the people who live in one place." }
+    explanation: "\"No comment\" means \"I won't answer your question\". Lawyers often say it to keep their clients safe."
+    words: [no-comment]
+
+  - key: q5
+    kind: grammar
+    prompt: "Under no circumstances ___ to leave the country before the trial."
+    options:
+      - { text: "is he allowed", correct: true }
+      - { text: "he is allowed", why_wrong: "After \"Under no circumstances\" at the start, the order changes: \"is he\"." }
+      - { text: "he allowed", why_wrong: "This needs \"is\". And after a negative start, we say \"is he allowed\"." }
+      - { text: "does he allow", why_wrong: "\"Does he allow\" means he gives permission. Here someone else gives it to him." }
+      - { text: "allowed he is", why_wrong: "This order is not possible in English." }
+    explanation: "When a sentence starts with a strong negative like \"Under no circumstances\", \"is\" comes before \"he\". It means he is never allowed."
+    grammar_tag: inversion-negative
+    words: [under-no-circumstances]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "Having heard every witness, the jury reached its verdict remarkable quickly." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "remarkable", correct: true }
+      - { text: "Having heard", why_wrong: "\"Having heard\" is correct. It means \"after they heard\"." }
+      - { text: "every witness", why_wrong: "\"Every witness\" is correct. \"Every\" goes with one person." }
+      - { text: "jury reached", why_wrong: "\"The jury reached\" is correct. A jury \"reaches\" a verdict." }
+      - { text: "its verdict", why_wrong: "\"Its verdict\" is correct. The jury is one group, so \"its\" works." }
+    explanation: "Before \"quickly\", we need \"remarkably\", not \"remarkable\". The \"-ly\" form tells us more about how something happened."
+    grammar_tag: adjective-adverb
+    words: [verdict, jury]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did the judge believe him?" }
+      - { speaker: B, line: "Not at all. She said his story was implausible and full of holes." }
+    prompt: "What does \"implausible\" mean here?"
+    options:
+      - { text: "hard to believe", correct: true }
+      - { text: "very well told", why_wrong: "The judge didn't believe him, so she wasn't praising the story." }
+      - { text: "hard to hear", why_wrong: "\"Implausible\" is not about sound." }
+      - { text: "too personal", why_wrong: "\"Implausible\" is about truth, not about private details." }
+      - { text: "badly written", why_wrong: "It was a spoken story. \"Implausible\" means it doesn't seem true." }
+    explanation: "\"Implausible\" means very unlikely to be true. The judge thought his story didn't make sense."
+    words: [implausible]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Will the new law actually reduce crime?" }
+      - { speaker: B, line: "The jury's still ___ on that. We need a few more years of data." }
+    options:
+      - { text: "out", correct: true }
+      - { text: "off", why_wrong: "\"The jury is off\" is not a phrase." }
+      - { text: "away", why_wrong: "This is not the phrase. We say \"the jury is still out\"." }
+      - { text: "down", why_wrong: "\"The jury is down\" is not used in English." }
+      - { text: "over", why_wrong: "\"Over\" would mean it has finished. The phrase is \"still out\"." }
+    explanation: "\"The jury is still out\" means people have not decided yet. Nobody knows yet if the law works."
+    words: [the-jury-is-still-out]

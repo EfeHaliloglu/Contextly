@@ -1,0 +1,118 @@
+slug: c1-gallery-night
+lang: en
+level: C1
+version: 1
+title: Gallery Night
+theme: Art & culture
+description: White canvases, fake paintings and critics with sharp tongues. How people really talk about art.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "What did you think of the exhibition?" }
+      - { speaker: B, line: "Honestly, it left me ___. I didn't feel anything." }
+    options:
+      - { text: "cold", correct: true }
+      - { text: "cool", why_wrong: "\"Cool\" can mean calm, but the phrase is \"left me cold\"." }
+      - { text: "flat", why_wrong: "\"Left me flat\" means someone went away and left you alone." }
+      - { text: "warm", why_wrong: "\"Warm\" would mean a good feeling. B felt nothing." }
+      - { text: "frozen", why_wrong: "\"Frozen\" means unable to move, for example from fear. The phrase is \"left me cold\"." }
+    explanation: "If art \"leaves you cold\", it doesn't move you or create any feeling. B didn't enjoy the show."
+    words: [leave-cold]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "How do they know it isn't fake?" }
+      - { speaker: B, line: "Experts tested the paint. It's an original, not a ___." }
+    options:
+      - { text: "forgery", correct: true }
+      - { text: "fortune", why_wrong: "A \"fortune\" is a lot of money. It isn't the opposite of an original." }
+      - { text: "fraction", why_wrong: "A \"fraction\" is a small part of something." }
+      - { text: "formula", why_wrong: "A \"formula\" is a rule written in numbers or symbols." }
+      - { text: "foreigner", why_wrong: "A \"foreigner\" is a person from another country." }
+    explanation: "A \"forgery\" is a copy made to trick people. The tests showed that this painting is real."
+    words: [forgery]
+
+  - key: q3
+    kind: scene
+    scene: A gallery opening. Waiters carry champagne. A critic stands in front of a huge canvas that is completely white.
+    context:
+      - { speaker: Critic, line: "Some call it genius. Personally, I think it's rather ___." }
+    options:
+      - { text: "overrated", correct: true }
+      - { text: "overdue", why_wrong: "\"Overdue\" means late, like a library book." }
+      - { text: "overcome", why_wrong: "\"Overcome\" means to beat a problem, or to be full of strong feeling." }
+      - { text: "overheard", why_wrong: "\"Overheard\" means heard by chance." }
+      - { text: "overtaken", why_wrong: "\"Overtaken\" means passed by something faster." }
+    explanation: "\"Overrated\" means people think something is better than it really is. The critic doesn't share the high opinion."
+    words: [overrated]
+
+  - key: q4
+    kind: scene
+    scene: A small theatre after the first night of a new play. The director reads the reviews on her phone, smiling.
+    context:
+      - { speaker: Director, line: "Listen to this: 'A ___ performance that will stay with you for days.'" }
+    options:
+      - { text: "haunting", correct: true }
+      - { text: "haunted", why_wrong: "\"Haunted\" is for a place with ghosts, like a house. A performance is \"haunting\"." }
+      - { text: "hunting", why_wrong: "\"Hunting\" means chasing animals." }
+      - { text: "hurting", why_wrong: "\"Hurting\" means causing pain. It is not praise." }
+      - { text: "hovering", why_wrong: "\"Hovering\" means staying in the air in one place." }
+    explanation: "\"Haunting\" means beautiful and often sad, in a way you can't forget. The review is full of praise."
+    words: [haunting]
+
+  - key: q5
+    kind: grammar
+    prompt: "Not only ___ the portrait, but she also built the frame herself."
+    options:
+      - { text: "did she paint", correct: true }
+      - { text: "she painted", why_wrong: "After \"Not only\" at the start, the order changes: \"did she paint\"." }
+      - { text: "she did paint", why_wrong: "The order is wrong. After \"Not only\", \"did\" comes before \"she\"." }
+      - { text: "painted she", why_wrong: "This order is not possible. We need \"did she paint\"." }
+      - { text: "had she paint", why_wrong: "After \"had\", we need \"painted\". And the right form here is \"did she paint\"." }
+    explanation: "When \"Not only\" starts a sentence, we change the order: \"did\" + she + verb. It puts more focus on the first action."
+    grammar_tag: inversion-not-only
+    words: [portrait]
+
+  - key: q6
+    kind: grammar
+    prompt: "The museum, ___ collection includes over 3,000 works, reopens next month."
+    options:
+      - { text: "whose", correct: true }
+      - { text: "which", why_wrong: "\"Which\" can't show who owns something. \"Whose collection\" means the collection of the museum." }
+      - { text: "who's", why_wrong: "\"Who's\" means \"who is\". We need \"whose\" to show who owns something." }
+      - { text: "that", why_wrong: "We don't use \"that\" for extra facts like this. It also can't show who owns something." }
+      - { text: "where", why_wrong: "\"Where\" is for the place where something happens. Here we need \"whose\"." }
+    explanation: "\"Whose\" shows that something belongs to the word before it. The collection belongs to the museum."
+    grammar_tag: relative-whose
+    words: [collection]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did you like the new sculpture?" }
+      - { speaker: B, line: "Not really. It felt derivative, like a dozen others I've seen." }
+    prompt: "What does \"derivative\" mean here?"
+    options:
+      - { text: "not original", correct: true }
+      - { text: "too expensive", why_wrong: "\"Derivative\" is not about price." }
+      - { text: "badly made", why_wrong: "B doesn't talk about how well it was made, but about the ideas." }
+      - { text: "very modern", why_wrong: "\"Derivative\" means it copies others, not that it is new." }
+      - { text: "too small", why_wrong: "\"Derivative\" is not about size." }
+    explanation: "\"Derivative\" means it copies ideas from other work and has nothing new. B has seen many like it."
+    words: [derivative]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Did you understand the meaning of that installation?" }
+      - { speaker: B, line: "Not a clue. It went right ___ my head." }
+    options:
+      - { text: "over", correct: true }
+      - { text: "above", why_wrong: "We say \"over my head\" for something too hard to understand, not \"above\"." }
+      - { text: "past", why_wrong: "\"Past my head\" is about something that flew by you, not about understanding." }
+      - { text: "into", why_wrong: "\"Into my head\" means you started to think of something." }
+      - { text: "behind", why_wrong: "\"Behind my head\" is a place, not a phrase about understanding." }
+    explanation: "If something \"goes over your head\", it is too hard for you to understand. B didn't get the meaning."
+    words: [over-my-head]

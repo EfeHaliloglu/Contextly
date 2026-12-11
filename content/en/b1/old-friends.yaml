@@ -1,0 +1,118 @@
+slug: b1-old-friends
+lang: en
+level: B1
+version: 1
+title: Old Friends
+theme: Friends & feelings
+description: Chance meetings, big fights and making up again. How people talk about the friends they keep.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Guess what? I ___ Maria at the station yesterday. Maria from school!" }
+      - { speaker: B, line: "No way! How is she?" }
+    options:
+      - { text: "ran into", correct: true }
+      - { text: "ran over", why_wrong: "\"Run over\" means to hit someone with a car." }
+      - { text: "ran out", why_wrong: "\"Run out\" means to have none left, like money or time." }
+      - { text: "ran after", why_wrong: "\"Run after\" means to chase someone." }
+      - { text: "ran away", why_wrong: "\"Run away\" means to leave a place fast, to escape." }
+    explanation: "\"Run into\" someone means to meet them by chance. A didn't plan to see Maria."
+    words: [run-into]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Are you and Sam still friends?" }
+      - { speaker: B, line: "Yes! We ___ really well. We never argue." }
+    options:
+      - { text: "get on", correct: true }
+      - { text: "get up", why_wrong: "\"Get up\" means to get out of bed." }
+      - { text: "get by", why_wrong: "\"Get by\" means to have enough money to live, but not more." }
+      - { text: "get over", why_wrong: "\"Get over\" means to feel better after something bad." }
+      - { text: "get away", why_wrong: "\"Get away\" means to escape, or to go on holiday." }
+    explanation: "\"Get on well\" means to be friendly and like each other. B and Sam never argue."
+    words: [get-on]
+
+  - key: q3
+    kind: scene
+    scene: A café. Two women hug. They haven't seen each other since university. They both start talking at the same time.
+    context:
+      - { speaker: Lena, line: "You haven't ___ at all! You look exactly the same." }
+    options:
+      - { text: "changed", correct: true }
+      - { text: "change", why_wrong: "After \"haven't\", we need \"changed\", not \"change\"." }
+      - { text: "changing", why_wrong: "\"Haven't changing\" is not correct. We say \"haven't changed\"." }
+      - { text: "turned", why_wrong: "\"Turned\" needs more words here, like \"turned into\" or \"turned around\"." }
+      - { text: "become", why_wrong: "\"Become\" needs a word after it, like \"become older\"." }
+    explanation: "\"You haven't changed\" means you look or act the same as before. Lena is happy to see her old friend."
+    words: [change]
+
+  - key: q4
+    kind: scene
+    scene: A wedding. A man gives a speech about his best friend, the groom. Everyone is listening.
+    context:
+      - { speaker: Best man, line: "We met when we were six, and we've been ___ ever since." }
+    options:
+      - { text: "close", correct: true }
+      - { text: "near", why_wrong: "\"Near\" is about distance. For good friends, we say \"close\"." }
+      - { text: "short", why_wrong: "\"Short\" is about height or time, not friends." }
+      - { text: "deep", why_wrong: "We can say \"a deep friendship\", but we don't say people \"have been deep\"." }
+      - { text: "kind", why_wrong: "\"Kind\" means nice to others. It doesn't say how good the friendship is." }
+    explanation: "\"Close\" friends know and like each other very much. These two have been friends since the age of six."
+    words: [close-friend]
+
+  - key: q5
+    kind: grammar
+    prompt: "When we were kids, we used ___ every summer at Grandma's house."
+    options:
+      - { text: "to meet", correct: true }
+      - { text: "to meets", why_wrong: "After \"to\", the verb has no \"s\": \"to meet\"." }
+      - { text: "meeting", why_wrong: "We need \"to\" after \"used\": \"used to meet\"." }
+      - { text: "to met", why_wrong: "After \"to\", we use \"meet\", not \"met\"." }
+      - { text: "for meet", why_wrong: "\"For\" does not go after \"used\" here. We say \"used to meet\"." }
+    explanation: "\"Used to\" + verb talks about things we did often in the past but don't do now. They met every summer as children."
+    grammar_tag: used-to
+    words: [used-to]
+
+  - key: q6
+    kind: grammar
+    prompt: "Tom and I phone ___ every Sunday."
+    options:
+      - { text: "each other", correct: true }
+      - { text: "ourselves", why_wrong: "\"Ourselves\" means we do it to us, not to the other person." }
+      - { text: "themselves", why_wrong: "\"Themselves\" is for \"they\". Tom and I are \"we\"." }
+      - { text: "each one", why_wrong: "\"Each one\" talks about one person at a time. We need \"each other\"." }
+      - { text: "every other", why_wrong: "\"Every other\" means one, then not the next, like \"every other day\"." }
+    explanation: "\"Each other\" means two people do the same thing to the other one. Tom phones me, and I phone Tom."
+    grammar_tag: each-other
+    words: [each-other]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "You and Kim have been friends for ages." }
+      - { speaker: B, line: "I know. She's so loyal. She's always there for me, even when things are hard." }
+    prompt: "What does \"loyal\" mean here?"
+    options:
+      - { text: "never lets you down", correct: true }
+      - { text: "always tells jokes", why_wrong: "Kim may be funny, but B talks about being there when things are hard." }
+      - { text: "often moves house", why_wrong: "\"Loyal\" is not about where you live." }
+      - { text: "spends too much", why_wrong: "\"Loyal\" is not about money." }
+      - { text: "is always busy", why_wrong: "A busy person is often not there. B says Kim is always there." }
+    explanation: "\"Loyal\" means you always support your friends and stay with them. Kim helps B, even in bad times."
+    words: [loyal]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "I had a big fight with Jo, but we talked last night." }
+      - { speaker: B, line: "Good. So you've ___ up?" }
+    options:
+      - { text: "made", correct: true }
+      - { text: "done", why_wrong: "\"Do up\" means to close a coat, or to repair a house." }
+      - { text: "broken", why_wrong: "\"Break up\" means to end a relationship. A and Jo are talking again." }
+      - { text: "given", why_wrong: "\"Give up\" means to stop trying." }
+      - { text: "picked", why_wrong: "\"Pick up\" means to take from the floor, or to collect someone." }
+    explanation: "\"Make up\" means to be friends again after a fight. A and Jo talked, so the fight is over."
+    words: [make-up]

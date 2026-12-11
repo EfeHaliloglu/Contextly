@@ -476,6 +476,8 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 *Uygulama notları: 20 test (seviye başına 4), 160 soru, 248 kelime; denetçi 0 hata, 0 uyarı. Doğru şıkkın tek başına en uzun olduğu sorular %12.5, en kısa olduğu sorular %5 (sınır %25). Her testte 2 sahne, 2 günlük konuşma, 2 gramer, 1 kelime anlamı ve 1 deyim var; B1 ve üstünde 7 testte gramer sorularından biri "Error hunt". Film/dizi sahnelerinin hepsi özgün; gerçek replik yok. Seviye testi havuzu yayındaki testlerden geliyor; her seviyede 32 soru var. Kelimelerin değiştiği iki eski test (Coffee Break, Series Night) sürüm 2 oldu. `tests/content/test_bank.py` bu kapıyı koruyor (boyut, tür dağılımı, havuz, kelime kullanımı). Bu sırada bir hata bulundu ve düzeltildi: iki soruda geçen bir kelime, aynı tekrar oturumunda iki kez cezalandırılıyordu; artık oturumdaki ilk cevap sayılıyor. M10.6 (son onay) senin kontrolünü bekliyor.*
 
+*M10.7 (2026-12-12, ek içerik): Banka 160 sorudan 240 soruya çıktı. Her seviyeye 2 yeni test eklendi (A1 Around Town, School Days; A2 Kitchen Stories, Sports Club; B1 Money Talk, Old Friends; B2 Green Planet, Game On; C1 Courtroom, Gallery Night). Aynı tür dağılımı korunuyor (B1+ yeni testlerin üçünde bir "Error hunt" var). words.yaml 248 kelimeden 334 kelimeye çıktı. Denetçi 0 hata, 0 uyarı; doğru şık tek başına en uzun %10, en kısa %5.4. Seviye testi havuzu her seviyede 48 soru. `tests/content/test_bank.py` artık seviye başına 6 test bekliyor. Yeni testler de M10.6 (son onay) kapsamında.*
+
 ---
 
 ### M11 — Cila, erişilebilirlik ve performans

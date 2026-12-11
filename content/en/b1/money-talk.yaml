@@ -1,0 +1,120 @@
+slug: b1-money-talk
+lang: en
+level: B1
+version: 1
+title: Money Talk
+theme: Money
+description: Loans, prices and friends who owe you twenty euros. Everyday English about money.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Can you lend me twenty euros until Friday?" }
+      - { speaker: B, line: "Sorry, I'm a bit ___ at the moment. I've spent everything." }
+    options:
+      - { text: "broke", correct: true }
+      - { text: "broken", why_wrong: "\"Broken\" is for things that don't work, like a phone. With no money, you are \"broke\"." }
+      - { text: "empty", why_wrong: "People are not \"empty\". A wallet can be empty." }
+      - { text: "spent", why_wrong: "\"I'm spent\" means very tired. B is talking about money." }
+      - { text: "lost", why_wrong: "\"I'm lost\" means you don't know where you are." }
+    explanation: "In informal English, \"broke\" means you have no money. B can't lend money because B has spent it all."
+    words: [broke]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Is it OK if I pay you back next week?" }
+      - { speaker: B, line: "Sure, no rush. Pay me back ___ you can." }
+    options:
+      - { text: "whenever", correct: true }
+      - { text: "whatever", why_wrong: "\"Whatever\" is about things, not time." }
+      - { text: "however", why_wrong: "\"However\" is about the way you do something." }
+      - { text: "wherever", why_wrong: "\"Wherever\" is about places, not time." }
+      - { text: "whoever", why_wrong: "\"Whoever\" is about people." }
+    explanation: "\"Whenever\" means \"at any time\". B doesn't mind when A pays the money back."
+    words: [whenever]
+
+  - key: q3
+    kind: scene
+    scene: A busy market. A tourist is holding a leather bag. The seller says it costs eighty euros.
+    context:
+      - { speaker: Tourist, line: "That's too much. Could you ___ the price a little?" }
+    options:
+      - { text: "lower", correct: true }
+      - { text: "lose", why_wrong: "We lose things we can't find. To make a price smaller, we \"lower\" it." }
+      - { text: "fall", why_wrong: "Prices can fall, but you can't \"fall\" a price." }
+      - { text: "less", why_wrong: "\"Less\" is not a verb. We say \"lower the price\"." }
+      - { text: "cheap", why_wrong: "\"Cheap\" is not a verb. We can't \"cheap\" a price." }
+    explanation: "\"Lower the price\" means to make it smaller. The tourist wants to pay less than eighty euros."
+    words: [lower]
+
+  - key: q4
+    kind: scene
+    scene: A bank. A young woman sits across the desk from a bank worker. She wants to buy her first car.
+    context:
+      - { speaker: Worker, line: "We can ___ you the money, but you have to pay it back in three years." }
+    options:
+      - { text: "lend", correct: true }
+      - { text: "borrow", why_wrong: "\"Borrow\" means to take money from someone. The bank gives it, so it \"lends\"." }
+      - { text: "rent", why_wrong: "\"Rent\" is money you pay to live in a home or to use a thing." }
+      - { text: "spend", why_wrong: "\"Spend\" means to use your money to buy things." }
+      - { text: "save", why_wrong: "\"Save\" means to keep money and not spend it." }
+    explanation: "\"Lend\" means to give money to someone for a time. The woman gets the money now and pays it back later."
+    words: [lend, borrow]
+
+  - key: q5
+    kind: grammar
+    prompt: "I wish I ___ more money. Then I could buy a flat."
+    options:
+      - { text: "had", correct: true }
+      - { text: "have", why_wrong: "After \"I wish\", we use the past to talk about now: \"I wish I had\"." }
+      - { text: "has", why_wrong: "\"Has\" is for he, she and it. It doesn't go with \"I\"." }
+      - { text: "did", why_wrong: "\"Did\" is not used here. We need the past of \"have\": \"had\"." }
+      - { text: "get", why_wrong: "After \"I wish\", we need the past form. \"Get\" is the present." }
+    explanation: "We use \"I wish\" + the past to talk about now. The speaker has little money now and wants more."
+    grammar_tag: wish-past
+    words: [wish]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "If I would have enough money, I would travel around the world." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "would have", correct: true }
+      - { text: "enough money", why_wrong: "\"Enough money\" is correct. It means as much money as you need." }
+      - { text: "would travel", why_wrong: "\"Would travel\" is correct. It is the result: what I would do." }
+      - { text: "travel around", why_wrong: "\"Travel around\" is correct. It means to visit many places." }
+      - { text: "the world", why_wrong: "\"The world\" is correct. We say \"around the world\"." }
+    explanation: "After \"if\", we don't use \"would\". To talk about a dream, we say \"If I had enough money, I would travel\"."
+    grammar_tag: second-conditional
+    words: [enough]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did you buy the new phone?" }
+      - { speaker: B, line: "No. It was way too pricey, so I got an older model." }
+    prompt: "What does \"pricey\" mean here?"
+    options:
+      - { text: "costs a lot", correct: true }
+      - { text: "very modern", why_wrong: "\"Pricey\" is not about how new it is. It is about money." }
+      - { text: "too heavy", why_wrong: "B does not talk about weight. B talks about the cost." }
+      - { text: "hard to find", why_wrong: "B could find it. B didn't buy it because of the cost." }
+      - { text: "very popular", why_wrong: "\"Pricey\" is about money, not about how many people like it." }
+    explanation: "In informal English, \"pricey\" means it costs a lot. B bought an older phone because it was cheaper."
+    words: [pricey]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Nice jacket! Was it expensive?" }
+      - { speaker: B, line: "Yes, it cost an arm and a ___. But I love it." }
+    options:
+      - { text: "leg", correct: true }
+      - { text: "hand", why_wrong: "We don't say \"an arm and a hand\". The phrase is \"an arm and a leg\"." }
+      - { text: "foot", why_wrong: "\"An arm and a foot\" is not a phrase in English." }
+      - { text: "head", why_wrong: "This is not the phrase. We say \"an arm and a leg\"." }
+      - { text: "back", why_wrong: "\"An arm and a back\" is not used. The phrase ends with \"leg\"." }
+    explanation: "\"Cost an arm and a leg\" means to cost a lot of money. B paid a lot for the jacket."
+    words: [cost-an-arm-and-a-leg]

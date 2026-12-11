@@ -1,0 +1,118 @@
+slug: a2-kitchen-stories
+lang: en
+level: A2
+version: 1
+title: Kitchen Stories
+theme: Cooking
+description: Soup, pasta and one burnt pan. The words you need when you cook with friends.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "This soup needs something." }
+      - { speaker: B, line: "Maybe it needs a bit ___ salt?" }
+    options:
+      - { text: "more", correct: true }
+      - { text: "much", why_wrong: "\"A bit much\" means too much. We want to add salt, so we say \"a bit more\"." }
+      - { text: "many", why_wrong: "\"Many\" is for things we can count. We can't count salt." }
+      - { text: "most", why_wrong: "\"Most\" means the biggest part. It doesn't go after \"a bit\"." }
+      - { text: "lot", why_wrong: "\"A bit lot\" is not English. We say \"a bit more\"." }
+    explanation: "\"A bit more\" means a small amount more. B thinks the soup needs some more salt."
+    words: [salt]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Is the pasta ready?" }
+      - { speaker: B, line: "Not yet. It needs to ___ for five more minutes." }
+    options:
+      - { text: "boil", correct: true }
+      - { text: "burn", why_wrong: "\"Burn\" means to cook too long and turn black. Nobody wants that." }
+      - { text: "fry", why_wrong: "We \"fry\" food in oil in a pan, not in water." }
+      - { text: "bake", why_wrong: "We \"bake\" bread in the oven. We don't cook it in water." }
+      - { text: "melt", why_wrong: "\"Melt\" is when ice or butter turns to water." }
+    explanation: "\"Boil\" means to cook food in very hot water. It needs five more minutes in the water."
+    words: [boil]
+
+  - key: q3
+    kind: scene
+    scene: A small kitchen. A teenager is cooking for the first time. Black smoke is coming out of the pan.
+    context:
+      - { speaker: Mum, line: "Oh no! Turn ___ the cooker, quick!" }
+    options:
+      - { text: "off", correct: true }
+      - { text: "out", why_wrong: "\"Turn out\" talks about a result: \"It turned out well\"." }
+      - { text: "back", why_wrong: "\"Turn back\" means to go back the way you came." }
+      - { text: "away", why_wrong: "\"Turn away\" means to look in another direction." }
+      - { text: "over", why_wrong: "\"Turn over\" means to move something so the other side is on top." }
+    explanation: "\"Turn off\" means to stop a machine. There is smoke, so Mum wants it to stop now."
+    words: [turn-off]
+
+  - key: q4
+    kind: scene
+    scene: A birthday party. A friend has made a chocolate cake. Everyone takes a piece.
+    context:
+      - { speaker: Guest, line: "Mmm, this cake is ___! Can I have the recipe?" }
+    options:
+      - { text: "delicious", correct: true }
+      - { text: "delighted", why_wrong: "\"Delighted\" means very happy. People can be \"delighted\", but food can't." }
+      - { text: "disgusting", why_wrong: "\"Disgusting\" means very bad to eat. The guest wants the recipe, so it is good." }
+      - { text: "dangerous", why_wrong: "\"Dangerous\" means it can hurt you." }
+      - { text: "different", why_wrong: "\"Different\" means not the same. It does not say if the cake is good." }
+    explanation: "\"Delicious\" means very good to eat. The guest likes the cake and wants to make it too."
+    words: [delicious, recipe]
+
+  - key: q5
+    kind: grammar
+    prompt: "If you leave ice in the sun, it ___."
+    options:
+      - { text: "melts", correct: true }
+      - { text: "melted", why_wrong: "\"Melted\" is for the past. This is always true, so we say \"melts\"." }
+      - { text: "melting", why_wrong: "\"Melting\" needs \"is\" before it. For things that are always true, we say \"it melts\"." }
+      - { text: "is melt", why_wrong: "We don't put \"is\" before \"melt\". We say \"it melts\"." }
+      - { text: "meltes", why_wrong: "We add only \"s\" to \"melt\": \"melts\"." }
+    explanation: "We use the present for things that are always true. Ice always does this in the sun, so we say \"it melts\"."
+    grammar_tag: always-true-if
+    words: [melt]
+
+  - key: q6
+    kind: grammar
+    prompt: "We don't have ___ milk. Can you buy some?"
+    options:
+      - { text: "any", correct: true }
+      - { text: "some", why_wrong: "We use \"some\" in yes sentences. After \"don't have\", we say \"any\"." }
+      - { text: "many", why_wrong: "\"Many\" is for things we can count. We can't count milk." }
+      - { text: "few", why_wrong: "\"Few\" is for things we can count, like eggs." }
+      - { text: "lot", why_wrong: "\"Lot\" needs \"a\" and \"of\": \"a lot of milk\"." }
+    explanation: "We use \"any\" after \"not\" or \"don't\". \"We don't have any milk\" means we have no milk at all."
+    grammar_tag: some-any
+    words: [any]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Where did you get these tomatoes?" }
+      - { speaker: B, line: "From my garden. I picked them this morning, so they're really fresh." }
+    prompt: "What does \"fresh\" mean here?"
+    options:
+      - { text: "not old", correct: true }
+      - { text: "very sweet", why_wrong: "B does not talk about taste. B says they came from the garden this morning." }
+      - { text: "very cold", why_wrong: "\"Fresh\" can mean cool air, but here B talks about food from the garden." }
+      - { text: "very cheap", why_wrong: "B did not buy them. They are from the garden." }
+      - { text: "very small", why_wrong: "\"Fresh\" is not about size." }
+    explanation: "\"Fresh\" food is new and not old. B took them from the garden a short time ago."
+    words: [fresh]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "Dinner was lovely, thank you." }
+      - { speaker: B, line: "I'm glad you liked it. Please, ___ yourself to more cake." }
+    options:
+      - { text: "help", correct: true }
+      - { text: "take", why_wrong: "We don't say \"take yourself\" here. The phrase is \"help yourself\"." }
+      - { text: "give", why_wrong: "\"Give yourself\" is not used to offer food." }
+      - { text: "make", why_wrong: "\"Make yourself\" needs more words, like \"make yourself at home\"." }
+      - { text: "keep", why_wrong: "\"Keep yourself\" is not used to offer food." }
+    explanation: "\"Help yourself\" means \"take as much as you want\". B is happy for A to have more cake."
+    words: [help-yourself]
