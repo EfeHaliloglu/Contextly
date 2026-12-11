@@ -2,6 +2,7 @@
 <script lang="ts">
 	import ArrowClockwise from 'phosphor-svelte/lib/ArrowClockwise';
 	import ArrowRight from 'phosphor-svelte/lib/ArrowRight';
+	import ShareNetwork from 'phosphor-svelte/lib/ShareNetwork';
 	import Check from 'phosphor-svelte/lib/Check';
 	import X from 'phosphor-svelte/lib/X';
 	import { goto } from '$app/navigation';
@@ -16,7 +17,9 @@
 	import Skeleton from '#lib/components/Skeleton.svelte';
 	import Tag from '#lib/components/Tag.svelte';
 	import WordCard from '#lib/components/WordCard.svelte';
+	import { toasts } from '#lib/components/toasts.svelte.ts';
 	import { copy } from '#lib/copy/en.ts';
+	import { shareCard, type CardData } from '#lib/share/card.ts';
 	import { relativeDay } from '#lib/time.ts';
 	import type { Summary, TestSummary } from '#lib/types/quiz.ts';
 
@@ -41,6 +44,37 @@
 		return copy.results.keepGoing;
 	}
 
+	let sharing = $state(false);
+	async function share(s: Summary) {
+		const site = location.host;
+		const data: CardData = s.placement
+			? {
+					eyebrow: copy.share.placementEyebrow,
+					title: copy.share.placementTitle,
+					big: s.placement.level,
+					progress: 1,
+					line: copy.share.placementLine(s.placement.level),
+					site
+				}
+			: {
+					eyebrow: copy.share.testEyebrow(s.test?.level ?? ''),
+					title: s.test?.title ?? copy.results.title,
+					big: `${s.score}/${s.total}`,
+					progress: s.total ? s.score / s.total : 0,
+					line: copy.share.testLine(s.score, s.total),
+					site
+				};
+		sharing = true;
+		try {
+			const how = await shareCard(data, `contextly-${s.test?.slug ?? 'level'}.png`, copy.share.text);
+			if (how === 'downloaded') toasts.push(copy.share.saved);
+		} catch {
+			toasts.push(copy.share.failed);
+		} finally {
+			sharing = false;
+		}
+	}
+
 	/** The next test to suggest: one never finished, nearest in level, else any other. */
 	function nextTest(list: TestSummary[], current: string | undefined): TestSummary | undefined {
 		const others = list.filter((t) => t.slug !== current);
@@ -60,6 +94,12 @@
 		{#if s.placement}
 		<PageHeader eyebrow={copy.placement.eyebrow} title={copy.placement.title} />
 		<PlacementResult result={s.placement} />
+		<div class="row">
+			<Button onclick={() => share(s)} variant="ghost" size="lg" disabled={sharing}>
+				{#snippet icon()}<ShareNetwork weight="bold" />{/snippet}
+				{sharing ? copy.share.working : copy.share.action}
+			</Button>
+		</div>
 		{:else}
 		<PageHeader
 			eyebrow={copy.results.title}
@@ -103,6 +143,12 @@
 						{/await}
 						{/if}
 						<Button href="/tests" variant="ghost" size="lg">{copy.results.allTests}</Button>
+						{#if s.test && !review}
+							<Button onclick={() => share(s)} variant="ghost" size="lg" disabled={sharing}>
+								{#snippet icon()}<ShareNetwork weight="bold" />{/snippet}
+								{sharing ? copy.share.working : copy.share.action}
+							</Button>
+						{/if}
 					</div>
 				</div>
 			</div>

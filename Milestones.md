@@ -492,8 +492,8 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
   - `frontend/scripts/lighthouse.mjs` (8 ekran × telefon/masaüstü, gerçek oturumla). Masaüstü: performans 99–100. Erişilebilirlik, best practices ve SEO her yerde 100. Telefon performansı 87–94: kalan fark, SSR'sız SPA'nın yavaş 4G simülasyonundaki LCP'si (gerçek ölçülen LCP ~0.3 s). Düzeltmeler: aurora telefonda/yavaş cihazda CSS ışığı, shader paralel derleniyor (TBT ~1 s → ~0); Hub'da yüklenirken kutular son yüksekliğini koruyor (CLS 0.25 → 0.04); oturum isteği JS ile paralel. JS bütçe testi zaten e2e'de.
 - [x] **M11.5** Arayüz sesleri (Web Audio, varsayılan kapalı): seçim tık, doğru akor, yanlış düşük ton
   - `src/lib/sound.ts` (dosya yok, sentezlenir); profilde açınca önizleme; `/_lab`'da "Interface sounds".
-- [ ] **M11.6** Zaman kalırsa: PWA (Lexicon çevrimdışı okunabilir), paylaşılabilir sonuç kartı
-  - Ertelendi (isteğe bağlı): önce yayın kararı (M12) verilmeli; service worker ve paylaşım kartı canlı adres gerektirir.
+- [x] **M11.6** Zaman kalırsa: PWA (Lexicon çevrimdışı okunabilir), paylaşılabilir sonuç kartı
+  - Kurulabilir uygulama: `manifest.webmanifest` + simgeler (maskable dahil). Service worker (`src/service-worker/`): uygulama dosyaları önbellekte, sayfalar ağ öncelikli (çevrimdışı kabuk); kişisel veri olarak yalnızca oturum ve Lexicon saklanır, çıkışta silinir. Sonuç sayfasında "Share result": 1200×630 PNG kart, sistem paylaşımı ya da indirme. Testler: `e2e/offline.spec.ts`, `e2e/share.spec.ts`; diğer e2e testlerinde service worker kapalı.
 - [x] **M11.7** README: kurulum (Windows dahil), `.env`, içerik ekleme rehberi, sade İngilizce yazım kuralları
   - Ayrıca kalite kontrolleri tablosu ve Lighthouse komutları.
 

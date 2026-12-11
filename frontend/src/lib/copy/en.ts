@@ -296,6 +296,18 @@ export const copy = {
 		next: 'Next test',
 		allTests: 'All tests'
 	},
+	share: {
+		action: 'Share result',
+		working: 'Making your picture…',
+		saved: 'Picture saved. You can post it anywhere.',
+		failed: 'We could not make the picture. Please try again.',
+		testEyebrow: (level: string) => `${level} · English test`,
+		testLine: (score: number, total: number) => `${score} out of ${total} right on Contextly.`,
+		placementEyebrow: 'Placement test',
+		placementTitle: 'My English level',
+		placementLine: (level: string) => `I took the Contextly placement test: level ${level}.`,
+		text: 'Learn English in context with Contextly.'
+	},
 	filters: {
 		level: 'Level',
 		kind: 'Question type',

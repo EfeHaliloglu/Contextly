@@ -1,5 +1,6 @@
 """FastAPI application: JSON API under /api/v1 and the built SPA at the root."""
 
+import mimetypes
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -30,6 +31,9 @@ from app.routers import (
     words,
 )
 from app.services.rate_limit import LoginLimiter
+
+# Not in every OS mime table; browsers want the right type for the PWA manifest.
+mimetypes.add_type("application/manifest+json", ".webmanifest")
 
 API_PREFIX = "/api/v1"
 SPA_SHELL = "200.html"  # adapter-static fallback page

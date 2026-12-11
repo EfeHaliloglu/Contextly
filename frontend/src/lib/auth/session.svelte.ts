@@ -8,6 +8,9 @@ import { ApiError, api, readCookie } from '#lib/api/client.ts';
 import { prefs } from '#lib/prefs/prefs.svelte.ts';
 import { createRefresher, localExpiry, refreshDelay, type RefreshedSession } from './refresh.ts';
 
+/** The service worker's cache of offline data (see src/service-worker/index.ts). */
+const OFFLINE_DATA_CACHE = 'ctx-data-v1';
+
 export type User = {
 	id: string;
 	email: string;
@@ -154,6 +157,8 @@ class Session {
 		this.accessExpiresAt = null;
 		this.status = 'anonymous';
 		if (expired) this.expired = true;
+		// The offline copy of the session and Lexicon (service-worker.ts) leaves with the user.
+		if (typeof caches !== 'undefined') void caches.delete(OFFLINE_DATA_CACHE).catch(() => {});
 	}
 
 	#schedule(): void {

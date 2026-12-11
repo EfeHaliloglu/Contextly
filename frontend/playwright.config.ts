@@ -12,6 +12,8 @@ export default defineConfig({
 	reporter: CI ? [['list'], ['github']] : 'list',
 	use: {
 		baseURL: `http://127.0.0.1:${PORT}`,
+		// The service worker caches pages and data; only e2e/offline.spec.ts turns it on.
+		serviceWorkers: 'block',
 		// Locally use the installed Chrome; CI installs Playwright's Chromium.
 		...(CI ? {} : { channel: 'chrome' }),
 		trace: 'retain-on-failure'

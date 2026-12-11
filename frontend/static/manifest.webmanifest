@@ -1,0 +1,16 @@
+{
+	"name": "Contextly",
+	"short_name": "Contextly",
+	"description": "Learn English in context: short tests, clear explanations, and a Lexicon that remembers the words you miss.",
+	"lang": "en",
+	"start_url": "/hub",
+	"scope": "/",
+	"display": "standalone",
+	"background_color": "#070a0f",
+	"theme_color": "#070a0f",
+	"icons": [
+		{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+		{ "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	]
+}
