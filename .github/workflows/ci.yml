@@ -175,7 +175,9 @@ jobs:
           docker logs app
           exit 1
       - run: python3 scripts/smoke.py http://localhost:8000
-      - name: The API docs are off in production
-        run: test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/docs)" != 200
+      - name: The API docs are off in production (the paths fall through to the app page)
+        run: |
+          ! curl -s http://localhost:8000/docs | grep -qi swagger
+          ! curl -s http://localhost:8000/openapi.json | grep -q '"openapi"'
       - if: failure()
         run: docker logs app
