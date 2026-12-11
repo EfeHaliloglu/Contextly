@@ -1,4 +1,4 @@
-<!-- Quick mix: 8 random questions from every test (?level=B1 for one level). A new set each time. -->
+<!-- Quick mix: 8 random questions from every test (?level=B1&kind=idiom to narrow it). A new set each time. -->
 <script lang="ts">
 	import Shuffle from 'phosphor-svelte/lib/Shuffle';
 	import { page } from '$app/state';
@@ -6,12 +6,18 @@
 	import GlassPanel from '#lib/components/GlassPanel.svelte';
 	import AttemptRunner from '#lib/components/quiz/AttemptRunner.svelte';
 	import { copy } from '#lib/copy/en.ts';
-	import { mixLevel, mixStartUrl } from '#lib/mix.ts';
+	import { mixHref, mixKind, mixLevel } from '#lib/mix.ts';
 
 	const level = $derived(mixLevel(page.url.searchParams.get('level')));
+	const kind = $derived(mixKind(page.url.searchParams.get('kind')));
 </script>
 
-<AttemptRunner startUrl={mixStartUrl(level)} exitHref="/tests" label={copy.mix.label(level)} title={copy.mix.title}>
+<AttemptRunner
+	startUrl={mixHref(level, kind)}
+	exitHref="/tests"
+	label={copy.mix.label(level, kind && copy.kinds[kind])}
+	title={copy.mix.title}
+>
 	{#snippet empty()}
 		<GlassPanel glow="ion">
 			<div class="empty">

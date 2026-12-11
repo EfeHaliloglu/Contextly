@@ -244,6 +244,7 @@ async def _attempt_out(db: AsyncSession, attempt: Attempt) -> AttemptOut:
         status=attempt.status,
         test=_attempt_test(test),
         level=attempt.level,
+        question_kind=attempt.question_kind,
         started_at=attempt.started_at,
         total=attempt.total,
         questions=[
@@ -272,12 +273,14 @@ async def create_attempt(
     test: Test | None = None,
     total: int | None = None,
     level: Level | None = None,
+    question_kind: QuestionKind | None = None,
 ) -> Attempt:
     attempt = Attempt(
         user_id=user.id,
         test_id=test.id if test else None,
         kind=kind,
         level=level,
+        question_kind=question_kind,
         question_ids=[q.id for q in questions],
         option_order={str(q.id): shuffled_option_ids(q) for q in questions},
         total=total or len(questions),
@@ -401,10 +404,13 @@ async def start_placement(db: AsyncSession, user: User) -> tuple[AttemptOut, boo
     return await _attempt_out(db, attempt), True
 
 
-async def start_mix(db: AsyncSession, user: User, level: Level | None) -> tuple[AttemptOut, bool]:
-    """Start a mix of 8 questions at `level` (None: every level), or resume the open one.
+async def start_mix(
+    db: AsyncSession, user: User, level: Level | None, kind: QuestionKind | None = None
+) -> tuple[AttemptOut, bool]:
+    """Start a mix of 8 questions, or resume the open one with the same choice.
 
-    Each level choice keeps its own unfinished mix. Returns (attempt, created).
+    `level` None means every level; `kind` None means every question type. Each choice
+    keeps its own unfinished mix. Returns (attempt, created).
     """
     existing = await db.scalar(
         select(Attempt)
@@ -413,6 +419,7 @@ async def start_mix(db: AsyncSession, user: User, level: Level | None) -> tuple[
             Attempt.kind == AttemptKind.MIX,
             Attempt.status == AttemptStatus.IN_PROGRESS,
             Attempt.level.is_not_distinct_from(level),
+            Attempt.question_kind.is_not_distinct_from(kind),
         )
         .order_by(Attempt.started_at.desc())
         .limit(1)
@@ -428,6 +435,8 @@ async def start_mix(db: AsyncSession, user: User, level: Level | None) -> tuple[
     )
     if level is not None:
         query = query.where(Test.level == level)
+    if kind is not None:
+        query = query.where(Question.kind == kind)
     pool = [(question, lv) for question, lv in await db.execute(query)]
     if not pool:
         raise NO_QUESTIONS
@@ -442,14 +451,16 @@ async def start_mix(db: AsyncSession, user: User, level: Level | None) -> tuple[
             )
         ).all()
     )
-    chosen = mix.pick(
-        pool,
-        # One level: spread over the kinds. Every level: spread over the levels.
-        group=(lambda p: mix.kind_group(p[0].kind)) if level else (lambda p: p[1]),
-        last_seen=lambda p: seen.get(p[0].id),
-    )
+
+    # Spread over the levels; at one level over the kinds, or over the tests for one kind.
+    def group(p: tuple[Question, Level]) -> object:
+        if level is None:
+            return p[1]
+        return p[0].test_id if kind is not None else mix.kind_group(p[0].kind)
+
+    chosen = mix.pick(pool, group=group, last_seen=lambda p: seen.get(p[0].id))
     attempt = await create_attempt(
-        db, user, [q for q, _ in chosen], kind=AttemptKind.MIX, level=level
+        db, user, [q for q, _ in chosen], kind=AttemptKind.MIX, level=level, question_kind=kind
     )
     await db.commit()
     return await _attempt_out(db, attempt), True
@@ -679,6 +690,7 @@ async def finish(db: AsyncSession, user: User, attempt_id: uuid.UUID, now: datet
         kind=attempt.kind,
         test=_attempt_test(test),
         level=attempt.level,
+        question_kind=attempt.question_kind,
         score=attempt.score,
         total=attempt.total,
         best_before=best_before,

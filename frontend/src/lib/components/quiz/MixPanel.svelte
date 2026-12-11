@@ -1,18 +1,23 @@
-<!-- Quick mix on the Tests page: choose a level (or all of them) and get 8 random questions. -->
+<!-- Quick mix on the Tests page: choose a level and a question type (or all) and get 8 random questions. -->
 <script lang="ts">
 	import Shuffle from 'phosphor-svelte/lib/Shuffle';
 	import { session } from '#lib/auth/session.svelte.ts';
 	import Button from '#lib/components/Button.svelte';
 	import Segmented from '#lib/components/Segmented.svelte';
 	import { copy } from '#lib/copy/en.ts';
-	import { mixHref, mixLevel } from '#lib/mix.ts';
+	import { kindsFor, mixHref, mixKind, mixLevel } from '#lib/mix.ts';
 	import type { Level } from '#lib/types/quiz.ts';
 
 	let { levels }: { levels: readonly Level[] } = $props();
 
 	// Start at the learner's level when we know it.
 	let choice = $state<string>(session.user?.level ?? 'all');
-	const href = $derived(mixHref(mixLevel(choice)));
+	let kindChoice = $state<string>('all');
+	const level = $derived(mixLevel(choice));
+	const kinds = $derived(kindsFor(level));
+	// A type the level does not have (error hunt below B1) falls back to every type.
+	const kind = $derived(kinds.find((k) => k === mixKind(kindChoice)) ?? null);
+	const href = $derived(mixHref(level, kind));
 </script>
 
 <section class="mix" aria-labelledby="mix-title">
@@ -28,10 +33,21 @@
 			onchange={(v: string) => (choice = v)}
 			options={[{ value: 'all', label: copy.mix.all }, ...levels.map((l) => ({ value: l, label: l }))]}
 		/>
-		<Button {href} size="lg">
-			{#snippet icon()}<Shuffle weight="bold" />{/snippet}
-			{copy.mix.start}
-		</Button>
+		<Segmented
+			label={copy.mix.type}
+			value={kind ?? 'all'}
+			onchange={(v: string) => (kindChoice = v)}
+			options={[
+				{ value: 'all', label: copy.mix.allTypes },
+				...kinds.map((k) => ({ value: k, label: copy.kinds[k] }))
+			]}
+		/>
+		<div class="go">
+			<Button {href} size="lg">
+				{#snippet icon()}<Shuffle weight="bold" />{/snippet}
+				{copy.mix.start}
+			</Button>
+		</div>
 	</div>
 </section>
 
@@ -70,7 +86,9 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: end;
-		justify-content: space-between;
-		gap: var(--sp-4);
+		gap: var(--sp-4) var(--sp-5);
+	}
+	.go {
+		margin-left: auto;
 	}
 </style>

@@ -1,4 +1,7 @@
-<!-- Tests: a quick mix, filters by level and question type (kept in the URL), resume a test in progress. -->
+<!--
+	Tests: a quick mix, a level filter (kept in the URL), resume a test in progress.
+	No question-type filter here: every test has every type. The quick mix picks a type instead.
+-->
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -11,10 +14,9 @@
 	import Segmented from '#lib/components/Segmented.svelte';
 	import Skeleton from '#lib/components/Skeleton.svelte';
 	import { copy } from '#lib/copy/en.ts';
-	import type { QuestionKind, TestSummary } from '#lib/types/quiz.ts';
+	import type { TestSummary } from '#lib/types/quiz.ts';
 
 	const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
-	const KINDS = Object.keys(copy.kinds) as QuestionKind[];
 
 	let list = $state<TestSummary[] | null>(null);
 	let error = $state<string | null>(null);
@@ -24,21 +26,13 @@
 	);
 
 	const level = $derived(page.url.searchParams.get('level') ?? 'all');
-	const kind = $derived(page.url.searchParams.get('kind') ?? 'all');
 
 	// Only offer filters that match something.
 	const levels = $derived(LEVELS.filter((l) => list?.some((t) => t.level === l)));
-	const kinds = $derived(KINDS.filter((k) => list?.some((t) => t.kinds.includes(k))));
-	const shown = $derived(
-		(list ?? []).filter(
-			(t) =>
-				(level === 'all' || t.level === level) &&
-				(kind === 'all' || t.kinds.includes(kind as QuestionKind))
-		)
-	);
+	const shown = $derived((list ?? []).filter((t) => level === 'all' || t.level === level));
 	const inProgress = $derived(list?.find((t) => t.in_progress_attempt_id !== null));
 
-	function setFilter(name: 'level' | 'kind', value: string) {
+	function setFilter(name: 'level', value: string) {
 		const url = new URL(page.url.href);
 		if (value === 'all') url.searchParams.delete(name);
 		else url.searchParams.set(name, value);
@@ -72,15 +66,6 @@
 				value={level}
 				onchange={(v: string) => setFilter('level', v)}
 				options={[{ value: 'all', label: copy.filters.all }, ...levels.map((l) => ({ value: l, label: l }))]}
-			/>
-			<Segmented
-				label={copy.filters.kind}
-				value={kind}
-				onchange={(v: string) => setFilter('kind', v)}
-				options={[
-					{ value: 'all', label: copy.filters.all },
-					...kinds.map((k) => ({ value: k, label: copy.kinds[k] }))
-				]}
 			/>
 		</div>
 

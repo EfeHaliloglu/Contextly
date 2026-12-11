@@ -61,3 +61,24 @@ test('the hub mixes at the learner level; the Tests page can mix every level', a
 	await solveMix(page);
 	await expect(page.getByRole('heading', { level: 1, name: 'Quick mix · All levels' })).toBeVisible();
 });
+
+test('a mix of one question type; error hunts only from B1 up', async ({ page }) => {
+	await page.goto('/tests');
+	await expect(page.getByRole('group', { name: 'Question type' })).toHaveCount(1); // only the mix has one
+	const panel = page.getByRole('region', { name: 'Quick mix' });
+	await expect(panel.getByRole('radio', { name: 'Error hunt' })).toHaveCount(0); // A2
+	await panel.getByRole('radio', { name: 'B1' }).check();
+	await panel.getByRole('radio', { name: 'Grammar' }).check();
+	await expect(panel.getByRole('radio', { name: 'Error hunt' })).toHaveCount(1);
+	await panel.getByRole('link', { name: 'Start a mix' }).click();
+
+	await expect(page).toHaveURL(/\/mix\?level=B1&kind=grammar$/);
+	await expect(page.getByText('Quick mix · B1 · Grammar', { exact: true })).toBeVisible();
+	await solveMix(page);
+	const rows = page.getByRole('listitem');
+	await expect(rows).toHaveCount(8);
+	for (const row of await rows.all()) await expect(row).toContainText('Grammar');
+
+	await page.getByRole('button', { name: 'Another mix' }).click();
+	await expect(page).toHaveURL(/\/mix\?level=B1&kind=grammar$/);
+});

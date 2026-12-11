@@ -152,3 +152,56 @@ async def test_an_empty_bank_has_nothing_to_mix(db: AsyncSession) -> None:
         await register(client, "empty@example.com")
         response = await client.post("/api/v1/mix")
         assert response.status_code == 409 and code(response) == "no_questions"
+
+
+# --------------------------------------------------------------------------- one question type
+
+
+async def start_kind_mix(
+    client: AsyncClient, kind: str, level: str | None = None
+) -> tuple[int, dict[str, Any]]:
+    params = {"kind": kind} | ({"level": level} if level else {})
+    response = await client.post("/api/v1/mix", params=params)
+    assert response.status_code in (200, 201), response.text
+    return response.status_code, response.json()
+
+
+async def test_a_one_type_mix_at_one_level(learner: AsyncClient, bank: AsyncSession) -> None:
+    _, attempt = await start_kind_mix(learner, "grammar", "B2")
+    assert attempt["question_kind"] == "grammar" and attempt["level"] == "B2"
+    assert len(attempt["questions"]) == 8
+    assert {q["kind"] for q in attempt["questions"]} == {"grammar"}
+    tests = await bank.scalars(
+        select(Question.test_id).where(Question.id.in_([q["id"] for q in attempt["questions"]]))
+    )
+    assert len(set(tests)) == 8  # spread over the tests
+    asked = await levels_and_kinds(bank, attempt)
+    assert {level for level, _ in asked} == {Level.B2}
+
+
+async def test_a_one_type_mix_over_every_level(learner: AsyncClient, bank: AsyncSession) -> None:
+    _, attempt = await start_kind_mix(learner, "idiom")
+    assert attempt["question_kind"] == "idiom" and attempt["level"] is None
+    assert {q["kind"] for q in attempt["questions"]} == {"idiom"}
+    per_level = Counter(level for level, _ in await levels_and_kinds(bank, attempt))
+    assert set(per_level) == set(Level)
+
+
+async def test_error_hunts_only_from_b1_up(learner: AsyncClient) -> None:
+    none = await learner.post("/api/v1/mix", params={"kind": "error_hunt", "level": "A1"})
+    assert none.status_code == 409 and code(none) == "no_questions"
+    _, attempt = await start_kind_mix(learner, "error_hunt", "B1")
+    assert {q["kind"] for q in attempt["questions"]} == {"error_hunt"}
+    assert attempt["total"] == len(attempt["questions"]) <= 8  # a small pool gives what it has
+
+
+async def test_each_type_choice_resumes_its_own_mix(learner: AsyncClient) -> None:
+    _, any_kind = await start_mix(learner, "A2")
+    _, vocab = await start_kind_mix(learner, "vocab", "A2")
+    status, again = await start_kind_mix(learner, "vocab", "A2")
+    assert vocab["id"] != any_kind["id"] and status == 200 and again["id"] == vocab["id"]
+    summary = await solve(learner, vocab)
+    assert summary["question_kind"] == "vocab" and summary["level"] == "A2"
+
+    bad = await learner.post("/api/v1/mix", params={"kind": "poem"})
+    assert bad.status_code == 422

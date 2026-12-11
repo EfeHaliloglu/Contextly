@@ -106,7 +106,9 @@
 		<PageHeader
 			eyebrow={copy.results.title}
 			title={s.test?.title ??
-				(review ? copy.review.title : mixed ? copy.mix.label(s.level) : copy.results.title)}
+				(review ? copy.review.title : mixed
+					? copy.mix.label(s.level, s.question_kind && copy.kinds[s.question_kind])
+					: copy.results.title)}
 			lead={verdict(s)}
 		/>
 
@@ -129,7 +131,7 @@
 							</Button>
 						{/if}
 						{#if mixed}
-							<Button onclick={() => goto(mixHref(s.level))} size="lg">
+							<Button onclick={() => goto(mixHref(s.level, s.question_kind))} size="lg">
 								{#snippet icon()}<ArrowClockwise weight="bold" />{/snippet}
 								{copy.mix.again}
 							</Button>

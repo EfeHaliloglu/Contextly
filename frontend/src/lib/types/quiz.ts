@@ -86,6 +86,8 @@ export type Attempt = {
 	test: AttemptTest | null;
 	/** A mix: the level it draws from (null: every level). */
 	level: Level | null;
+	/** A mix of one question type (null: every type). */
+	question_kind: QuestionKind | null;
 	started_at: string;
 	/** Placement adds questions one by one, so this can be more than questions.length. */
 	total: number;
@@ -99,6 +101,8 @@ export type Summary = {
 	test: AttemptTest | null;
 	/** A mix: the level it drew from (null: every level). */
 	level: Level | null;
+	/** A mix of one question type (null: every type). */
+	question_kind: QuestionKind | null;
 	score: number;
 	total: number;
 	best_before: number | null;

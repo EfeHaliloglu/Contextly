@@ -311,7 +311,6 @@ export const copy = {
 	},
 	filters: {
 		level: 'Level',
-		kind: 'Question type',
 		all: 'All',
 		none: 'No tests match these filters yet.'
 	},
@@ -378,9 +377,12 @@ export const copy = {
 		title: 'Quick mix',
 		lead: 'Eight random questions from all our tests. A new set every time, so you can keep going.',
 		from: 'Questions from',
+		type: 'Question type',
+		allTypes: 'All types',
 		all: 'All levels',
 		start: 'Start a mix',
-		label: (level: string | null) => `Quick mix · ${level ?? 'All levels'}`,
+		label: (level: string | null, type: string | null = null) =>
+			`Quick mix · ${level ?? 'All levels'}${type ? ` · ${type}` : ''}`,
 		again: 'Another mix',
 		emptyTitle: 'Nothing to mix yet',
 		emptyBody: 'There are no questions here yet. Please try another level.',

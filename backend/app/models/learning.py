@@ -20,7 +20,7 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, created_at_column, str_enum
-from app.models.enums import AttemptKind, AttemptStatus, Level, NotebookSource
+from app.models.enums import AttemptKind, AttemptStatus, Level, NotebookSource, QuestionKind
 
 
 class Attempt(Base):
@@ -30,6 +30,7 @@ class Attempt(Base):
     __table_args__ = (
         CheckConstraint("kind <> 'normal' OR test_id IS NOT NULL", name="normal_has_test"),
         CheckConstraint("kind = 'mix' OR level IS NULL", name="only_mix_has_level"),
+        CheckConstraint("kind = 'mix' OR question_kind IS NULL", name="only_mix_has_question_kind"),
         Index("ix_attempts_user_started", "user_id", "started_at"),
     )
 
@@ -41,6 +42,10 @@ class Attempt(Base):
     kind: Mapped[AttemptKind] = mapped_column(str_enum(AttemptKind, "attempt_kind"))
     # A mix draws from this level; None means every level. Other kinds leave it empty.
     level: Mapped[Level | None] = mapped_column(str_enum(Level, "level"))
+    # A mix of one question type only; None means every type.
+    question_kind: Mapped[QuestionKind | None] = mapped_column(
+        str_enum(QuestionKind, "question_kind")
+    )
     status: Mapped[AttemptStatus] = mapped_column(
         str_enum(AttemptStatus, "attempt_status"),
         default=AttemptStatus.IN_PROGRESS,

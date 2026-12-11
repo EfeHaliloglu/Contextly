@@ -120,7 +120,7 @@ test('? shows the keyboard shortcuts', async ({ page }) => {
 	await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible();
 });
 
-test('filter tests by level and type', async ({ page }) => {
+test('filter tests by level', async ({ page }) => {
 	await page.goto('/tests');
 	await expect(page.getByRole('heading', { name: 'Coffee Break' })).toBeVisible();
 	await expect(page.getByRole('heading', { name: 'Series Night' })).toBeVisible();

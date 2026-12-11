@@ -529,6 +529,8 @@ Test test çözmenin yanında, tüm testlerden rastgele 8 soru getiren ve bitinc
 - [x] **M13.2** Arayüz: Testler sayfasında "Quick mix" paneli (seviye seçimi, öğrencinin seviyesiyle başlar), Hub başlığında "Quick mix" düğmesi, `/mix` sayfası (aynı AttemptRunner), sonuç sayfasında "Another mix" ve paylaşma kartı.
 - [x] **M13.3** Testler: `backend/tests/test_mix.py` (yayılma, tazelik, devam etme, Lexicon, kurallar), `frontend/src/lib/mix.test.ts`, `frontend/e2e/mix.spec.ts`; `/mix` sayfası axe denetiminde. Görsel baseline'lar (yerel, win32) Hub ve Testler için yenilendi.
 
+- [x] **M13.4** Soru türü Quick mix'e taşındı. Testler sayfasındaki "Question type" filtresi bir şey yapmıyordu: her testte her tür var (2/2/2/1/1 kuralı), yalnızca error hunt listeyi daraltıyordu. Filtre kaldırıldı; Quick mix paneline "Question type" seçimi geldi (`POST /mix?level=B1&kind=grammar`, `attempts.question_kind`, migrasyon `bf05bd10abf1`). Tek tür + tek seviyede sorular testlere, tek tür + tüm seviyelerde seviyelere yayılır. Error hunt seçeneği yalnızca B1 ve üstünde (ya da tüm seviyelerde) çıkar. `GET /tests?kind=` API'de duruyor.
+
 **Kapı:** Bir öğrenci seviyesini seçip 8 soruluk karışığı çözer, "Another mix" ile yeni sorularla devam eder; "All levels" her seviyeden soru getirir.
 
 ---

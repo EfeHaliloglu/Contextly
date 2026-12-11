@@ -69,6 +69,7 @@ class AttemptOut(BaseModel):
     status: AttemptStatus
     test: AttemptTestOut | None
     level: Level | None = None  # a mix: the level it draws from (None: every level)
+    question_kind: QuestionKind | None = None  # a mix of one question type (None: every type)
     started_at: datetime
     # Placement adds its questions one at a time, so `questions` can be shorter than this.
     total: int
@@ -176,6 +177,7 @@ class SummaryOut(BaseModel):
     kind: AttemptKind
     test: AttemptTestOut | None
     level: Level | None = None  # a mix: the level it drew from (None: every level)
+    question_kind: QuestionKind | None = None  # a mix of one question type (None: every type)
     score: int
     total: int
     best_before: int | None
