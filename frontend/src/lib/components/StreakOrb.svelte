@@ -11,7 +11,7 @@
 	const id = $props.id();
 </script>
 
-<figure class="orb" class:complete role="img" aria-label={copy.streak.label(days, Math.round(clamped * 100))}>
+<div class="orb" class:complete role="img" aria-label={copy.streak.label(days, Math.round(clamped * 100))}>
 	<svg viewBox="0 0 120 120" aria-hidden="true">
 		<defs>
 			<radialGradient id="{id}-core" cx="38%" cy="32%" r="70%">
@@ -32,11 +32,11 @@
 			transform="rotate(-90 60 60)"
 		/>
 	</svg>
-	<figcaption>
+	<span class="caption" aria-hidden="true">
 		<span class="count">{days}</span>
 		<span class="mono label">{copy.streak.days(days)}</span>
-	</figcaption>
-</figure>
+	</span>
+</div>
 
 <style>
 	.orb {
@@ -70,7 +70,7 @@
 	.complete .ring {
 		animation: breathe 3.2s var(--ease-in-out) infinite;
 	}
-	figcaption {
+	.caption {
 		position: relative;
 		display: grid;
 		justify-items: center;

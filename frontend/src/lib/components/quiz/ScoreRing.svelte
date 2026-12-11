@@ -30,7 +30,7 @@
 	const tone = $derived(score / Math.max(1, total) >= 0.75 ? 'pulse' : score / Math.max(1, total) >= 0.5 ? 'ion' : 'flare');
 </script>
 
-<figure class="ring {tone}" role="img" aria-label={copy.results.score(score, total)}>
+<div class="ring {tone}" role="img" aria-label={copy.results.score(score, total)}>
 	<svg viewBox="0 0 180 180" aria-hidden="true">
 		<circle class="track" cx="90" cy="90" r={R} />
 		<circle
@@ -43,10 +43,10 @@
 			transform="rotate(-90 90 90)"
 		/>
 	</svg>
-	<figcaption aria-hidden="true">
+	<span class="caption" aria-hidden="true">
 		<span class="num">{Math.round(shown)}</span><span class="of">/{total}</span>
-	</figcaption>
-</figure>
+	</span>
+</div>
 
 <style>
 	.ring {
@@ -81,7 +81,7 @@
 		stroke-linecap: round;
 		filter: drop-shadow(0 0 10px var(--tone));
 	}
-	figcaption {
+	.caption {
 		position: relative;
 		font-family: var(--font-display);
 		line-height: 1;

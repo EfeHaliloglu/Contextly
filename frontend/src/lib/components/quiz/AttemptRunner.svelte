@@ -25,6 +25,8 @@
 	import WordCard from '#lib/components/WordCard.svelte';
 	import { copy } from '#lib/copy/en.ts';
 	import { reduced } from '#lib/motion/motion.ts';
+	import { session } from '#lib/auth/session.svelte.ts';
+	import { play } from '#lib/sound.ts';
 	import { canSpeak, speakLines, stopSpeaking } from '#lib/speech.ts';
 	import type {
 		Attempt,
@@ -61,6 +63,8 @@
 	let index = $state(0);
 	let chosen = $state<number | null>(null);
 	let feedback = $state<Feedback | null>(null);
+	/** Said by screen readers after each answer (focus also moves to the verdict). */
+	let announcement = $state('');
 	let pending = $state(false);
 	let finishing = $state(false);
 	let results = $state<Record<number, boolean>>({});
@@ -131,6 +135,8 @@
 		if (!attempt || !question || feedback || pending) return;
 		chosen = optionId;
 		pending = true;
+		const sound = session.user?.sound_enabled ?? false;
+		play('select', sound);
 		try {
 			const result = await api.post<Feedback>(`/attempts/${attempt.id}/answers`, {
 				question_id: question.id,
@@ -139,6 +145,13 @@
 			});
 			feedback = result;
 			results = { ...results, [question.id]: result.is_correct };
+			play(result.is_correct ? 'correct' : 'wrong', sound);
+			announcement = copy.run.announce(
+				result.is_correct,
+				result.correct_text,
+				result.progress?.correct ?? Object.values(results).filter(Boolean).length,
+				result.progress?.answered ?? Object.keys(results).length
+			);
 			if (attempt && (result.next_question || result.progress)) {
 				attempt = {
 					...attempt,
@@ -181,6 +194,7 @@
 		if (i >= order.length) i = order.findIndex((q) => !(q.id in results));
 		index = i;
 		feedback = null;
+		announcement = '';
 		chosen = null;
 		shownAt = performance.now();
 		await tick();
@@ -293,6 +307,7 @@
 	</header>
 
 	<main id="main">
+		<p class="visually-hidden" role="status" data-testid="announcer">{announcement}</p>
 		{#if emptyMessage !== null && empty}
 			{@render empty(emptyMessage)}
 		{:else if loadError}

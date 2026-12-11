@@ -1,11 +1,14 @@
 <!--
 	Hub: a bento grid of what matters today. The next test (from the weakest skill),
 	words due for review, the streak and today's goal, 12 weeks of activity, accuracy by
-	skill and the word of the day. Without a level yet, the placement test comes first.
+	skill and the word of the day. Without a level yet, the placement test comes first; a
+	test in progress comes before a new one.
+	While data loads, each tile keeps about its final height, so nothing jumps (CLS).
 -->
 <script lang="ts">
 	import ArrowRight from 'phosphor-svelte/lib/ArrowRight';
 	import BookOpenText from 'phosphor-svelte/lib/BookOpenText';
+	import Hourglass from 'phosphor-svelte/lib/HourglassMedium';
 	import Stairs from 'phosphor-svelte/lib/Stairs';
 	import { api } from '#lib/api/client.ts';
 	import { session } from '#lib/auth/session.svelte.ts';
@@ -13,7 +16,6 @@
 	import GlassPanel from '#lib/components/GlassPanel.svelte';
 	import Heatmap from '#lib/components/Heatmap.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
-	import ResumeCard from '#lib/components/quiz/ResumeCard.svelte';
 	import SkillRadar from '#lib/components/SkillRadar.svelte';
 	import Skeleton from '#lib/components/Skeleton.svelte';
 	import StreakOrb from '#lib/components/StreakOrb.svelte';
@@ -26,6 +28,11 @@
 	import type { TestSummary, WordCard as Word } from '#lib/types/quiz.ts';
 
 	const word = api.get<Word>('/words/today');
+	let wordReady = $state(false);
+	word.then(
+		() => (wordReady = true),
+		() => (wordReady = true)
+	);
 	let stats = $state<Stats | null>(null);
 	let statsError = $state(false);
 	api.get<Stats>(`/me/stats?tz=${encodeURIComponent(timeZone())}`).then(
@@ -33,10 +40,14 @@
 		() => (statsError = true)
 	);
 	let inProgress = $state<TestSummary | null>(null);
-	api.get<TestSummary[]>('/tests').then(
-		(list) => (inProgress = list.find((t) => t.in_progress_attempt_id !== null) ?? null),
-		() => {}
-	);
+	let testsReady = $state(false);
+	api
+		.get<TestSummary[]>('/tests')
+		.then(
+			(list) => (inProgress = list.find((t) => t.in_progress_attempt_id !== null) ?? null),
+			() => {}
+		)
+		.finally(() => (testsReady = true));
 
 	const level = $derived(stats?.level ?? session.user?.level ?? null);
 	const next = $derived(stats?.next_test ?? null);
@@ -55,13 +66,9 @@
 	</Button>
 </PageHeader>
 
-{#if inProgress}
-	<div class="resume"><ResumeCard test={inProgress} /></div>
-{/if}
-
 <div class="bento">
 	<!-- Up next, or the placement test when there is no level yet -->
-	<section class="tile next" aria-labelledby="h-next" use:spotlight>
+	<section class="tile next" class:loading={!stats || !testsReady} aria-labelledby="h-next" use:spotlight>
 		{#if !session.user?.level && stats && !stats.level}
 			<span class="tile-icon" aria-hidden="true"><Stairs weight="duotone" /></span>
 			<h2 id="h-next" class="mono label">{copy.hub.placementTitle}</h2>
@@ -69,8 +76,18 @@
 			<div><Button href="/placement" size="lg">{copy.hub.placementCta}<ArrowRight weight="bold" aria-hidden="true" /></Button></div>
 		{:else}
 			<h2 id="h-next" class="mono label">{copy.hub.next}</h2>
-			{#if !stats}
+			{#if !stats || !testsReady}
 				<div class="stack"><Skeleton width="60%" height="32px" /><Skeleton width="80%" /><Skeleton width="30%" height="44px" /></div>
+			{:else if inProgress}
+				<span class="tile-icon signal" aria-hidden="true"><Hourglass weight="duotone" /></span>
+				<p class="title">{inProgress.title}</p>
+				<p class="muted">{copy.resume.title}.</p>
+				<div>
+					<Button href="/test/{inProgress.slug}" size="lg">
+						{copy.resume.action}<span class="visually-hidden">: {inProgress.title}</span>
+						<ArrowRight weight="bold" aria-hidden="true" />
+					</Button>
+				</div>
 			{:else if next}
 				<div class="tags">
 					<Tag tone="ion">{next.level}</Tag>
@@ -96,7 +113,7 @@
 	</section>
 
 	<!-- Streak and today's goal -->
-	<section class="tile streak" aria-labelledby="h-streak">
+	<section class="tile streak" class:loading={!stats} aria-labelledby="h-streak">
 		<h2 id="h-streak" class="mono label">{copy.hub.streak}</h2>
 		{#if stats}
 			<div class="orb-row">
@@ -113,7 +130,7 @@
 	</section>
 
 	<!-- Review -->
-	<section class="tile review" class:due={(stats?.due_words ?? 0) > 0} aria-labelledby="h-review">
+	<section class="tile review" class:loading={!stats} class:due={(stats?.due_words ?? 0) > 0} aria-labelledby="h-review">
 		<h2 id="h-review" class="mono label">{copy.hub.review}</h2>
 		{#if stats}
 			<p class="count" aria-hidden="true">{stats.due_words}</p>
@@ -131,7 +148,7 @@
 	</section>
 
 	<!-- Word of the day -->
-	<section class="tile word" aria-labelledby="h-word">
+	<section class="tile word" class:loading={!wordReady} aria-labelledby="h-word">
 		<h2 id="h-word" class="mono label">{copy.hub.wordOfDay}</h2>
 		{#await word}
 			<div class="stack"><Skeleton width="40%" height="28px" /><Skeleton /><Skeleton width="70%" /></div>
@@ -143,7 +160,7 @@
 	</section>
 
 	<!-- Activity -->
-	<section class="tile activity" aria-labelledby="h-activity">
+	<section class="tile activity" class:loading={!stats} aria-labelledby="h-activity">
 		<h2 id="h-activity" class="mono label">{copy.hub.activity}</h2>
 		{#if stats}
 			<Heatmap days={stats.heatmap} goal={stats.daily_goal} />
@@ -153,7 +170,7 @@
 	</section>
 
 	<!-- Skills -->
-	<section class="tile skills" aria-labelledby="h-skills">
+	<section class="tile skills" class:loading={!stats} aria-labelledby="h-skills">
 		<h2 id="h-skills" class="mono label">{copy.hub.skills}</h2>
 		{#if stats}
 			<SkillRadar skills={stats.skills} />
@@ -167,9 +184,6 @@
 {#if statsError}<p class="muted" role="status">{copy.error.lead}</p>{/if}
 
 <style>
-	.resume {
-		margin-bottom: var(--sp-5);
-	}
 	.bento {
 		display: grid;
 		grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -191,6 +205,28 @@
 		backdrop-filter: blur(20px) saturate(140%);
 		box-shadow: var(--shadow-panel);
 		min-width: 0;
+	}
+	/* About the height each tile has once loaded (measured with a new learner). */
+	.tile.loading {
+		min-height: var(--wait);
+	}
+	.next {
+		--wait: 18rem;
+	}
+	.streak {
+		--wait: 18rem;
+	}
+	.review {
+		--wait: 15rem;
+	}
+	.word {
+		--wait: 18.5rem;
+	}
+	.activity {
+		--wait: 18.5rem;
+	}
+	.skills {
+		--wait: 22rem;
 	}
 	.next {
 		grid-column: span 7;
@@ -225,6 +261,9 @@
 	.tile-icon {
 		font-size: 2.25rem;
 		color: var(--ion);
+	}
+	.tile-icon.signal {
+		color: var(--signal-ink);
 	}
 	.big {
 		font-size: var(--fs-lg);
@@ -292,6 +331,12 @@
 	@media (max-width: 720px) {
 		.bento > * {
 			grid-column: 1 / -1 !important;
+		}
+		.streak {
+			--wait: 20rem;
+		}
+		.word {
+			--wait: 26.5rem;
 		}
 	}
 </style>

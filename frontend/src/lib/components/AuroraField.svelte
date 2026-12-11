@@ -1,10 +1,11 @@
 <!--
 	Aurora: a slow field of light behind the app (raw WebGL2, no library).
 	- 30 fps cap, half resolution, stops while the tab is hidden
-	- reduced motion: one still frame; no WebGL2: a CSS gradient
+	- reduced motion: one still frame; no WebGL2, a phone or a slow device: a CSS gradient
 	Colors come from --aurora-a/b/c, so the theme decides the light.
 -->
 <script lang="ts">
+	import { lowPower, type DeviceHints } from '#lib/lexicon/capability.ts';
 	import { prefs } from '#lib/prefs/prefs.svelte.ts';
 
 	let { fixed = true }: { fixed?: boolean } = $props();
@@ -64,17 +65,45 @@ void main() {
 			: [0.3, 0.9, 0.95];
 	}
 
-	function compile(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader | null {
-		const shader = gl.createShader(type);
-		if (!shader) return null;
-		gl.shaderSource(shader, source);
-		gl.compileShader(shader);
-		return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null;
+	/** WebGL drawn by the CPU (no GPU: virtual machines, remote desktops) costs far more than
+	 * it gives: compiling the shader alone can block the page for a second. */
+	function softwareOnly(gl: WebGL2RenderingContext): boolean {
+		const info = gl.getExtension('WEBGL_debug_renderer_info');
+		const renderer = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '');
+		return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
 	}
 
-	// Start after the page is interactive: compiling the shader blocks the main thread.
+	/** Compile and link without asking for the result: asking blocks until the driver is done. */
+	function build(gl: WebGL2RenderingContext): WebGLProgram | null {
+		const program = gl.createProgram();
+		for (const [type, source] of [
+			[gl.VERTEX_SHADER, VERTEX],
+			[gl.FRAGMENT_SHADER, FRAGMENT]
+		] as const) {
+			const shader = gl.createShader(type);
+			if (!shader || !program) return null;
+			gl.shaderSource(shader, source);
+			gl.compileShader(shader);
+			gl.attachShader(program, shader);
+		}
+		gl.linkProgram(program);
+		return program;
+	}
+
+	/** Phones, slow devices and data savers get the CSS light: there, starting WebGL
+	 * freezes the page for a moment and the animation costs battery for little gain. */
+	function preferCss(): boolean {
+		const nav = navigator as Navigator & DeviceHints & { connection?: { saveData?: boolean } };
+		return matchMedia('(pointer: coarse)').matches || !!nav.connection?.saveData || lowPower(nav);
+	}
+
+	// Start after the page is interactive: even a parallel compile takes the GPU a moment.
 	let ready = $state(false);
 	$effect(() => {
+		if (preferCss()) {
+			mode = 'fallback';
+			return;
+		}
 		const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 200));
 		const cancel = window.cancelIdleCallback ?? clearTimeout;
 		const handle = idle(() => (ready = true), { timeout: 2500 });
@@ -84,20 +113,42 @@ void main() {
 	$effect(() => {
 		if (!canvas || !ready) return;
 		const gl = canvas.getContext('webgl2', { premultipliedAlpha: true, antialias: false });
-		const vs = gl && compile(gl, gl.VERTEX_SHADER, VERTEX);
-		const fs = gl && compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
-		const program = gl?.createProgram();
-		if (!gl || !vs || !fs || !program) {
+		if (gl && softwareOnly(gl)) {
+			gl.getExtension('WEBGL_lose_context')?.loseContext();
 			mode = 'fallback';
 			return;
 		}
-		gl.attachShader(program, vs);
-		gl.attachShader(program, fs);
-		gl.linkProgram(program);
-		if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+		const program = gl && build(gl);
+		if (!gl || !program) {
 			mode = 'fallback';
 			return;
 		}
+		// With KHR_parallel_shader_compile the driver compiles on its own thread; we look
+		// once a frame and start drawing when it is done, so the page never freezes.
+		const parallel = gl.getExtension('KHR_parallel_shader_compile');
+		let stop = () => gl.getExtension('WEBGL_lose_context')?.loseContext();
+		let wait = 0;
+		const el = canvas;
+		const whenLinked = () => {
+			if (parallel && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+				wait = requestAnimationFrame(whenLinked);
+				return;
+			}
+			if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+				mode = 'fallback';
+				return;
+			}
+			stop = start(gl, program, el);
+		};
+		whenLinked();
+		return () => {
+			cancelAnimationFrame(wait);
+			stop();
+		};
+	});
+
+	/** Draws the linked program; returns the clean-up. */
+	function start(gl: WebGL2RenderingContext, program: WebGLProgram, el: HTMLCanvasElement) {
 		gl.useProgram(program);
 		const buffer = gl.createBuffer();
 		gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -114,7 +165,6 @@ void main() {
 			c: gl.getUniformLocation(program, 'u_c')
 		};
 
-		const el = canvas;
 		const resize = () => {
 			const scale = Math.min(window.devicePixelRatio || 1, 2) * 0.5;
 			el.width = Math.max(1, Math.round(el.clientWidth * scale));
@@ -160,25 +210,28 @@ void main() {
 		observer.observe(el);
 		document.addEventListener('visibilitychange', sync);
 
-		// Nested effect: re-runs (only this part) when theme or motion changes.
-		$effect(() => {
-			void prefs.resolvedTheme;
-			void prefs.reducedMotion;
-			// Wait a tick so the new theme's CSS variables are applied.
-			queueMicrotask(() => {
-				applyColors();
-				resize();
-				sync();
+		// Re-runs (only this part) when theme or motion changes.
+		const untrack = $effect.root(() => {
+			$effect(() => {
+				void prefs.resolvedTheme;
+				void prefs.reducedMotion;
+				// Wait a tick so the new theme's CSS variables are applied.
+				queueMicrotask(() => {
+					applyColors();
+					resize();
+					sync();
+				});
 			});
 		});
 
 		return () => {
+			untrack();
 			cancelAnimationFrame(frame);
 			observer.disconnect();
 			document.removeEventListener('visibilitychange', sync);
 			gl.getExtension('WEBGL_lose_context')?.loseContext();
 		};
-	});
+	}
 </script>
 
 <div class="aurora" class:fixed data-state={mode} aria-hidden="true">

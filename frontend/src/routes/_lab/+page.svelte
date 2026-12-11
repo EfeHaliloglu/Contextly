@@ -28,6 +28,7 @@
 	import { copy } from '#lib/copy/en.ts';
 	import { decode } from '#lib/motion/motion.ts';
 	import { prefs, type MotionPref, type ThemePref } from '#lib/prefs/prefs.svelte.ts';
+	import { play } from '#lib/sound.ts';
 	import type { OptionState, WordCard as Word } from '#lib/types/quiz.ts';
 	import * as sample from './sample.ts';
 
@@ -313,6 +314,15 @@
 	<section aria-labelledby="s-placement">
 		<h2 id="s-placement" class="mono section">Placement result</h2>
 		<PlacementResult result={sample.placement} />
+	</section>
+
+	<section aria-labelledby="s-sounds">
+		<h2 id="s-sounds" class="mono section">Interface sounds</h2>
+		<div class="row">
+			<Button variant="secondary" onclick={() => play('select', true)}>Select</Button>
+			<Button variant="secondary" onclick={() => play('correct', true)}>Correct</Button>
+			<Button variant="secondary" onclick={() => play('wrong', true)}>Not quite</Button>
+		</div>
 	</section>
 </main>
 

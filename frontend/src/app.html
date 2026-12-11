@@ -15,6 +15,16 @@
 				if (m !== 'reduced' && m !== 'full') m = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full';
 				d.dataset.theme = t;
 				d.dataset.motion = m;
+				// Signed in (the CSRF cookie is there): ask for the session now, while the app
+				// code downloads, instead of after it.
+				if (/(?:^|; )ctx_csrf=/.test(document.cookie)) {
+					var l = document.createElement('link');
+					l.rel = 'preload';
+					l.as = 'fetch';
+					l.crossOrigin = 'anonymous';
+					l.href = '/api/v1/auth/session';
+					document.head.appendChild(l);
+				}
 			})();
 		</script>
 		%sveltekit.head%

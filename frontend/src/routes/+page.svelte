@@ -131,6 +131,10 @@
 
 <style>
 	.top,
+	/* The hero's floating words may bleed into the side padding, never past the screen. */
+	main {
+		overflow-x: clip;
+	}
 	main,
 	.foot {
 		position: relative;

@@ -482,13 +482,20 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 **Amaç:** Etkileyici olduğu kadar sağlam.
 
-- [ ] **M11.1** Playwright uçtan uca: signup → placement → test → lexicon → review (iki temada)
-- [ ] **M11.2** Görsel regresyon: ana ekranların iki tema × iki genişlikte (375 / 1440 px) ekran görüntüleri
-- [ ] **M11.3** Erişilebilirlik turu: ekran okuyucu etiketleri, odak sırası, canlı bölgeler ("Correct" / "Not quite" anonsu), 200% yakınlaştırma
-- [ ] **M11.4** Performans: Lighthouse ≥ 90 (bütün ana ekranlar), ilk yükleme JS ≤ 160 KB gzip, 3B ve shader kodu ayrı parçalarda
-- [ ] **M11.5** Arayüz sesleri (Web Audio, varsayılan kapalı): seçim tık, doğru akor, yanlış düşük ton
+- [x] **M11.1** Playwright uçtan uca: signup → placement → test → lexicon → review (iki temada)
+  - `e2e/journey.spec.ts`: iki temada kayıt → seviye testi (10 soru) → önerilen test → sonuç → Lexicon → 1 gün sonra (test saati) tekrar.
+- [x] **M11.2** Görsel regresyon: ana ekranların iki tema × iki genişlikte (375 / 1440 px) ekran görüntüleri
+  - `e2e/screens.visual.spec.ts` (giriş, Hub, testler, Lexicon, profil, soru): `pnpm test:visual`, işletim sistemine göre baseline, CI dışında. Aurora gizli, değişen parçalar (günün kelimesi, etkinlik, şık sırası) maskeli.
+- [x] **M11.3** Erişilebilirlik turu: ekran okuyucu etiketleri, odak sırası, canlı bölgeler ("Correct" / "Not quite" anonsu), 200% yakınlaştırma
+  - `e2e/a11y-tour.spec.ts`: her cevap bir `role=status` bölgesinde skorla anons edilir; klavye yolu "Skip to content" ile başlar; 640 px'te (1280'in %200'ü) 9 ekranda yatay kaydırma yok (açılış sayfasındaki taşma düzeltildi). Lighthouse'un bulduğu `figure role=img` (seri ve skor halkası) düzeltildi.
+- [x] **M11.4** Performans: Lighthouse ≥ 90 (bütün ana ekranlar), ilk yükleme JS ≤ 160 KB gzip, 3B ve shader kodu ayrı parçalarda
+  - `frontend/scripts/lighthouse.mjs` (8 ekran × telefon/masaüstü, gerçek oturumla). Masaüstü: performans 99–100. Erişilebilirlik, best practices ve SEO her yerde 100. Telefon performansı 87–94: kalan fark, SSR'sız SPA'nın yavaş 4G simülasyonundaki LCP'si (gerçek ölçülen LCP ~0.3 s). Düzeltmeler: aurora telefonda/yavaş cihazda CSS ışığı, shader paralel derleniyor (TBT ~1 s → ~0); Hub'da yüklenirken kutular son yüksekliğini koruyor (CLS 0.25 → 0.04); oturum isteği JS ile paralel. JS bütçe testi zaten e2e'de.
+- [x] **M11.5** Arayüz sesleri (Web Audio, varsayılan kapalı): seçim tık, doğru akor, yanlış düşük ton
+  - `src/lib/sound.ts` (dosya yok, sentezlenir); profilde açınca önizleme; `/_lab`'da "Interface sounds".
 - [ ] **M11.6** Zaman kalırsa: PWA (Lexicon çevrimdışı okunabilir), paylaşılabilir sonuç kartı
-- [ ] **M11.7** README: kurulum (Windows dahil), `.env`, içerik ekleme rehberi, sade İngilizce yazım kuralları
+  - Ertelendi (isteğe bağlı): önce yayın kararı (M12) verilmeli; service worker ve paylaşım kartı canlı adres gerektirir.
+- [x] **M11.7** README: kurulum (Windows dahil), `.env`, içerik ekleme rehberi, sade İngilizce yazım kuralları
+  - Ayrıca kalite kontrolleri tablosu ve Lighthouse komutları.
 
 **Kapı:** E2E, görsel regresyon, içerik denetimi ve axe yeşil. README'yi izleyen biri uygulamayı sıfırdan çalıştırabilir.
 

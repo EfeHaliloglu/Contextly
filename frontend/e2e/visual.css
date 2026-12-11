@@ -1,0 +1,5 @@
+/* Hidden in visual snapshots: the aurora moves and starts at a random shape. */
+.aurora,
+canvas {
+	visibility: hidden !important;
+}

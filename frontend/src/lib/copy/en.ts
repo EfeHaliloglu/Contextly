@@ -253,6 +253,8 @@ export const copy = {
 		start: 'Start'
 	},
 	run: {
+		announce: (correct: boolean, answer: string, score: number, answered: number) =>
+			`${correct ? 'Correct.' : `Not quite. The answer is “${answer}”.`} ${score} of ${answered} right so far.`,
 		exit: 'Leave test',
 		exitTitle: 'Leave this test?',
 		exitBody: 'Your answers so far are saved. You can come back and finish later.',

@@ -23,6 +23,7 @@
 	import { toasts } from '#lib/components/toasts.svelte.ts';
 	import { copy } from '#lib/copy/en.ts';
 	import { prefs, type MotionPref, type ThemePref } from '#lib/prefs/prefs.svelte.ts';
+	import { play } from '#lib/sound.ts';
 	import { relativePast } from '#lib/time.ts';
 	import type { DeviceSession } from '#lib/types/me.ts';
 
@@ -223,7 +224,10 @@
 			<Segmented
 				label={copy.profile.sound}
 				value={user?.sound_enabled ? 'on' : 'off'}
-				onchange={(v: string) => save({ sound_enabled: v === 'on' }, true)}
+				onchange={(v: string) => {
+					if (v === 'on') play('correct', true); // a preview of what the learner turns on
+					void save({ sound_enabled: v === 'on' }, true);
+				}}
 				options={[
 					{ value: 'off', label: copy.profile.off },
 					{ value: 'on', label: copy.profile.on }
