@@ -505,8 +505,10 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 - [x] **M12.1** Dockerfile: arayüz derlenir, FastAPI tarafından tek kökenden sunulur
   - `Dockerfile` (çok aşamalı, root olmayan kullanıcı, healthcheck) + `scripts/docker-start.sh` (migrasyon + içerik yükleme + uvicorn). CI'daki `docker` işi imajı derler, Postgres ile başlatır ve `scripts/smoke.py` duman testini çalıştırır. M12.2–M12.3 canlıya çıkma kararını ve hesapları bekliyor.
-- [ ] **M12.2** Render ücretsiz web servisi + Neon (veya Supabase) bağlantısı, `COOKIE_SECURE=true`, `/docs` kapalı
-- [ ] **M12.3** Canlıda duman testi: health, kayıt, bir test çözümü
+- [x] **M12.2** Render ücretsiz web servisi + Neon (veya Supabase) bağlantısı, `COOKIE_SECURE=true`, `/docs` kapalı
+  - https://contextly-svj7.onrender.com (Render, Frankfurt, ücretsiz, `render.yaml` Blueprint'i; her push'ta otomatik dağıtım). Veritabanı: Neon `lucky-poetry-05273881`, dal `production` (Postgres 18). HSTS ve CSP başlıkları canlıda var; `/docs` kapalı.
+- [x] **M12.3** Canlıda duman testi: health, kayıt, bir test çözümü
+  - `python scripts/smoke.py https://contextly-svj7.onrender.com` geçti (2026-12-11). Test kullanıcısı `smoke-…@example.com` canlı veritabanında kaldı.
 
 **Kapı:** Canlı adreste ilk kullanım akışı çalışır.
 
