@@ -157,8 +157,12 @@ test('the command palette opens with Ctrl+K and navigates', async ({ page }) => 
 	await input.fill('lex');
 	await page.keyboard.press('Enter');
 	await expect(page).toHaveURL(/\/lexicon$/);
+	// Let the page change (and its view transition) finish before the next shortcut.
+	await expect(page.getByRole('heading', { level: 1, name: 'Lexicon' })).toBeVisible();
+	await page.waitForLoadState('networkidle');
 
 	await page.keyboard.press('Control+k');
+	await expect(input).toBeFocused();
 	await input.fill('coffee');
 	await expect(page.getByRole('option', { name: /Coffee Break/ })).toBeVisible();
 	await page.keyboard.press('Escape');
