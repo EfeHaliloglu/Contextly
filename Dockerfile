@@ -24,11 +24,11 @@ ENV PYTHONUNBUFFERED=1 \
     PATH=/app/.venv/bin:$PATH
 WORKDIR /app/backend
 COPY backend/pyproject.toml backend/uv.lock ./
-RUN uv sync --locked --no-dev --no-install-project
+RUN uv sync --locked --no-dev --group content --no-install-project
 COPY backend/alembic.ini ./
 COPY backend/alembic/ ./alembic/
 COPY backend/app/ ./app/
-RUN uv sync --locked --no-dev
+RUN uv sync --locked --no-dev --group content
 COPY content/ /app/content/
 COPY --from=web /src/frontend/build /app/frontend/build
 COPY scripts/docker-start.sh /app/start.sh

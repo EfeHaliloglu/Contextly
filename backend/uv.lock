@@ -448,6 +448,10 @@ dependencies = [
 ]
 
 [package.dev-dependencies]
+content = [
+    { name = "textstat" },
+    { name = "wordfreq" },
+]
 dev = [
     { name = "brotli" },
     { name = "fonttools" },
@@ -480,6 +484,10 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
+content = [
+    { name = "textstat", specifier = ">=0.7.13" },
+    { name = "wordfreq", specifier = ">=3.1.1" },
+]
 dev = [
     { name = "brotli", specifier = ">=1.2.1" },
     { name = "fonttools", specifier = ">=4.69.1" },

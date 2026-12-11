@@ -62,7 +62,13 @@ asyncio_default_test_loop_scope = "session"
 testpaths = ["tests"]
 
 [dependency-groups]
+# The content checker (`contextly content check|import`); the Docker image installs it too.
+content = [
+    "textstat>=0.7.13",
+    "wordfreq>=3.1.1",
+]
 dev = [
+    { include-group = "content" },
     "brotli>=1.2.1",
     "fonttools>=4.69.1",
     "httpx>=0.29.0",
@@ -71,8 +77,6 @@ dev = [
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.7",
-    "textstat>=0.7.13",
     "time-machine>=3.6.0",
     "types-pyyaml>=6.0.12.20261206",
-    "wordfreq>=3.1.1",
 ]
