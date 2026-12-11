@@ -20,6 +20,7 @@
 	import { toasts } from '#lib/components/toasts.svelte.ts';
 	import { copy } from '#lib/copy/en.ts';
 	import { prefs } from '#lib/prefs/prefs.svelte.ts';
+	import type { Lexicon } from '#lib/types/lexicon.ts';
 	import type { TestSummary } from '#lib/types/quiz.ts';
 	import type { LayoutProps } from './$types';
 
@@ -55,6 +56,16 @@
 		);
 	});
 
+	// Lexicon words change often (tests, reviews): fetch them every time the palette opens.
+	let words = $state<Lexicon['entries']>([]);
+	$effect(() => {
+		if (!palette.open) return;
+		api.get<Lexicon>('/notebook').then(
+			(lexicon) => (words = lexicon.entries),
+			() => {}
+		);
+	});
+
 	const commands = $derived<PaletteCommand[]>([
 		...NAV.map((item) => ({
 			id: `page:${item.href}`,
@@ -69,6 +80,14 @@
 			hint: `${t.level} · ${t.question_count}`,
 			keywords: `${t.theme} ${t.level} ${t.description ?? ''}`,
 			run: () => goto(`/test/${t.slug}`)
+		})),
+		...words.map((e) => ({
+			id: `word:${e.word.slug}`,
+			group: 'words' as const,
+			label: e.word.headword,
+			hint: copy.lexicon.legend[e.status],
+			keywords: e.word.definition,
+			run: () => goto(`/lexicon?word=${encodeURIComponent(e.word.slug)}`)
 		})),
 		{
 			id: 'theme',

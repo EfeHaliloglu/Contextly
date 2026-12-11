@@ -27,6 +27,7 @@ from app.models import (
     User,
     Word,
 )
+from app.models.content import question_words
 from app.models.enums import AttemptKind, AttemptStatus, Level, NotebookSource, QuestionKind
 from app.schemas.quiz import (
     AnsweredOut,
@@ -46,11 +47,13 @@ from app.schemas.quiz import (
     TestSummaryOut,
     WordCardOut,
 )
-from app.services import lens
+from app.services import lens, lexicon
 
 SECONDS_PER_QUESTION = 25
 FIRST_REVIEW_AFTER = timedelta(days=1)
 DEMO_LEVELS = (Level.A2, Level.B1)
+REVIEW_MIN = 5
+REVIEW_MAX = 10
 _rng = random.SystemRandom()
 
 NOT_FOUND_TEST = AppError(404, "test_not_found", "We couldn't find that test.")
@@ -306,6 +309,67 @@ async def start_attempt(db: AsyncSession, user: User, slug: str) -> tuple[Attemp
     return await _attempt_out(db, attempt), True
 
 
+NOTHING_DUE = AppError(409, "nothing_due", "Nothing to review right now. Your words are resting.")
+
+
+async def start_review(db: AsyncSession, user: User, now: datetime) -> tuple[AttemptOut, bool]:
+    """A review built from the Lexicon: one question per due word (oldest first), 5-10 questions.
+
+    With fewer than five due words, the words due soonest fill the review up. Returns the
+    unfinished review instead, if there is one. Returns (attempt, created).
+    """
+    existing = await db.scalar(
+        select(Attempt).where(
+            Attempt.user_id == user.id,
+            Attempt.kind == AttemptKind.REVIEW,
+            Attempt.status == AttemptStatus.IN_PROGRESS,
+        )
+    )
+    if existing is not None:
+        return await _attempt_out(db, existing), False
+
+    entries = list(
+        await db.scalars(
+            select(NotebookEntry)
+            .where(NotebookEntry.user_id == user.id)
+            .order_by(NotebookEntry.due_at, NotebookEntry.word_id)
+        )
+    )
+    due = [e for e in entries if e.due_at <= now]
+    if not due:
+        raise NOTHING_DUE
+    targets = due[:REVIEW_MAX]
+    if len(targets) < REVIEW_MIN:
+        targets += [e for e in entries if e.due_at > now][: REVIEW_MIN - len(targets)]
+
+    rows = await db.execute(
+        select(question_words.c.word_id, Question)
+        .join(Question, Question.id == question_words.c.question_id)
+        .join(Test, Test.id == Question.test_id)
+        .where(
+            question_words.c.word_id.in_([e.word_id for e in targets]),
+            Question.retired_at.is_(None),
+            Test.is_published.is_(True),
+        )
+        .options(selectinload(Question.options))
+    )
+    by_word: dict[int, list[Question]] = {}
+    for word_id, question in rows:
+        by_word.setdefault(word_id, []).append(question)
+
+    chosen: list[Question] = []
+    for entry in targets:
+        options = [q for q in by_word.get(entry.word_id, []) if q not in chosen]
+        if options:
+            chosen.append(_rng.choice(options))
+    if not chosen:
+        raise NOTHING_DUE
+
+    attempt = await create_attempt(db, user, chosen, kind=AttemptKind.REVIEW)
+    await db.commit()
+    return await _attempt_out(db, attempt), True
+
+
 async def _owned_attempt(
     db: AsyncSession, user: User, attempt_id: uuid.UUID, *, lock: bool = False
 ) -> Attempt:
@@ -323,7 +387,7 @@ async def get_attempt(db: AsyncSession, user: User, attempt_id: uuid.UUID) -> At
 
 
 async def answer(
-    db: AsyncSession, user: User, attempt_id: uuid.UUID, body: AnswerIn
+    db: AsyncSession, user: User, attempt_id: uuid.UUID, body: AnswerIn, now: datetime
 ) -> FeedbackOut:
     attempt = await _owned_attempt(db, user, attempt_id, lock=True)
     if attempt.status != AttemptStatus.IN_PROGRESS:
@@ -367,7 +431,10 @@ async def answer(
             ).where(AttemptAnswer.attempt_id == attempt.id)
         )
     ).one()
-    in_lexicon = await _lexicon_ids(db, user.id, [w.id for w in question.words])
+    word_ids = [w.id for w in question.words]
+    if attempt.kind == AttemptKind.REVIEW:  # the schedule moves with every review answer
+        await lexicon.apply_review(db, user.id, word_ids, correct=chosen.is_correct, now=now)
+    in_lexicon = await _lexicon_ids(db, user.id, word_ids)
     await db.commit()
     return build_feedback(
         question,
@@ -442,11 +509,20 @@ async def finish(db: AsyncSession, user: User, attempt_id: uuid.UUID, now: datet
         attempt.score = sum(a.is_correct for a in answers.values())
         attempt.status = AttemptStatus.FINISHED
         attempt.finished_at = now
-        if attempt.kind != AttemptKind.REVIEW:  # review scheduling lives in the SRS (M8)
+        if attempt.kind != AttemptKind.REVIEW:  # reviews schedule words as they are answered
             await add_to_lexicon(db, user.id, wrong_words, now, NotebookSource.MISTAKE)
         await db.commit()
 
     test = await db.get(Test, attempt.test_id) if attempt.test_id else None
+    reviewed = []
+    if attempt.kind == AttemptKind.REVIEW:
+        reviewed = await lexicon.reviewed_words(
+            db,
+            user.id,
+            {qid: a.is_correct for qid, a in answers.items()},
+            {qid: list(q.words) for qid, q in questions.items()},
+        )
+        wrong_words = {}  # a review adds nothing: the words are already in the Lexicon
     in_lexicon = await _lexicon_ids(db, user.id, list(wrong_words))
     text_of = {o.id: o.text for q in questions.values() for o in q.options}
     correct_of = {q.id: next(o.text for o in q.options if o.is_correct) for q in questions.values()}
@@ -469,6 +545,7 @@ async def finish(db: AsyncSession, user: User, attempt_id: uuid.UUID, now: datet
             for qid in attempt.question_ids
         ],
         added_words=[word_card(w, w.id in in_lexicon) for w in wrong_words.values()],
+        reviewed=reviewed,
         finished_at=attempt.finished_at,
     )
 

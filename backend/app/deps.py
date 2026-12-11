@@ -2,7 +2,7 @@
 
 import uuid
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 from fastapi import Depends, Request
@@ -60,6 +60,19 @@ async def require_auth(request: Request, db: DB, settings: AppSettings) -> Auth:
 
 
 CurrentAuth = Annotated[Auth, Depends(require_auth)]
+
+
+def study_now(request: Request, auth: CurrentAuth) -> datetime:
+    """Now, for the Lexicon schedule (adding words, reviews).
+
+    Only with APP_ENV=test can a user's study clock run ahead (POST /_test/clock), so the
+    browser tests can check that a word comes back the next day. Auth always uses real time.
+    """
+    offsets: dict[uuid.UUID, timedelta] = request.app.state.study_offsets
+    return utcnow() + offsets.get(auth.user.id, timedelta())
+
+
+StudyNow = Annotated[datetime, Depends(study_now)]
 
 
 def client_ip(request: Request) -> str:

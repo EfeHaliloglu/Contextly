@@ -146,6 +146,16 @@ class SummaryQuestionOut(BaseModel):
     correct_text: str
 
 
+class ReviewedWordOut(BaseModel):
+    """A Lexicon word after a review: when it comes back."""
+
+    word_id: int
+    headword: str
+    is_correct: bool
+    interval_days: int
+    due_at: datetime
+
+
 class SummaryOut(BaseModel):
     attempt_id: uuid.UUID
     kind: AttemptKind
@@ -155,6 +165,7 @@ class SummaryOut(BaseModel):
     best_before: int | None
     questions: list[SummaryQuestionOut]
     added_words: list[WordCardOut]
+    reviewed: list[ReviewedWordOut] = []
     finished_at: datetime
 
 

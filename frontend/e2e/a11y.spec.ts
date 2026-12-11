@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { signUp, usePrefs } from './helpers.ts';
+import { lexiconEntry, missSomeWords, signUp, usePrefs } from './helpers.ts';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -69,6 +69,26 @@ for (const theme of ['dark', 'light'] as const) {
 		await page.setViewportSize({ width: 1280, height: 800 });
 		await page.goto('/tests');
 		await page.getByRole('heading', { name: 'Coffee Break' }).waitFor();
+		expect(await audit(page)).toEqual([]);
+	});
+
+	test(`a full Lexicon has no axe violations (${theme})`, async ({ page }) => {
+		await usePrefs(page, { theme, motion: 'full' });
+		await signUp(page);
+		const [word] = await missSomeWords(page);
+		for (const width of [1280, 375]) {
+			await page.setViewportSize({ width, height: 800 });
+			await page.goto('/lexicon');
+			await expect(lexiconEntry(page, word.headword)).toBeVisible();
+			expect({ width, violations: await audit(page) }).toEqual({ width, violations: [] });
+		}
+		await page.setViewportSize({ width: 1280, height: 800 });
+		await lexiconEntry(page, word.headword).click();
+		await expect(page.getByRole('dialog', { name: word.headword })).toBeVisible();
+		expect(await audit(page)).toEqual([]);
+		await page.keyboard.press('Escape');
+		await page.goto('/lexicon?view=stars');
+		await expect(page.getByRole('application')).toBeVisible();
 		expect(await audit(page)).toEqual([]);
 	});
 }

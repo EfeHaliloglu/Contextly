@@ -10,7 +10,7 @@ export const palette = new Palette();
 
 export type Command = {
 	id: string;
-	group: 'pages' | 'tests' | 'actions';
+	group: 'pages' | 'tests' | 'words' | 'actions';
 	label: string;
 	hint?: string;
 	keywords?: string;

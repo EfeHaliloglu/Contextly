@@ -15,6 +15,7 @@
 	import Tag from '#lib/components/Tag.svelte';
 	import WordCard from '#lib/components/WordCard.svelte';
 	import { copy } from '#lib/copy/en.ts';
+	import { relativeDay } from '#lib/time.ts';
 	import type { Summary, TestSummary } from '#lib/types/quiz.ts';
 
 	const id = $derived(page.params.id ?? '');
@@ -22,6 +23,7 @@
 	const tests = api.get<TestSummary[]>('/tests').catch(() => [] as TestSummary[]);
 
 	function verdict(s: Summary): string {
+		if (s.kind === 'review') return copy.review.resultsLead;
 		if (s.score === s.total) return copy.results.perfect;
 		if (s.score / s.total >= 0.6) return copy.results.good;
 		return copy.results.keepGoing;
@@ -42,7 +44,12 @@
 			<div class="stack"><Skeleton width="40%" height="32px" /><Skeleton /><Skeleton width="60%" /></div>
 		</GlassPanel>
 	{:then s}
-		<PageHeader eyebrow={copy.results.title} title={s.test?.title ?? copy.results.title} lead={verdict(s)} />
+		{@const review = s.kind === 'review'}
+		<PageHeader
+			eyebrow={copy.results.title}
+			title={s.test?.title ?? (review ? copy.review.title : copy.results.title)}
+			lead={verdict(s)}
+		/>
 
 		<GlassPanel as="section" glow={s.score === s.total ? 'pulse' : 'none'} aria-label={copy.results.title}>
 			<div class="top">
@@ -54,14 +61,21 @@
 					{#if s.best_before !== null}
 						<p class="muted">{copy.results.best(s.best_before, s.total)}</p>
 					{/if}
-					<p class="added">{copy.results.added(s.added_words.length)}</p>
+					{#if !review}<p class="added">{copy.results.added(s.added_words.length)}</p>{/if}
 					<div class="row">
+						{#if review}
+							<Button href="/lexicon" size="lg">
+								{copy.review.toLexicon}
+								<ArrowRight weight="bold" aria-hidden="true" />
+							</Button>
+						{/if}
 						{#if s.test}
 							<Button onclick={() => goto(`/test/${s.test!.slug}`)} size="lg">
 								{#snippet icon()}<ArrowClockwise weight="bold" />{/snippet}
 								{copy.results.again}
 							</Button>
 						{/if}
+						{#if !review}
 						{#await tests then list}
 							{@const n = nextTest(list, s.test?.slug)}
 							{#if n}
@@ -71,6 +85,7 @@
 								</Button>
 							{/if}
 						{/await}
+						{/if}
 						<Button href="/tests" variant="ghost" size="lg">{copy.results.allTests}</Button>
 					</div>
 				</div>
@@ -104,6 +119,23 @@
 			</ol>
 		</section>
 
+		{#if s.reviewed.length}
+			<section aria-labelledby="r-schedule">
+				<h2 id="r-schedule" class="mono section">{copy.review.schedule}</h2>
+				<ul class="schedule">
+					{#each s.reviewed as r (r.word_id)}
+						<li class:good={r.is_correct} class:bad={!r.is_correct}>
+							<span class="hw">{r.headword}</span>
+							<span class="mono when">
+								<span class="visually-hidden">{r.is_correct ? copy.feedback.correctBadge : copy.feedback.wrongBadge}, </span>
+								{copy.review.back(relativeDay(r.due_at))}
+							</span>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		{/if}
+
 		{#if s.added_words.length}
 			<section aria-labelledby="r-words">
 				<h2 id="r-words" class="mono section">{copy.results.added(s.added_words.length)}</h2>
@@ -129,6 +161,36 @@
 		width: min(920px, 100%);
 		margin: 0 auto;
 		padding: var(--sp-7) var(--sp-4) var(--sp-8);
+	}
+	.schedule {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+		gap: var(--sp-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.schedule li {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: var(--sp-3);
+		padding: var(--sp-3) var(--sp-4);
+		border-radius: var(--radius);
+		border: 1px solid var(--line);
+		border-left: 3px solid var(--pulse);
+		background: var(--panel);
+	}
+	.schedule li.bad {
+		border-left-color: var(--flare);
+	}
+	.schedule .hw {
+		font-family: var(--font-display);
+		font-weight: 600;
+	}
+	.schedule .when {
+		color: var(--text-muted);
+		font-size: 0.7rem;
 	}
 	.stack {
 		display: grid;

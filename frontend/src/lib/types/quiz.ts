@@ -102,5 +102,14 @@ export type Summary = {
 		correct_text: string;
 	}[];
 	added_words: WordCard[];
+	reviewed: ReviewedWord[];
 	finished_at: string;
+};
+
+export type ReviewedWord = {
+	word_id: number;
+	headword: string;
+	is_correct: boolean;
+	interval_days: number;
+	due_at: string;
 };

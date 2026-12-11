@@ -53,6 +53,11 @@
 	}
 
 	const states: OptionState[] = ['idle', 'selected', 'correct', 'wrong', 'dimmed'];
+
+	// The Constellation (three.js) loads only when asked, so the lab's first load stays small.
+	let stars = $state<Promise<typeof import('#lib/lexicon/Constellation.svelte')> | null>(null);
+	let starPick = $state<string | null>(null);
+	const starSample = sample.starWords(100);
 </script>
 
 <svelte:head>
@@ -265,6 +270,24 @@
 				<WordCard {word} onadd={addWord} />
 			{/each}
 		</div>
+	</section>
+
+	<section aria-labelledby="s-stars">
+		<h2 id="s-stars" class="mono section">Lexicon · Constellation (100 words)</h2>
+		{#if !stars}
+			<Button variant="secondary" onclick={() => (stars = import('#lib/lexicon/Constellation.svelte'))}>
+				Light up the Constellation
+			</Button>
+		{:else}
+			{#await stars then { default: Constellation }}
+				<Constellation
+					words={starSample}
+					onopen={(id) => (starPick = starSample.find((w) => w.id === id)?.headword ?? null)}
+					onslow={() => toasts.push('Under 24 fps: the Lexicon would show the list here.', 'info')}
+				/>
+			{/await}
+			<p class="muted" aria-live="polite">{starPick ? `Opened: ${starPick}` : 'Click a star or use the arrow keys and Enter.'}</p>
+		{/if}
 	</section>
 
 	<section aria-labelledby="s-progress">

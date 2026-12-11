@@ -11,39 +11,12 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.content.checker import check_bank
-from app.content.importer import import_bank
-from app.core.cookies import CSRF_COOKIE
-from app.core.paths import CONTENT_DIR
 from app.models import NotebookEntry, Question
 from app.services import lens
-from tests.conftest import make_client
+from tests.conftest import make_client, register
 
 B1 = "b1-series-night"
 A2 = "a2-coffee-break"
-
-
-async def _register(client: AsyncClient, email: str) -> None:
-    response = await client.post(
-        "/api/v1/auth/register",
-        json={"display_name": "Learner", "email": email, "password": "long enough pass"},
-    )
-    assert response.status_code == 201, response.text
-    client.headers["x-csrf-token"] = client.cookies[CSRF_COOKIE]
-
-
-@pytest.fixture
-async def bank(db: AsyncSession) -> AsyncSession:
-    await import_bank(db, check_bank(CONTENT_DIR))
-    await db.commit()
-    return db
-
-
-@pytest.fixture
-async def learner(bank: AsyncSession) -> Any:
-    async with make_client() as c:
-        await _register(c, "learner@example.com")
-        yield c
 
 
 @pytest.fixture
@@ -251,7 +224,7 @@ async def test_options_are_shuffled_per_attempt(bank: AsyncSession) -> None:
     orders = set()
     for n in range(6):
         async with make_client() as c:
-            await _register(c, f"shuffle{n}@example.com")
+            await register(c, f"shuffle{n}@example.com")
             attempt = await start(c)
             orders.add(tuple(tuple(o["id"] for o in q["options"]) for q in attempt["questions"]))
     assert len(orders) > 1
@@ -260,7 +233,7 @@ async def test_options_are_shuffled_per_attempt(bank: AsyncSession) -> None:
 async def test_someone_elses_attempt_is_not_found(learner: AsyncClient, bank: AsyncSession) -> None:
     attempt = await start(learner)
     async with make_client() as other:
-        await _register(other, "other@example.com")
+        await register(other, "other@example.com")
         assert (await other.get(f"/api/v1/attempts/{attempt['id']}")).status_code == 404
         assert (await answer(other, attempt, 0)).status_code == 404
 

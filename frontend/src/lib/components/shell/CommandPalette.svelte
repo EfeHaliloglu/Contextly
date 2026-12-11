@@ -17,7 +17,7 @@
 
 	const results = $derived(filterCommands(commands, query));
 	const groups = $derived(
-		(['pages', 'tests', 'actions'] as const)
+		(['pages', 'tests', 'words', 'actions'] as const)
 			.map((g) => ({ group: g, items: results.filter((c) => c.group === g) }))
 			.filter((g) => g.items.length)
 	);

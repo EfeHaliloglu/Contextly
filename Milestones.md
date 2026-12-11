@@ -433,13 +433,15 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 **Amaç:** Yanlışlar boşa gitmez; kelimeler doğru zamanda geri gelir.
 
-- [ ] **M8.1** SM-2 servisi (Roadmap'teki kurallar: 1 → 3 → 8 → 20 gün, `ease` en az 1.3, 30 günü geçen kelime "learned" sayılır) ve birim testleri
-- [ ] **M8.2** Lexicon API: `GET /notebook` (`due=true`), `POST /notebook`, `DELETE /notebook/{word_id}`, `POST /review`
-- [ ] **M8.3** `/lexicon` liste görünümü: A–Z sözlük düzeni, arama, filtreler (Due / Learning / Learned)
-- [ ] **M8.4** `/lexicon` **Constellation** görünümü (Threlte, lazy). Her kelime bir yıldızdır: parlaklık = ustalık, ion nabzı = tekrar zamanı geldi, aynı testten gelen kelimeler ince çizgilerle bağlı. Döndürülebilir ve tıklanabilir (WordCard açılır). Düşük güçte veya reduced-motion'da otomatik olarak listeye döner
-- [ ] **M8.5** `/review`: Lexicon'dan kurulan 5–10 soruluk tekrar testi (M6 bileşenleriyle)
+- [x] **M8.1** SM-2 servisi (Roadmap'teki kurallar: 1 → 3 → 8 → 20 gün, `ease` en az 1.3, 30 günü geçen kelime "learned" sayılır) ve birim testleri
+- [x] **M8.2** Lexicon API: `GET /notebook` (`due=true`), `POST /notebook`, `DELETE /notebook/{word_id}`, `POST /review`
+- [x] **M8.3** `/lexicon` liste görünümü: A–Z sözlük düzeni, arama, filtreler (Due / Learning / Learned)
+- [x] **M8.4** `/lexicon` **Constellation** görünümü (Threlte, lazy). Her kelime bir yıldızdır: parlaklık = ustalık, ion nabzı = tekrar zamanı geldi, aynı testten gelen kelimeler ince çizgilerle bağlı. Döndürülebilir ve tıklanabilir (WordCard açılır). Düşük güçte veya reduced-motion'da otomatik olarak listeye döner
+- [x] **M8.5** `/review`: Lexicon'dan kurulan 5–10 soruluk tekrar testi (M6 bileşenleriyle)
 
 **Kapı:** Yanlış cevaplanan kelime, saat bir gün ileri alındığında `/review`'da görünür. Constellation 100 kelimede orta seviye dizüstünde ≥ 50 fps çalışır.
+
+*Ölçüm: saat senaryosu hem backend testinde (time-machine) hem tarayıcıda doğrulandı. Tarayıcı testi için `APP_ENV=test` iken açılan `POST /_test/clock` eklendi; yalnızca o kullanıcının tekrar saatini ileri alır, auth gerçek saati kullanmaya devam eder (canlıda bu uç nokta yok, testle doğrulandı). Constellation 100 kelimede yerelde 178–180 fps (sahnenin kendi sayacı, `data-fps`). Liste görünümü ilk yükleme 83.8 KB gzip; three.js yalnızca Constellation açılınca gelen ayrı parçada (196 KB gzip). WebGL2 yoksa, reduced-motion açıksa, cihaz zayıfsa (≤ 2 çekirdek / ≤ 2 GB) ya da 3 saniye boyunca 24 fps'in altında kalırsa liste gösterilir ve nedeni yazılır. Eklendi: komut paletinde Lexicon kelimeleri aranabilir (M5.6'daki "M8'den sonra" maddesi).*
 
 ---
 

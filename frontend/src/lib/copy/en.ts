@@ -47,6 +47,7 @@ export const copy = {
 		listenSlow: 'Listen slowly',
 		add: 'Add to Lexicon',
 		added: 'In your Lexicon',
+		addedToast: (w: string) => `“${w}” is in your Lexicon now.`,
 		origin: 'Origin',
 		example: 'Example'
 	},
@@ -153,6 +154,7 @@ export const copy = {
 		pages: 'Pages',
 		tests: 'Tests',
 		actions: 'Actions',
+		words: 'Your words',
 		themeDark: 'Switch to Deep Field (dark)',
 		themeLight: 'Switch to Daylight (light)',
 		motionReduce: 'Reduce motion',
@@ -241,7 +243,68 @@ export const copy = {
 	lexicon: {
 		title: 'Lexicon',
 		lead: 'Words you missed or saved come here. Review them before you forget.',
-		empty: 'Your Lexicon is empty for now. Answer a few questions and it will grow.'
+		empty: 'Your Lexicon is empty for now. Answer a few questions and it will grow.',
+		counts: { due: 'Due now', learning: 'Learning', learned: 'Learned' },
+		review: (n: number) => `Review ${n} word${n === 1 ? '' : 's'}`,
+		nothingDue: 'Nothing to review right now.',
+		nextDue: (when: string) => `Next review ${when}.`,
+		view: 'View',
+		views: { list: 'List', stars: 'Constellation' },
+		search: 'Search your words',
+		filter: 'Show',
+		filters: { all: 'All', due: 'Due', learning: 'Learning', learned: 'Learned' },
+		noMatch: 'No words match. Try another search.',
+		status: {
+			due: 'Due now',
+			learning: (when: string) => `Back ${when}`,
+			learned: 'Learned'
+		},
+		mastery: (p: number) => `Mastery ${p}%`,
+		remove: 'Remove from Lexicon',
+		removed: (w: string) => `“${w}” is out of your Lexicon.`,
+		removeTitle: (w: string) => `Remove “${w}”?`,
+		removeBody: 'Its review schedule is lost. You can add it again from any word card.',
+		keep: 'Keep it',
+		fromTests: 'From',
+		lapses: (n: number) => `Missed ${n} time${n === 1 ? '' : 's'} in review`,
+		starsLabel: (n: number) =>
+			`Constellation of your ${n} word${n === 1 ? '' : 's'}. The list view shows the same words.`,
+		starsHint: 'Drag to turn. Click a star to open its word. Brighter stars are words you know better; pulsing stars are due.',
+		starsFallback: 'The Constellation needs more graphics power, so here is the list.',
+		starsReduced: 'Reduced motion is on, so the list is shown.',
+		legend: { due: 'Due', learning: 'Learning', learned: 'Learned' },
+		legendLabel: 'Star colours',
+		loadingStars: 'Lighting up your stars…',
+		emptyTitle: 'tabula rasa',
+		emptyBody: 'Your Lexicon is empty. Finish a test and words you miss will land here.',
+		countsLabel: 'Your Lexicon in numbers',
+		total: (n: number) => `${n} word${n === 1 ? '' : 's'}`,
+		shown: (n: number, total: number) => `${n} of ${total} word${total === 1 ? '' : 's'}`,
+		facts: {
+			status: 'Status',
+			mastery: 'Mastery',
+			from: 'From',
+			added: 'Added',
+			reviews: 'Reviews'
+		},
+		reviews: (reps: number, lapses: number) =>
+			`${reps} right in a row${lapses ? ` · missed ${lapses} time${lapses === 1 ? '' : 's'}` : ''}`,
+		addedOn: (when: string) => when,
+		removeConfirm: 'Remove',
+		reviewNow: 'Review now',
+		notFound: 'That word is not in your Lexicon.'
+	},
+	review: {
+		title: 'Review',
+		label: 'Review · Lexicon',
+		emptyTitle: 'All caught up',
+		emptyBody: 'Your words are resting. Come back when they are due, or take a new test.',
+		toLexicon: 'Open your Lexicon',
+		toTests: 'Take a test',
+		resultsLead: 'Words you knew come back later. Words you missed come back tomorrow.',
+		schedule: 'When each word comes back',
+		back: (when: string) => `back ${when}`,
+		again: 'Review more'
 	},
 	profile: {
 		title: 'Profile',
@@ -254,6 +317,7 @@ export const copy = {
 		showPassword: 'Show password',
 		hidePassword: 'Hide password',
 		loading: 'Loading…',
-		dismiss: 'Dismiss'
+		dismiss: 'Dismiss',
+		back: 'Go back'
 	}
 } as const;

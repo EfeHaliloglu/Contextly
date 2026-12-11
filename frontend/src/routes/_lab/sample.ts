@@ -114,3 +114,20 @@ export function activity(goal: number): { date: string; count: number }[] {
 	}
 	return out;
 }
+
+const STAR_WORDS =
+	'turn in,exhausted,awkward,bargain,commute,deadline,errand,fluent,grateful,hesitate,itinerary,jet lag,keen,leftovers,mild,nap,overdue,polite,queue,rush,shy,tidy,upset,vague,worth,yawn,zone,break down,run out,look after'.split(
+		','
+	);
+
+/** n fake Lexicon words for the Constellation demo (and the 100-star fps check). */
+export function starWords(n: number) {
+	const statuses = ['learning', 'learning', 'due', 'learned'] as const;
+	return Array.from({ length: n }, (_, i) => ({
+		id: i + 1,
+		headword: STAR_WORDS[i % STAR_WORDS.length] + (i < STAR_WORDS.length ? '' : ` ${Math.floor(i / STAR_WORDS.length) + 1}`),
+		status: statuses[(i * 7) % 4],
+		mastery: ((i * 37) % 100) / 100,
+		tests: [`test-${i % 9}`, ...(i % 11 === 0 ? [`test-${(i + 3) % 9}`] : [])]
+	}));
+}
