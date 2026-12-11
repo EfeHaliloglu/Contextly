@@ -39,6 +39,8 @@ from app.schemas.quiz import (
     LineOut,
     OptionOut,
     OtherOptionOut,
+    PlacementOut,
+    PlacementStepOut,
     ProgressOut,
     QuestionOut,
     SolvedOut,
@@ -47,7 +49,7 @@ from app.schemas.quiz import (
     TestSummaryOut,
     WordCardOut,
 )
-from app.services import lens, lexicon
+from app.services import lens, lexicon, placement
 
 SECONDS_PER_QUESTION = 25
 FIRST_REVIEW_AFTER = timedelta(days=1)
@@ -242,6 +244,7 @@ async def _attempt_out(db: AsyncSession, attempt: Attempt) -> AttemptOut:
         status=attempt.status,
         test=_attempt_test(test),
         started_at=attempt.started_at,
+        total=attempt.total,
         questions=[
             question_out(questions[qid], attempt.option_order[str(qid)])
             for qid in attempt.question_ids
@@ -266,6 +269,7 @@ async def create_attempt(
     *,
     kind: AttemptKind,
     test: Test | None = None,
+    total: int | None = None,
 ) -> Attempt:
     attempt = Attempt(
         user_id=user.id,
@@ -273,7 +277,7 @@ async def create_attempt(
         kind=kind,
         question_ids=[q.id for q in questions],
         option_order={str(q.id): shuffled_option_ids(q) for q in questions},
-        total=len(questions),
+        total=total or len(questions),
     )
     db.add(attempt)
     await db.flush()
@@ -370,6 +374,61 @@ async def start_review(db: AsyncSession, user: User, now: datetime) -> tuple[Att
     return await _attempt_out(db, attempt), True
 
 
+NO_QUESTIONS = AppError(409, "no_questions", "There are no questions to ask yet.")
+
+
+async def start_placement(db: AsyncSession, user: User) -> tuple[AttemptOut, bool]:
+    """Start the placement test (first question at A2), or return the unfinished one."""
+    existing = await db.scalar(
+        select(Attempt).where(
+            Attempt.user_id == user.id,
+            Attempt.kind == AttemptKind.PLACEMENT,
+            Attempt.status == AttemptStatus.IN_PROGRESS,
+        )
+    )
+    if existing is not None:
+        return await _attempt_out(db, existing), False
+    first = await placement.pick_question(db, placement.START, ())
+    if first is None:
+        raise NO_QUESTIONS
+    attempt = await create_attempt(
+        db, user, [first], kind=AttemptKind.PLACEMENT, total=placement.QUESTIONS
+    )
+    await db.commit()
+    return await _attempt_out(db, attempt), True
+
+
+async def _placement_next(
+    db: AsyncSession, attempt: Attempt, question: Question, correct: bool, answered: int
+) -> Question | None:
+    """Add the next placement question to the attempt; None when the walk is over."""
+    if answered >= attempt.total:
+        return None
+    level = (await placement.levels_of(db, [question.id]))[question.id]
+    nxt = await placement.pick_question(
+        db, placement.step(level, correct), set(attempt.question_ids)
+    )
+    if nxt is None:  # the bank ran out: the walk ends here
+        attempt.total = answered
+        return None
+    attempt.question_ids = [*attempt.question_ids, nxt.id]
+    attempt.option_order = {**attempt.option_order, str(nxt.id): shuffled_option_ids(nxt)}
+    return nxt
+
+
+async def _placement_result(
+    db: AsyncSession, attempt: Attempt, answers: dict[int, AttemptAnswer]
+) -> PlacementOut:
+    levels = await placement.levels_of(db, attempt.question_ids)
+    steps = [
+        (levels[qid], answers[qid].is_correct) for qid in attempt.question_ids if qid in answers
+    ]
+    return PlacementOut(
+        level=placement.estimate(steps),
+        steps=[PlacementStepOut(level=lv, is_correct=ok) for lv, ok in steps],
+    )
+
+
 async def _owned_attempt(
     db: AsyncSession, user: User, attempt_id: uuid.UUID, *, lock: bool = False
 ) -> Attempt:
@@ -434,14 +493,20 @@ async def answer(
     word_ids = [w.id for w in question.words]
     if attempt.kind == AttemptKind.REVIEW:  # the schedule moves with every review answer
         await lexicon.apply_review(db, user.id, word_ids, correct=chosen.is_correct, now=now)
+    nxt = None
+    if attempt.kind == AttemptKind.PLACEMENT:
+        nxt = await _placement_next(db, attempt, question, chosen.is_correct, answered)
     in_lexicon = await _lexicon_ids(db, user.id, word_ids)
     await db.commit()
-    return build_feedback(
+    feedback = build_feedback(
         question,
         chosen,
         in_lexicon,
         ProgressOut(answered=answered, correct=correct, total=attempt.total),
     )
+    if nxt is not None:
+        feedback.next_question = question_out(nxt, attempt.option_order[str(nxt.id)])
+    return feedback
 
 
 async def add_to_lexicon(
@@ -480,12 +545,15 @@ async def finish(db: AsyncSession, user: User, attempt_id: uuid.UUID, now: datet
             select(AttemptAnswer).where(AttemptAnswer.attempt_id == attempt.id)
         )
     }
-    missing = [qid for qid in attempt.question_ids if qid not in answers]
+    missing = max(
+        len([qid for qid in attempt.question_ids if qid not in answers]),
+        attempt.total - len(answers),
+    )
     if missing and attempt.status == AttemptStatus.IN_PROGRESS:
         raise AppError(
             409,
             "unanswered_questions",
-            f"Answer all questions first ({len(missing)} left).",
+            f"Answer all questions first ({missing} left).",
         )
 
     questions = await _load_questions(db, attempt.question_ids)
@@ -505,12 +573,21 @@ async def finish(db: AsyncSession, user: User, attempt_id: uuid.UUID, now: datet
             )
         )
 
+    result = None
+    if attempt.kind == AttemptKind.PLACEMENT:
+        result = await _placement_result(db, attempt, answers)
+        # Placement questions go above and below the learner's level on purpose:
+        # its mistakes say where the level is, not which words to learn.
+        wrong_words = {}
+
     if attempt.status == AttemptStatus.IN_PROGRESS:
         attempt.score = sum(a.is_correct for a in answers.values())
         attempt.status = AttemptStatus.FINISHED
         attempt.finished_at = now
-        if attempt.kind != AttemptKind.REVIEW:  # reviews schedule words as they are answered
+        if attempt.kind == AttemptKind.NORMAL:  # reviews schedule words as they are answered
             await add_to_lexicon(db, user.id, wrong_words, now, NotebookSource.MISTAKE)
+        if result is not None:
+            user.level = result.level
         await db.commit()
 
     test = await db.get(Test, attempt.test_id) if attempt.test_id else None
@@ -546,6 +623,7 @@ async def finish(db: AsyncSession, user: User, attempt_id: uuid.UUID, now: datet
         ],
         added_words=[word_card(w, w.id in in_lexicon) for w in wrong_words.values()],
         reviewed=reviewed,
+        placement=result,
         finished_at=attempt.finished_at,
     )
 

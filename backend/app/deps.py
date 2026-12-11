@@ -41,6 +41,7 @@ Limiter = Annotated[LoginLimiter, Depends(get_limiter)]
 class Auth:
     user: User
     access_expires_at: datetime
+    family_id: uuid.UUID | None = None  # the session (refresh chain) of this device
 
 
 async def require_auth(request: Request, db: DB, settings: AppSettings) -> Auth:
@@ -56,7 +57,12 @@ async def require_auth(request: Request, db: DB, settings: AppSettings) -> Auth:
     user = await db.get(User, uuid.UUID(claims["sub"]))
     if user is None:
         raise AppError(401, "not_authenticated", "Please log in.", clear_auth=True)
-    return Auth(user=user, access_expires_at=datetime.fromtimestamp(claims["exp"], UTC))
+    family = claims.get("fam")
+    return Auth(
+        user=user,
+        access_expires_at=datetime.fromtimestamp(claims["exp"], UTC),
+        family_id=uuid.UUID(family) if family else None,
+    )
 
 
 CurrentAuth = Annotated[Auth, Depends(require_auth)]

@@ -17,8 +17,8 @@ export const copy = {
 		error_hunt: 'Error hunt'
 	},
 	question: {
-		label: (kind: string, level: string, n: number, total: number) =>
-			`${kind} · ${level} · ${n}/${total}`,
+		label: (kind: string, level: string | null, n: number, total: number) =>
+			level ? `${kind} · ${level} · ${n}/${total}` : `${kind} · ${n}/${total}`,
 		blank: 'blank',
 		options: 'Choose an answer',
 		progress: (n: number, total: number) => `Question ${n} of ${total}`
@@ -176,7 +176,72 @@ export const copy = {
 		greeting: (name: string) => `Hello, ${name}.`,
 		lead: 'A few questions a day keep new words in your head.',
 		wordOfDay: 'Word of the day',
-		start: 'Choose a test'
+		start: 'Choose a test',
+		level: (level: string) => `Level ${level}`,
+		next: 'Up next',
+		nextWhy: (skill: string) => `It practises ${skill.toLowerCase()}, your weakest skill so far.`,
+		nextFits: 'A good test for your level.',
+		nextNone: 'You have tried every test. Pick one to do better.',
+		startTest: 'Start',
+		review: 'Review',
+		dueSome: (n: number) => `${n} word${n === 1 ? ' is' : 's are'} ready for review.`,
+		dueNone: 'No words to review now. Words you miss come back here.',
+		reviewCta: 'Review now',
+		streak: 'Streak',
+		today: (n: number, goal: number) => `${n} of ${goal} questions today`,
+		goalMet: 'Today’s goal is done.',
+		bestStreak: (n: number) => `Best: ${n} day${n === 1 ? '' : 's'}`,
+		skills: 'Skills',
+		skillsEmpty: 'Answer a few questions and your skills show up here.',
+		skillsSummary: (parts: string) => `Accuracy by skill: ${parts}.`,
+		skillPart: (skill: string, percent: number | null) =>
+			percent === null ? `${skill}: not tried yet` : `${skill}: ${percent}%`,
+		activity: 'Activity',
+		placementTitle: 'Find your level',
+		placementBody: 'Ten short questions tell us where to start. It takes about four minutes.',
+		placementCta: 'Start placement'
+	},
+	placement: {
+		eyebrow: 'Placement',
+		title: 'Find your level',
+		lead: 'Ten short questions. They get harder when you are right and easier when you are not. At the end you get your level, from A1 to C1.',
+		facts: ['10 questions', 'About 4 minutes', 'You can stop and come back'],
+		start: 'Start',
+		resume: 'Continue',
+		skip: 'Skip for now',
+		skipNote: 'If you skip, you start at A2. You can take the placement test later from your profile.',
+		current: (level: string) => `Your level now is ${level}. A new result will replace it.`,
+		label: 'Placement',
+		resultEyebrow: 'Your level',
+		resultLead: 'This is where your answers settled. Tests at this level should feel right: not too easy, not too hard.',
+		walk: 'How the questions moved',
+		walkSummary: (steps: string) => `Question levels, in order: ${steps}.`,
+		stepRight: 'right',
+		stepWrong: 'wrong',
+		toHub: 'Go to your Hub',
+		firstTest: 'Take your first test',
+		levels: {
+			A1: {
+				name: 'Beginner',
+				body: 'You know some everyday words and very simple phrases. You can say hello, ask simple questions and understand slow, clear speech.'
+			},
+			A2: {
+				name: 'Elementary',
+				body: 'You can talk about everyday things like shopping, work, family and your town. Short, simple conversations are fine for you.'
+			},
+			B1: {
+				name: 'Intermediate',
+				body: 'You can deal with most everyday situations. You follow the main points of clear speech about things you know, and you can explain your ideas simply.'
+			},
+			B2: {
+				name: 'Upper intermediate',
+				body: 'You can talk with native speakers without much effort. You understand the main ideas of harder texts and can give a clear opinion.'
+			},
+			C1: {
+				name: 'Advanced',
+				body: 'You use English easily for work, study and social life. You understand long, difficult texts and notice meanings that are not said directly.'
+			}
+		}
 	},
 	tests: {
 		title: 'Tests',
@@ -310,7 +375,38 @@ export const copy = {
 		title: 'Profile',
 		account: 'Account',
 		appearance: 'Appearance',
-		session: 'Sessions'
+		session: 'Sessions',
+		learning: 'Learning',
+		level: 'Level',
+		levelNone: 'Not set yet',
+		retake: 'Take the placement test',
+		goal: 'Daily goal',
+		goalHint: 'Questions a day. The streak orb fills up when you reach it.',
+		goalOption: (n: number) => `${n}`,
+		sound: 'Interface sounds',
+		soundHint: 'Short, quiet sounds for choices and answers. Off unless you turn them on.',
+		on: 'On',
+		off: 'Off',
+		saved: 'Saved.',
+		devices: 'Open sessions',
+		devicesHint: 'Devices where you are logged in. A session ends by itself 7 days after login.',
+		thisDevice: 'This device',
+		lastActive: (when: string) => `Last active ${when}`,
+		endSession: 'Log out',
+		endSessionOf: (device: string) => `Log out ${device}`,
+		ended: 'That device is logged out.',
+		password: 'Password',
+		currentPassword: 'Current password',
+		newPassword: 'New password',
+		changePassword: 'Change password',
+		passwordChanged: 'Password changed. Your other devices are logged out.',
+		danger: 'Delete account',
+		deleteBody: 'This deletes your account, your Lexicon and all your results. It cannot be undone.',
+		deleteOpen: 'Delete my account',
+		deleteTitle: 'Delete your account?',
+		deleteConfirm: 'Type your password to confirm.',
+		deleteCta: 'Delete everything',
+		deleted: 'Your account is deleted. Goodbye, and good luck.'
 	},
 	common: {
 		close: 'Close',
@@ -318,6 +414,7 @@ export const copy = {
 		hidePassword: 'Hide password',
 		loading: 'Loading…',
 		dismiss: 'Dismiss',
-		back: 'Go back'
+		back: 'Go back',
+		save: 'Save'
 	}
 } as const;

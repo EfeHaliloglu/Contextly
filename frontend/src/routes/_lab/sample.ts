@@ -1,6 +1,6 @@
 /** Sample data for the design lab, taken from the real bank (content/en/b1/series-night.yaml, q1). */
 
-import type { Feedback, Question, WordCard } from '#lib/types/quiz.ts';
+import type { Feedback, Placement, Question, QuestionKind, WordCard } from '#lib/types/quiz.ts';
 
 export const question: Question = {
 	id: 101,
@@ -131,3 +131,28 @@ export function starWords(n: number) {
 		tests: [`test-${i % 9}`, ...(i % 11 === 0 ? [`test-${(i + 3) % 9}`] : [])]
 	}));
 }
+
+export const skills = [
+	{ kind: 'scene', answered: 12, correct: 9 },
+	{ kind: 'daily', answered: 10, correct: 8 },
+	{ kind: 'grammar', answered: 14, correct: 7 },
+	{ kind: 'vocab', answered: 8, correct: 7 },
+	{ kind: 'idiom', answered: 6, correct: 2 },
+	{ kind: 'error_hunt', answered: 0, correct: 0 }
+] as const satisfies { kind: QuestionKind; answered: number; correct: number }[];
+
+export const placement: Placement = {
+	level: 'B1',
+	steps: [
+		{ level: 'A2', is_correct: true },
+		{ level: 'B1', is_correct: true },
+		{ level: 'B2', is_correct: false },
+		{ level: 'B1', is_correct: true },
+		{ level: 'B2', is_correct: false },
+		{ level: 'B1', is_correct: true },
+		{ level: 'B2', is_correct: true },
+		{ level: 'C1', is_correct: false },
+		{ level: 'B2', is_correct: false },
+		{ level: 'B1', is_correct: true }
+	]
+};

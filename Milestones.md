@@ -449,13 +449,15 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 **Amaç:** Kişiselleştirilmiş ana ekran ve ilk kullanım akışı.
 
-- [ ] **M9.1** Uyarlamalı seviye testi `/placement`: A2'den başlar, doğruda seviye yükselir, yanlışta düşer, 10 soruda A1–C1 sonucu. Sonuç ekranı seviyenin anlamını sade İngilizceyle anlatır. "Skip" seçilirse A2 ile başlar
-- [ ] **M9.2** `GET /me/stats`: seri, 12 haftalık ısı haritası, beceri türüne göre doğruluk
-- [ ] **M9.3** `/hub` bento ızgarası: Word of the Day (köken notuyla), önerilen sonraki test (en zayıf beceri türünden), due kelime sayısı, StreakOrb, Heatmap, beceri radarı
-- [ ] **M9.4** `/profile`: seviye, günlük hedef, tema (System / Deep Field / Daylight), hareket (System / Reduced / Full), ses, açık oturumlar ve "Log out everywhere", şifre değiştirme, hesap silme (onay diyaloğu, bütün veri silinir)
-- [ ] **M9.5** İlk kullanım akışı: signup → placement → hub → ilk test
+- [x] **M9.1** Uyarlamalı seviye testi `/placement`: A2'den başlar, doğruda seviye yükselir, yanlışta düşer, 10 soruda A1–C1 sonucu. Sonuç ekranı seviyenin anlamını sade İngilizceyle anlatır. "Skip" seçilirse A2 ile başlar
+- [x] **M9.2** `GET /me/stats`: seri, 12 haftalık ısı haritası, beceri türüne göre doğruluk
+- [x] **M9.3** `/hub` bento ızgarası: Word of the Day (köken notuyla), önerilen sonraki test (en zayıf beceri türünden), due kelime sayısı, StreakOrb, Heatmap, beceri radarı
+- [x] **M9.4** `/profile`: seviye, günlük hedef, tema (System / Deep Field / Daylight), hareket (System / Reduced / Full), ses, açık oturumlar ve "Log out everywhere", şifre değiştirme, hesap silme (onay diyaloğu, bütün veri silinir)
+- [x] **M9.5** İlk kullanım akışı: signup → placement → hub → ilk test
 
 **Kapı:** Yeni bir kullanıcı ilk kullanım akışını yardım almadan tamamlar. Hesap silme sonrası DB'de kullanıcıya ait satır kalmaz (test ile doğrulanır).
+
+*Uygulama notları: Seviye testi sorularını yayındaki testlerden seçer (M10'daki seviye havuzu gelene kadar); bir seviyede soru kalmazsa en yakın seviyeye geçer. Sonuç kuralı: o seviyede ve altındaki her sorulan seviyede soruların en az yarısı doğruysa o seviye; hiçbiri değilse sorulan en düşük seviyenin bir altı. Böylece kolay soruları kaçırıp yukarıda şansla doğru yapan biri yüksek seviye almaz. Seviye testindeki yanlışlar Lexicon'a eklenmez (bilerek seviyenin üstünde ve altında sorar). "Skip", `PATCH /me` ile seviyeyi A2 yapar. Eklenenler: `GET/PATCH /me`, `PUT /me/password` (diğer cihazları kapatır, bu cihaz açık kalır), `DELETE /me` (şifreyle onay), `GET /me/sessions` ve `DELETE /me/sessions/{id}`; bunun için erişim token'ı oturum zincirinin kimliğini (`fam`) taşıyor. `GET /me/stats?tz=` günleri öğrencinin saat diliminde sayar (Windows'ta `tzdata` paketi gerekiyor). Hesap silme testi, `user_id` sütunu olan her tablonun listede olduğunu da kontrol eder. Girişte hesaptaki tema/hareket seçimi (System değilse) cihaza uygulanır.*
 
 ---
 

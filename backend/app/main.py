@@ -17,7 +17,18 @@ from app.core.middleware import (
     inline_script_hashes,
 )
 from app.db.session import get_engine
-from app.routers import attempts, auth, demo, health, notebook, testing, tests, words
+from app.routers import (
+    attempts,
+    auth,
+    demo,
+    health,
+    me,
+    notebook,
+    placement,
+    testing,
+    tests,
+    words,
+)
 from app.services.rate_limit import LoginLimiter
 
 API_PREFIX = "/api/v1"
@@ -84,7 +95,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     install_error_handlers(app)
 
     app.include_router(health.router, prefix=API_PREFIX)
-    for module in (auth, tests, attempts, words, demo, notebook):
+    for module in (auth, me, tests, attempts, placement, words, demo, notebook):
         app.include_router(module.router, prefix=API_PREFIX)
     if settings.app_env == "test":
         app.include_router(testing.router, prefix=API_PREFIX)

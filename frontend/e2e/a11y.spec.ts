@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { asCapableDevice, lexiconEntry, missSomeWords, signUp, usePrefs } from './helpers.ts';
+import { asCapableDevice, finishTest, lexiconEntry, missSomeWords, signUp, usePrefs } from './helpers.ts';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -70,6 +70,39 @@ for (const theme of ['dark', 'light'] as const) {
 		await page.goto('/tests');
 		await page.getByRole('heading', { name: 'Coffee Break' }).waitFor();
 		expect(await audit(page)).toEqual([]);
+	});
+
+	test(`placement, its result, a busy Hub and the profile have no axe violations (${theme})`, async ({
+		page
+	}) => {
+		await usePrefs(page, { theme, motion: 'reduced' });
+		await signUp(page);
+		await finishTest(page, 'b1-series-night', 1);
+		await page.goto('/hub');
+		await expect(page.getByText(/of 10 questions today/)).toBeVisible();
+		await page.waitForLoadState('networkidle');
+		expect({ page: 'hub', violations: await audit(page) }).toEqual({ page: 'hub', violations: [] });
+
+		await page.goto('/profile');
+		await expect(page.getByText('This device')).toBeVisible();
+		expect({ page: 'profile', violations: await audit(page) }).toEqual({ page: 'profile', violations: [] });
+		await page.getByRole('button', { name: 'Delete my account' }).click();
+		await expect(page.getByRole('dialog', { name: 'Delete your account?' })).toBeVisible();
+		expect(await audit(page)).toEqual([]);
+		await page.keyboard.press('Escape');
+
+		await page.goto('/placement');
+		await expect(page.getByRole('heading', { level: 1, name: 'Find your level' })).toBeVisible();
+		expect({ page: 'placement', violations: await audit(page) }).toEqual({ page: 'placement', violations: [] });
+		await page.getByRole('button', { name: 'Start' }).click();
+		for (let i = 0; i < 10; i++) {
+			await expect(page.getByText(`Question ${i + 1} of 10`, { exact: true })).toBeAttached();
+			await page.keyboard.press('1');
+			await expect(page.getByRole('heading', { level: 2, name: /^(Correct\.|Not quite\.)$/ })).toBeFocused();
+			await page.keyboard.press('Enter');
+		}
+		await expect(page.getByRole('link', { name: 'Go to your Hub' })).toBeVisible();
+		expect({ page: 'result', violations: await audit(page) }).toEqual({ page: 'result', violations: [] });
 	});
 
 	test(`a full Lexicon has no axe violations (${theme})`, async ({ page }) => {

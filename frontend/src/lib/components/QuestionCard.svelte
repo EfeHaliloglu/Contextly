@@ -22,7 +22,8 @@
 		actions
 	}: {
 		question: Question;
-		level: Level;
+		/** Null hides it (placement: the level would give the walk away). */
+		level: Level | null;
 		index: number;
 		total: number;
 		/** The correct text, once the learner has answered. */

@@ -5,6 +5,7 @@
  */
 
 import { ApiError, api, readCookie } from '#lib/api/client.ts';
+import { prefs } from '#lib/prefs/prefs.svelte.ts';
 import { createRefresher, localExpiry, refreshDelay, type RefreshedSession } from './refresh.ts';
 
 export type User = {
@@ -88,6 +89,10 @@ class Session {
 		this.#apply(await api.post<SessionOut>('/auth/login', { email, password }));
 		this.expired = false;
 		this.#post({ type: 'login' });
+		// A theme or motion chosen on the account follows the learner to this device.
+		const user = this.user;
+		if (user?.theme && user.theme !== 'system') prefs.setTheme(user.theme);
+		if (user?.motion && user.motion !== 'system') prefs.setMotion(user.motion);
 	}
 
 	async register(displayName: string, email: string, password: string): Promise<void> {
@@ -105,6 +110,12 @@ class Session {
 			// Already logged out on the server: still clear here.
 			if (!(error instanceof ApiError) || error.status !== 401) throw error;
 		}
+		this.#clear(false);
+		this.#post({ type: 'logout' });
+	}
+
+	/** The account is gone (deleted): forget it here and in other tabs. */
+	forget(): void {
 		this.#clear(false);
 		this.#post({ type: 'logout' });
 	}

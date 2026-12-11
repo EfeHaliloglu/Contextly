@@ -69,6 +69,8 @@ class AttemptOut(BaseModel):
     status: AttemptStatus
     test: AttemptTestOut | None
     started_at: datetime
+    # Placement adds its questions one at a time, so `questions` can be shorter than this.
+    total: int
     questions: list[QuestionOut]
     answers: list[AnsweredOut]
 
@@ -136,6 +138,8 @@ class FeedbackOut(BaseModel):
     solved: SolvedOut
     lens: list[LensSpanOut]
     progress: ProgressOut | None = None
+    # Placement only: the question chosen by this answer (None after the last one).
+    next_question: QuestionOut | None = None
 
 
 class SummaryQuestionOut(BaseModel):
@@ -156,6 +160,16 @@ class ReviewedWordOut(BaseModel):
     due_at: datetime
 
 
+class PlacementStepOut(BaseModel):
+    level: Level
+    is_correct: bool
+
+
+class PlacementOut(BaseModel):
+    level: Level
+    steps: list[PlacementStepOut]
+
+
 class SummaryOut(BaseModel):
     attempt_id: uuid.UUID
     kind: AttemptKind
@@ -166,6 +180,7 @@ class SummaryOut(BaseModel):
     questions: list[SummaryQuestionOut]
     added_words: list[WordCardOut]
     reviewed: list[ReviewedWordOut] = []
+    placement: PlacementOut | None = None
     finished_at: datetime
 
 

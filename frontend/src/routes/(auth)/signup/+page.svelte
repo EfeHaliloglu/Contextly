@@ -36,7 +36,8 @@
 		busy = true;
 		try {
 			await session.register(name.trim(), email, password);
-			await goto(safeNext(next), { replace: true });
+			// A new learner starts by finding their level (unless they came for a page).
+			await goto(safeNext(next, '/placement'), { replace: true });
 		} catch (error) {
 			serverError = (error as Error).message;
 		} finally {

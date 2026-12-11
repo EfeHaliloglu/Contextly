@@ -71,7 +71,7 @@ async def _issue(
             user_agent=(user_agent or "")[:255] or None,
         )
     )
-    access = create_access_token(settings, user.id, now)
+    access = create_access_token(settings, user.id, now, family_id)
     return SessionTokens(user, access, refresh, absolute, now)
 
 

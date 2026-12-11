@@ -23,6 +23,9 @@ export async function signUp(page: Page, email: string = uniqueEmail(), name = '
 	await page.getByLabel('Email').fill(email);
 	await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
 	await page.getByRole('button', { name: 'Create account' }).click();
+	// New learners land on the placement test; most tests skip it (level A2).
+	await expect(page).toHaveURL(/\/placement$/);
+	await page.getByRole('button', { name: 'Skip for now' }).click();
 	await expect(page).toHaveURL(/\/hub$/);
 	await expect(page.getByRole('heading', { level: 1 })).toContainText(`Hello, ${name}.`);
 }

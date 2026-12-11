@@ -60,10 +60,12 @@ def _secret(settings: Settings, kind: TokenType) -> str:
     return settings.jwt_access_secret if kind == "access" else settings.jwt_refresh_secret
 
 
-def create_access_token(settings: Settings, user_id: uuid.UUID, now: datetime) -> IssuedToken:
+def create_access_token(
+    settings: Settings, user_id: uuid.UUID, now: datetime, family_id: uuid.UUID | None = None
+) -> IssuedToken:
     jti = uuid.uuid4()
     expires_at = now + timedelta(minutes=settings.access_token_minutes)
-    claims = {
+    claims: dict[str, Any] = {
         "sub": str(user_id),
         "jti": str(jti),
         "type": "access",
@@ -72,6 +74,8 @@ def create_access_token(settings: Settings, user_id: uuid.UUID, now: datetime) -
         "iss": settings.jwt_issuer,
         "aud": settings.jwt_audience,
     }
+    if family_id is not None:  # which session (device) this access belongs to
+        claims["fam"] = str(family_id)
     token = jwt.encode(claims, _secret(settings, "access"), algorithm=settings.jwt_algorithm)
     return IssuedToken(token, jti, expires_at)
 

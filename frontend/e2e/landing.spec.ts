@@ -57,7 +57,7 @@ test('a signed-in visitor is offered the Hub', async ({ page }) => {
 	await page.getByLabel('Email').fill(`landing-${Date.now()}@example.com`);
 	await page.getByLabel('Password', { exact: true }).fill('Rainy night, old detective 7');
 	await page.getByRole('button', { name: 'Create account' }).click();
-	await expect(page).toHaveURL(/\/hub$/);
+	await expect(page).toHaveURL(/\/placement$/);
 	await page.goto('/');
 	await expect(page.getByRole('link', { name: 'Open your Hub' }).first()).toBeVisible();
 });

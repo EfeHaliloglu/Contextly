@@ -1,5 +1,5 @@
 <!--
-	Runs an attempt (a test or a review). One question at a time:
+	Runs an attempt (a test, a review or the placement). One question at a time:
 	choose (click, 1–5 or A–E) → the answer decodes into the blank → feedback in the
 	§2.1 order → Enter for the next question. Progress lives on the server, so leaving
 	(Esc) loses nothing; coming back resumes at the first unanswered question.
@@ -74,11 +74,13 @@
 	let feedbackHost: HTMLElement | undefined = $state();
 
 	const question = $derived(attempt?.questions[index] ?? null);
-	const total = $derived(attempt?.questions.length ?? 0);
+	// Placement asks one question at a time, so the total can be ahead of the questions.
+	const total = $derived(Math.max(attempt?.total ?? 0, attempt?.questions.length ?? 0));
 	const last = $derived(index === total - 1);
 	const cells = $derived<CellState[]>(
-		(attempt?.questions ?? []).map((q, i) => {
-			if (q.id in results) return results[q.id] ? 'correct' : 'wrong';
+		Array.from({ length: total }, (_, i) => {
+			const q = attempt?.questions[i];
+			if (q && q.id in results) return results[q.id] ? 'correct' : 'wrong';
 			return i === index ? 'current' : 'empty';
 		})
 	);
@@ -137,6 +139,15 @@
 			});
 			feedback = result;
 			results = { ...results, [question.id]: result.is_correct };
+			if (attempt && (result.next_question || result.progress)) {
+				attempt = {
+					...attempt,
+					total: result.progress?.total ?? attempt.total,
+					questions: result.next_question
+						? [...attempt.questions, result.next_question]
+						: attempt.questions
+				};
+			}
 			await tick();
 			feedbackHost?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
 			feedbackHost?.scrollIntoView({
@@ -305,7 +316,7 @@
 				{#key question.id}
 					<QuestionCard
 						{question}
-						level={attempt.test?.level ?? 'B1'}
+						level={attempt.test?.level ?? null}
 						{index}
 						{total}
 						answer={feedback ? { text: feedback.correct_text, correct: feedback.is_correct } : null}

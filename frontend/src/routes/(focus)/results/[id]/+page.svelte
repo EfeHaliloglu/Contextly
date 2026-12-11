@@ -7,9 +7,11 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { api } from '#lib/api/client.ts';
+	import { session } from '#lib/auth/session.svelte.ts';
 	import Button from '#lib/components/Button.svelte';
 	import GlassPanel from '#lib/components/GlassPanel.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import PlacementResult from '#lib/components/quiz/PlacementResult.svelte';
 	import ScoreRing from '#lib/components/quiz/ScoreRing.svelte';
 	import Skeleton from '#lib/components/Skeleton.svelte';
 	import Tag from '#lib/components/Tag.svelte';
@@ -22,7 +24,17 @@
 	const summary = $derived(api.get<Summary>(`/attempts/${encodeURIComponent(id)}/summary`));
 	const tests = api.get<TestSummary[]>('/tests').catch(() => [] as TestSummary[]);
 
+	// A finished placement sets the level on the server; keep the shell in step.
+	$effect(() => {
+		void summary.then((s) => {
+			if (s.placement && session.user && session.user.level !== s.placement.level) {
+				session.user = { ...session.user, level: s.placement.level };
+			}
+		});
+	});
+
 	function verdict(s: Summary): string {
+		if (s.kind === 'placement') return copy.placement.resultLead;
 		if (s.kind === 'review') return copy.review.resultsLead;
 		if (s.score === s.total) return copy.results.perfect;
 		if (s.score / s.total >= 0.6) return copy.results.good;
@@ -45,6 +57,10 @@
 		</GlassPanel>
 	{:then s}
 		{@const review = s.kind === 'review'}
+		{#if s.placement}
+		<PageHeader eyebrow={copy.placement.eyebrow} title={copy.placement.title} />
+		<PlacementResult result={s.placement} />
+		{:else}
 		<PageHeader
 			eyebrow={copy.results.title}
 			title={s.test?.title ?? (review ? copy.review.title : copy.results.title)}
@@ -91,6 +107,7 @@
 				</div>
 			</div>
 		</GlassPanel>
+		{/if}
 
 		<section aria-labelledby="r-questions">
 			<h2 id="r-questions" class="mono section">{copy.results.questions}</h2>

@@ -49,6 +49,8 @@ export type Feedback = {
 	solved: { context: string[]; prompt: string | null };
 	lens: LensSpan[];
 	progress?: { answered: number; correct: number; total: number } | null;
+	/** Placement only: the question this answer chose (null after the last one). */
+	next_question?: Question | null;
 };
 
 export type OptionState = 'idle' | 'selected' | 'correct' | 'wrong' | 'dimmed';
@@ -83,6 +85,8 @@ export type Attempt = {
 	status: 'in_progress' | 'finished';
 	test: AttemptTest | null;
 	started_at: string;
+	/** Placement adds questions one by one, so this can be more than questions.length. */
+	total: number;
 	questions: Question[];
 	answers: Answered[];
 };
@@ -103,8 +107,11 @@ export type Summary = {
 	}[];
 	added_words: WordCard[];
 	reviewed: ReviewedWord[];
+	placement: Placement | null;
 	finished_at: string;
 };
+
+export type Placement = { level: Level; steps: { level: Level; is_correct: boolean }[] };
 
 export type ReviewedWord = {
 	word_id: number;

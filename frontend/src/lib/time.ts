@@ -13,3 +13,21 @@ export function relativeDay(iso: string, now: Date = new Date()): string {
 	if (days < 60) return rtf.format(Math.round(days / 7), 'week');
 	return rtf.format(Math.round(days / 30), 'month');
 }
+
+/** "today", "yesterday", "3 days ago", "2 weeks ago". */
+export function relativePast(iso: string, now: Date = new Date()): string {
+	const days = Math.round((startOfDay(now) - startOfDay(new Date(iso))) / DAY);
+	if (days <= 0) return 'today';
+	if (days < 14) return rtf.format(-days, 'day');
+	if (days < 60) return rtf.format(-Math.round(days / 7), 'week');
+	return rtf.format(-Math.round(days / 30), 'month');
+}
+
+/** The browser's IANA time zone ("Europe/Istanbul"), for day-based stats. */
+export function timeZone(): string {
+	try {
+		return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+	} catch {
+		return 'UTC';
+	}
+}

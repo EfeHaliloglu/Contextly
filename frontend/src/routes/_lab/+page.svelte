@@ -18,6 +18,8 @@
 	import QuestionCard from '#lib/components/QuestionCard.svelte';
 	import Segmented from '#lib/components/Segmented.svelte';
 	import Skeleton from '#lib/components/Skeleton.svelte';
+	import PlacementResult from '#lib/components/quiz/PlacementResult.svelte';
+	import SkillRadar from '#lib/components/SkillRadar.svelte';
 	import StreakOrb from '#lib/components/StreakOrb.svelte';
 	import Tag from '#lib/components/Tag.svelte';
 	import Tooltip from '#lib/components/Tooltip.svelte';
@@ -302,7 +304,15 @@
 			<GlassPanel>
 				<Heatmap days={sample.activity(10)} goal={10} />
 			</GlassPanel>
+			<GlassPanel>
+				<SkillRadar skills={sample.skills} />
+			</GlassPanel>
 		</div>
+	</section>
+
+	<section aria-labelledby="s-placement">
+		<h2 id="s-placement" class="mono section">Placement result</h2>
+		<PlacementResult result={sample.placement} />
 	</section>
 </main>
 

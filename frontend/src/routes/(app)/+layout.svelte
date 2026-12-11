@@ -90,6 +90,13 @@
 			run: () => goto(`/lexicon?word=${encodeURIComponent(e.word.slug)}`)
 		})),
 		{
+			id: 'placement',
+			group: 'actions',
+			label: copy.profile.retake,
+			keywords: 'level placement find my level',
+			run: () => goto('/placement')
+		},
+		{
 			id: 'theme',
 			group: 'actions',
 			label: prefs.resolvedTheme === 'dark' ? copy.palette.themeLight : copy.palette.themeDark,
