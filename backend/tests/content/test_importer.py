@@ -42,15 +42,18 @@ async def test_import_twice_creates_no_duplicates(db: AsyncSession) -> None:
     after_first = await counts(db)
     second = await run_import(db, CONTENT_DIR)
 
-    assert after_first["tests"] == 2
-    assert after_first["questions"] == 16
-    assert after_first["options"] == 80
-    assert after_first["words"] == 30
+    bank = check_bank(CONTENT_DIR)
+    n_tests, n_questions = len(bank.bank.tests), bank.stats.questions
+    n_words = sum(len(w.words) for w in bank.bank.words.values())
+    assert after_first["tests"] == n_tests >= 20
+    assert after_first["questions"] == n_questions >= 160
+    assert after_first["options"] == 5 * n_questions
+    assert after_first["words"] == n_words >= 240
     assert await counts(db) == after_first
-    assert first.created["tests"] == 2
+    assert first.created["tests"] == n_tests
     assert second.created == {}
     assert second.updated == {}
-    assert second.unchanged["tests"] == 2
+    assert second.unchanged["tests"] == n_tests
 
 
 async def test_changed_content_needs_a_version_bump(db: AsyncSession, tmp_path: Path) -> None:

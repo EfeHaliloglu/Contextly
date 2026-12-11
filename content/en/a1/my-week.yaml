@@ -1,0 +1,117 @@
+slug: a1-my-week
+lang: en
+level: A1
+version: 1
+title: My Week
+theme: Daily routine
+description: Days, times and the things you do every week. Small words that put your plans in order.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "When is your birthday?" }
+      - { speaker: B, line: "It's ___ May. I always have a party in the garden." }
+    options:
+      - { text: "in", correct: true }
+      - { text: "on", why_wrong: "We use \"on\" with days and dates, like \"on Monday\". For a month, we say \"in\"." }
+      - { text: "at", why_wrong: "We use \"at\" with times, like \"at six o'clock\"." }
+      - { text: "by", why_wrong: "\"By May\" means \"not later than May\". It does not tell us when the birthday is." }
+      - { text: "of", why_wrong: "We don't say \"It's of May\". We say \"It's in May\"." }
+    explanation: "We use \"in\" with months and years: \"in May\", \"in 2020\". For days, we use \"on\"."
+    words: [birthday]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Do you work on Saturdays?" }
+      - { speaker: B, line: "No, I ___. I stay at home with my kids." }
+    options:
+      - { text: "don't", correct: true }
+      - { text: "doesn't", why_wrong: "\"Doesn't\" goes with he, she and it. With \"I\", we say \"don't\"." }
+      - { text: "am not", why_wrong: "The question uses \"Do you\", so we answer with \"don't\"." }
+      - { text: "isn't", why_wrong: "\"Isn't\" does not answer a \"do\" question." }
+      - { text: "won't", why_wrong: "\"Won't\" is for the future. A asks about each week." }
+    explanation: "We answer a \"Do you ...?\" question with \"Yes, I do\" or \"No, I don't\"."
+    words: [weekend]
+
+  - key: q3
+    kind: scene
+    scene: A bus stop on a rainy Monday morning. Two people wait under one umbrella.
+    context:
+      - { speaker: Man, line: "The bus is late again. I ___ this bus every day, and it's always late." }
+    options:
+      - { text: "take", correct: true }
+      - { text: "make", why_wrong: "We don't \"make\" a bus. We \"take\" it when we travel on it." }
+      - { text: "give", why_wrong: "\"Give\" means to hand something to a person." }
+      - { text: "keep", why_wrong: "\"Keep\" means to have something and not give it back." }
+      - { text: "send", why_wrong: "We send letters and messages, not buses." }
+    explanation: "\"Take the bus\" means to travel on it. We also say \"take a train\" or \"take a taxi\"."
+    words: [take-the-bus, late]
+
+  - key: q4
+    kind: scene
+    scene: Friday afternoon in an office. A woman closes her computer, puts on her coat and smiles.
+    context:
+      - { speaker: Woman, line: "That's it for this week. See you ___ Monday!" }
+    options:
+      - { text: "on", correct: true }
+      - { text: "in", why_wrong: "We use \"in\" with months and years, not with days." }
+      - { text: "at", why_wrong: "We use \"at\" with times, like \"at nine\"." }
+      - { text: "to", why_wrong: "We don't say \"see you to Monday\"." }
+      - { text: "by", why_wrong: "\"By Monday\" means \"not later than Monday\". We don't use it with \"see you\"." }
+    explanation: "We use \"on\" with days: \"on Monday\", \"on Friday\". \"See you on Monday\" means we will meet again then."
+    words: [see-you, office]
+
+  - key: q5
+    kind: grammar
+    prompt: "Ben is a very good student. He ___ late for class."
+    options:
+      - { text: "is never", correct: true }
+      - { text: "never is", why_wrong: "\"Never\" comes after \"is\": \"He is never late\"." }
+      - { text: "not never", why_wrong: "We don't use \"not\" and \"never\" together. One is enough." }
+      - { text: "is ever", why_wrong: "\"He is ever late\" is not correct. We use \"ever\" in questions." }
+      - { text: "never be", why_wrong: "We need \"is\" here, not \"be\"." }
+    explanation: "\"Never\" means \"not at any time\". It comes after \"is\" or \"are\": \"He is never late\"."
+    grammar_tag: adverbs-of-frequency
+    words: [never]
+
+  - key: q6
+    kind: grammar
+    prompt: "Shh! The baby ___. Please be quiet."
+    options:
+      - { text: "is sleeping", correct: true }
+      - { text: "are sleeping", why_wrong: "\"Are\" goes with you, we and they. For one baby, we say \"is\"." }
+      - { text: "is sleep", why_wrong: "After \"is\", we need the \"-ing\" form: \"sleeping\"." }
+      - { text: "sleeping is", why_wrong: "The words are in the wrong order. We say \"is sleeping\"." }
+      - { text: "be sleeping", why_wrong: "We need \"is\" here. \"The baby be sleeping\" is not correct." }
+    explanation: "We use \"is\" and \"-ing\" for something that is happening now. The baby is asleep at this moment."
+    grammar_tag: present-continuous
+    words: [quiet, baby]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Do you go to the gym?" }
+      - { speaker: B, line: "Yes, I go twice a week, on Tuesdays and Fridays." }
+    prompt: "What does \"twice\" mean here?"
+    options:
+      - { text: "two times", correct: true }
+      - { text: "one time", why_wrong: "B goes on two days each week. That is more than one time." }
+      - { text: "three times", why_wrong: "B goes on two days, not three." }
+      - { text: "many times", why_wrong: "B names only two days, Tuesday and Friday." }
+      - { text: "every time", why_wrong: "\"Every time\" is not a number. B goes two times a week." }
+    explanation: "\"Twice\" means two times. B goes to the gym on two days every week."
+    words: [twice]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { line: "On school days, I ___ at seven o'clock and have breakfast with my mum." }
+    options:
+      - { text: "wake up", correct: true }
+      - { text: "wake on", why_wrong: "We don't say \"wake on\". We say \"wake up\"." }
+      - { text: "wake off", why_wrong: "\"Wake off\" is not an English phrase." }
+      - { text: "sleep up", why_wrong: "\"Sleep up\" is not English. When you stop sleeping, you wake up." }
+      - { text: "come up", why_wrong: "\"Come up\" means to move to a higher place, or for the sun to appear." }
+    explanation: "\"Wake up\" means to stop sleeping. You open your eyes and the day starts."
+    words: [wake-up]

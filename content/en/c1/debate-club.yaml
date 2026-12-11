@@ -1,0 +1,117 @@
+slug: c1-debate-club
+lang: en
+level: C1
+version: 1
+title: Debate Club
+theme: Opinions & argument
+description: Strong opinions, weak evidence and judges who listen closely. The language of a good argument.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "So you think social media should be banned for kids?" }
+      - { speaker: B, line: "That's not what I said. Please don't put words in my ___." }
+    options:
+      - { text: "mouth", correct: true }
+      - { text: "head", why_wrong: "\"Put words in my head\" is not the phrase. We say \"put words in my mouth\"." }
+      - { text: "hand", why_wrong: "\"Put words in my hand\" is not an English phrase." }
+      - { text: "lips", why_wrong: "We don't say \"put words in my lips\". The phrase uses \"mouth\"." }
+      - { text: "voice", why_wrong: "\"Put words in my voice\" is not an English phrase." }
+    explanation: "\"Don't put words in my mouth\" means \"don't say that I said something I didn't say\"."
+    words: [put-words-in-my-mouth]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Their argument sounds convincing to me." }
+      - { speaker: B, line: "Maybe, but their figures don't ___ up. Something isn't right." }
+    options:
+      - { text: "add", correct: true }
+      - { text: "sum", why_wrong: "\"Sum up\" means to give a short summary. It does not mean the numbers are right." }
+      - { text: "make", why_wrong: "\"Make up\" means to invent something, or to be friends again after a fight." }
+      - { text: "pile", why_wrong: "\"Pile up\" means to grow into a big amount, like work or dirty dishes." }
+      - { text: "set", why_wrong: "\"Set up\" means to start or prepare something." }
+    explanation: "If facts or numbers \"don't add up\", they don't make sense together. B thinks something is wrong."
+    words: [add-up, convincing]
+
+  - key: q3
+    kind: scene
+    scene: A school hall. Two teams stand behind wooden desks. A girl finishes her speech, and the room goes silent.
+    context:
+      - { speaker: Judge, line: "A strong point. Does the other team wish to ___?" }
+    options:
+      - { text: "respond", correct: true }
+      - { text: "correspond", why_wrong: "\"Correspond\" means to write letters to someone, or to match. It is not about answering a point." }
+      - { text: "rebound", why_wrong: "\"Rebound\" is for a ball that comes back after it hits something." }
+      - { text: "respect", why_wrong: "\"Respect\" needs a thing after it, and it does not mean to answer." }
+      - { text: "restore", why_wrong: "\"Restore\" means to bring something back to how it was before." }
+    explanation: "\"Respond\" means to answer, often to a question or an argument. The judge asks if the other team has an answer."
+    words: [respond]
+
+  - key: q4
+    kind: scene
+    scene: A live TV debate. The presenter turns to a politician who has avoided the same question three times.
+    context:
+      - { speaker: Presenter, line: "With respect, minister, that wasn't my question. Are you going to ___ taxes or not?" }
+    options:
+      - { text: "raise", correct: true }
+      - { text: "rise", why_wrong: "\"Rise\" means to go up by itself. It can't have \"taxes\" after it." }
+      - { text: "arise", why_wrong: "\"Arise\" means to happen or to appear, like a problem. It can't have a thing after it." }
+      - { text: "rouse", why_wrong: "\"Rouse\" means to wake someone up or make them active." }
+      - { text: "raze", why_wrong: "\"Raze\" means to destroy a building completely." }
+    explanation: "\"Raise\" means to make something higher, and it needs a thing after it: \"raise taxes\". \"Rise\" happens by itself: \"Prices rise\"."
+    words: [raise, minister, with-respect]
+
+  - key: q5
+    kind: grammar
+    prompt: "Were the government ___ this law, thousands of people would lose their jobs."
+    options:
+      - { text: "to pass", correct: true }
+      - { text: "passing", why_wrong: "After \"Were the government\" in this kind of sentence, we need \"to pass\"." }
+      - { text: "passed", why_wrong: "We need \"to pass\" after \"Were ...\" here, not \"passed\"." }
+      - { text: "will pass", why_wrong: "We don't use \"will\" after \"Were ...\". This is not a real plan, only an idea." }
+      - { text: "pass on", why_wrong: "\"Pass on\" means to give something to the next person. It is not about laws." }
+    explanation: "\"Were they to ...\" is a formal way to say \"If they ...\" about a possible future. Here it means \"If the government passed this law\"."
+    grammar_tag: were-to-conditional
+    words: [were-to]
+
+  - key: q6
+    kind: grammar
+    prompt: "Little ___ that her microphone was still on."
+    options:
+      - { text: "did she know", correct: true }
+      - { text: "she knew", why_wrong: "When a sentence starts with \"Little\", we change the order: \"did she know\"." }
+      - { text: "she did know", why_wrong: "We need \"did\" before \"she\" here: \"Little did she know\"." }
+      - { text: "knew she", why_wrong: "After \"Little\", we use \"did\" and the simple form: \"did she know\"." }
+      - { text: "did she knew", why_wrong: "After \"did\", we use \"know\", not \"knew\"." }
+    explanation: "\"Little did she know\" means she did not know at all. We use it in stories, with \"did\" before \"she\"."
+    grammar_tag: inversion-little
+    words: [little-did-she-know]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "What did you think of his speech?" }
+      - { speaker: B, line: "Eloquent, but I wasn't convinced. He didn't give any evidence." }
+    prompt: "What does \"eloquent\" mean here?"
+    options:
+      - { text: "well spoken and clear", correct: true }
+      - { text: "loud and angry", why_wrong: "\"Eloquent\" is praise for how he spoke, not about how loud he was." }
+      - { text: "short and dull", why_wrong: "\"Eloquent\" is praise. B liked how he spoke, but not what he said." }
+      - { text: "rude and unkind", why_wrong: "\"Eloquent\" is not about manners. It is about speaking well." }
+      - { text: "nervous and unsure", why_wrong: "\"Eloquent\" speakers sound calm and sure. B is talking about his style." }
+    explanation: "\"Eloquent\" means able to speak or write well, in a clear way. B liked his style but wanted facts."
+    words: [eloquent, evidence, convinced]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: Club leader, line: "We're happy to discuss any topic, but we ___ the line at personal attacks." }
+    options:
+      - { text: "draw", correct: true }
+      - { text: "drag", why_wrong: "\"Drag the line\" is not an English phrase." }
+      - { text: "cross", why_wrong: "\"Cross the line\" means to go too far and do something that is not OK." }
+      - { text: "hold", why_wrong: "\"Hold the line\" means to wait on the phone, or to not give way." }
+      - { text: "walk", why_wrong: "\"Walk the line\" means to be careful to behave well." }
+    explanation: "To \"draw the line at\" something means to refuse to accept it. Personal attacks are not OK in the club."
+    words: [draw-the-line]

@@ -1,0 +1,119 @@
+slug: a1-food-and-drink
+lang: en
+level: A1
+version: 1
+title: Food and Drink
+theme: Food
+description: Ordering, shopping and cooking. The words you need at the table and at the market.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: Waiter, line: "Are you ready to order?" }
+      - { speaker: You, line: "Yes, thank you. I'd ___ the chicken soup, please." }
+    options:
+      - { text: "like", correct: true }
+      - { text: "liked", why_wrong: "After \"I'd\", we use \"like\", with no \"d\" at the end." }
+      - { text: "likes", why_wrong: "After \"I'd\", we use \"like\", with no \"s\" at the end." }
+      - { text: "want", why_wrong: "We don't say \"I'd want\" to order. We say \"I'd like\"." }
+      - { text: "wish", why_wrong: "\"Wish\" is for things you can't have now. It is not for ordering food." }
+    explanation: "\"I'd like\" is a nice way to say \"I want\". We use it to order food in a café or a restaurant."
+    words: [id-like, order]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Excuse me. ___ is this sandwich?" }
+      - { speaker: B, line: "It's four pounds fifty." }
+    options:
+      - { text: "How much", correct: true }
+      - { text: "How many", why_wrong: "\"How many\" is for things we count, like \"How many apples?\"." }
+      - { text: "How long", why_wrong: "\"How long\" asks about time or size, not money." }
+      - { text: "What much", why_wrong: "We don't say \"What much\". We say \"How much\"." }
+      - { text: "How old", why_wrong: "\"How old\" asks about age, like \"How old are you?\"." }
+    explanation: "We ask \"How much is it?\" to find out the price. B says the sandwich is four pounds fifty."
+    words: [how-much]
+
+  - key: q3
+    kind: scene
+    scene: A small bakery at the end of the day. The shelves are almost empty.
+    context:
+      - { speaker: Customer, line: "Hello. Do you have ___ today?" }
+      - { speaker: Baker, line: "Sorry, it's all gone. Come back tomorrow morning." }
+    options:
+      - { text: "any bread", correct: true }
+      - { text: "a bread", why_wrong: "We don't say \"a bread\". We can't count bread like eggs." }
+      - { text: "many bread", why_wrong: "\"Many\" is for things we can count, like \"many eggs\"." }
+      - { text: "an bread", why_wrong: "We don't use \"an\" with bread. We can't count bread." }
+      - { text: "one bread", why_wrong: "We say \"one loaf of bread\", not \"one bread\"." }
+    explanation: "We use \"any\" in questions about things like bread, milk or water. We can't count these things one by one."
+    words: [any, tomorrow]
+
+  - key: q4
+    kind: scene
+    scene: A picnic in the park on a sunny day. Ana opens her bag. She can't find the sandwiches.
+    context:
+      - { speaker: Ana, line: "Oh no! I ___ the sandwiches on the kitchen table." }
+    options:
+      - { text: "left", correct: true }
+      - { text: "leave", why_wrong: "This happened in the past, so we need \"left\", not \"leave\"." }
+      - { text: "leaved", why_wrong: "\"Leaved\" is not a word. The past of \"leave\" is \"left\"." }
+      - { text: "lefted", why_wrong: "\"Left\" is already the past. We don't add \"ed\"." }
+      - { text: "stayed", why_wrong: "\"Stay\" does not take a thing after it. We say \"I left the sandwiches\"." }
+    explanation: "\"Left\" is the past of \"leave\". If you \"leave something at home\", you go out without it."
+    words: [leave]
+
+  - key: q5
+    kind: grammar
+    prompt: "Tom is only two. He ___ use a knife yet."
+    options:
+      - { text: "can't", correct: true }
+      - { text: "don't", why_wrong: "\"He don't\" is not correct. Here we need \"can't\" to talk about what he is able to do." }
+      - { text: "isn't", why_wrong: "\"He isn't use\" is not correct. We need \"can't\" before \"use\"." }
+      - { text: "not can", why_wrong: "The words are in the wrong order. We say \"can't\" or \"cannot\"." }
+      - { text: "mustn't", why_wrong: "\"Mustn't\" means something is not allowed. \"Yet\" tells us he is not able to do it now." }
+    explanation: "We use \"can't\" to say someone is not able to do something. Tom is too young to use a knife."
+    grammar_tag: can-cant
+    words: [cant]
+
+  - key: q6
+    kind: grammar
+    prompt: "We want to make a cake. How ___ eggs do we need?"
+    options:
+      - { text: "many", correct: true }
+      - { text: "much", why_wrong: "\"Much\" is for things we can't count, like milk. We can count eggs." }
+      - { text: "lot", why_wrong: "We say \"a lot of\", not \"how lot\"." }
+      - { text: "more", why_wrong: "We don't say \"How more\". We say \"How many\"." }
+      - { text: "some", why_wrong: "We don't use \"some\" after \"how\" in a question." }
+    explanation: "We use \"How many\" with things we can count, like eggs or cups. For milk or water, we say \"How much\"."
+    grammar_tag: much-many
+    words: [how-many]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Do you want some of my curry?" }
+      - { speaker: B, line: "No, thanks. It's too spicy for me. My mouth is on fire!" }
+    prompt: "What does \"spicy\" mean here?"
+    options:
+      - { text: "hot and strong", correct: true }
+      - { text: "sweet and soft", why_wrong: "Sweet food is like cake. B says it feels like fire, so the food is hot." }
+      - { text: "cold and wet", why_wrong: "B says it feels like fire. Cold food does not do that." }
+      - { text: "old and dry", why_wrong: "B does not talk about how old the food is." }
+      - { text: "salty and hard", why_wrong: "Food with a lot of salt does not feel like fire. B talks about a hot feeling." }
+    explanation: "\"Spicy\" food has a hot, strong taste. It can make your mouth feel like it is on fire."
+    words: [spicy]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "I'm too tired to cook tonight." }
+      - { speaker: B, line: "Me too. Let's ___. There's a nice little café near here." }
+    options:
+      - { text: "eat out", correct: true }
+      - { text: "eat up", why_wrong: "\"Eat up\" means to eat all of your food." }
+      - { text: "go off", why_wrong: "When food \"goes off\", it is old and bad." }
+      - { text: "eat in", why_wrong: "\"Eat in\" means to eat at home. That is the opposite." }
+      - { text: "come out", why_wrong: "\"Come out\" means to leave a place or a room. It is not about food." }
+    explanation: "\"Eat out\" means to eat in a café or a restaurant, not at home. A and B don't want to cook."
+    words: [eat-out]

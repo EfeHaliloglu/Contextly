@@ -1,0 +1,119 @@
+slug: c1-the-heist
+lang: en
+level: C1
+version: 1
+title: The Heist
+theme: Film & TV
+description: A night at the museum that goes wrong. Original crime scenes full of fast, natural English.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: Nico, line: "Are you sure the guard won't notice?" }
+      - { speaker: Vera, line: "Relax. I've got it all ___. Every step is planned." }
+    options:
+      - { text: "figured out", correct: true }
+      - { text: "figured in", why_wrong: "\"Figure in\" means to include something in a number or a plan, not to solve it." }
+      - { text: "made out", why_wrong: "\"Make out\" means to see or hear something with difficulty." }
+      - { text: "worked off", why_wrong: "\"Work off\" means to get rid of something, like energy, by working." }
+      - { text: "carried out", why_wrong: "\"Carry out\" means to do a plan. Vera has solved the plan, but they haven't done it yet." }
+    explanation: "\"Figure out\" means to understand or solve something by thinking. Vera says the whole plan is ready."
+    words: [figure-out, relax, guard]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: Nico, line: "The alarm went off! What do we do?" }
+      - { speaker: Vera, line: "Stay calm and ___ low. Nobody has seen us yet." }
+    options:
+      - { text: "lie", correct: true }
+      - { text: "lay", why_wrong: "\"Lay\" needs a thing after it: you lay something down. Here we need \"lie\"." }
+      - { text: "lain", why_wrong: "\"Lain\" is only used after \"have\": \"I have lain\"." }
+      - { text: "lies", why_wrong: "After \"stay calm and\", we need the same form as \"stay\": \"lie\"." }
+      - { text: "laid", why_wrong: "\"Laid\" is the past of \"lay\". It needs a thing after it, like \"laid the bag down\"." }
+    explanation: "\"Lie low\" means to stay hidden and quiet for a while, so that nobody finds you."
+    words: [lie-low, alarm]
+
+  - key: q3
+    kind: scene
+    scene: A dark museum hall. Two thieves stand in front of a glass case. A thin red laser crosses the room at knee height.
+    context:
+      - { speaker: Vera, line: "Careful. If you touch that beam, this place will be ___ with guards in thirty seconds." }
+    options:
+      - { text: "swarming", correct: true }
+      - { text: "swimming", why_wrong: "\"Swimming\" is not used for a place full of people." }
+      - { text: "swinging", why_wrong: "\"Swing\" means to move from side to side." }
+      - { text: "swirling", why_wrong: "\"Swirl\" means to turn round and round, like water or smoke." }
+      - { text: "sweeping", why_wrong: "\"Sweep\" means to clean with a brush, or to move fast across an area." }
+    explanation: "If a place is \"swarming with\" people, it is full of them, all moving around, like bees."
+    words: [swarming, beam]
+
+  - key: q4
+    kind: scene
+    scene: A van parked in a quiet street at three in the morning. Inside, a woman watches six small screens. One goes black.
+    context:
+      - { speaker: Woman, line: "Camera four is down. We've got two minutes before they ___ something's wrong." }
+    options:
+      - { text: "realise", correct: true }
+      - { text: "release", why_wrong: "\"Release\" means to let someone or something go free." }
+      - { text: "relieve", why_wrong: "\"Relieve\" means to make a pain or a worry less." }
+      - { text: "reveal", why_wrong: "\"Reveal\" means to show something that was hidden." }
+      - { text: "recall", why_wrong: "\"Recall\" means to remember. They can't remember something they don't know yet." }
+    explanation: "\"Realise\" means to suddenly understand or notice something. The guards will soon see that the camera is off."
+    words: [realise]
+
+  - key: q5
+    kind: grammar
+    prompt: "No sooner ___ the safe than every light in the building came on."
+    options:
+      - { text: "had they opened", correct: true }
+      - { text: "they had opened", why_wrong: "When \"No sooner\" starts the sentence, we change the word order: \"had they\"." }
+      - { text: "have they opened", why_wrong: "The story is in the past, so we need \"had\", not \"have\"." }
+      - { text: "they opened", why_wrong: "After \"No sooner\", we need \"had\" and the changed order: \"had they opened\"." }
+      - { text: "were they opened", why_wrong: "\"Were they opened\" means someone opened them. The thieves did the opening." }
+    explanation: "\"No sooner had they ... than ...\" means one thing happened right after another. Note the order: \"had they\", not \"they had\"."
+    grammar_tag: inversion-no-sooner
+    words: [no-sooner]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "Hardly the guard had left the room when the phone on the front desk started to ring." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "Hardly the guard", correct: true }
+      - { text: "had left the room", why_wrong: "\"Had left the room\" is correct. The guard left before the phone rang." }
+      - { text: "when the phone", why_wrong: "\"When\" is correct. We use \"Hardly ... when\" for two things very close in time." }
+      - { text: "on the front desk", why_wrong: "\"On the front desk\" is correct. It tells us where the phone was." }
+      - { text: "started to ring", why_wrong: "\"Started to ring\" is correct. We can also say \"started ringing\"." }
+    explanation: "When a sentence starts with \"Hardly\", we change the word order: \"Hardly had the guard left\". The phone rang right after he left."
+    grammar_tag: inversion-hardly
+    words: [hardly]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: Nico, line: "Do you trust the new driver?" }
+      - { speaker: Vera, line: "Not really. His story about the bank job was a bit fishy." }
+    prompt: "What does \"fishy\" mean here?"
+    options:
+      - { text: "strange and not honest", correct: true }
+      - { text: "funny and clever", why_wrong: "Vera does not trust the driver, so she is not praising his story." }
+      - { text: "boring and too long", why_wrong: "\"Fishy\" is not about length. It is about trust." }
+      - { text: "sad and painful", why_wrong: "\"Fishy\" is not about feelings. Vera thinks something is wrong with the story." }
+      - { text: "new and exciting", why_wrong: "Vera is not excited. She thinks the story may not be true." }
+    explanation: "In informal English, \"fishy\" means it seems strange and maybe not honest. Vera thinks the driver is lying."
+    words: [fishy, driver]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { line: "The plan was perfect. But in the end, the driver ___ and told the police everything." }
+    options:
+      - { text: "spilled the beans", correct: true }
+      - { text: "spilled the milk", why_wrong: "\"Spill the milk\" is not a fixed phrase. The phrase about secrets uses \"beans\"." }
+      - { text: "broke the ice", why_wrong: "\"Break the ice\" means to help people relax when they first meet." }
+      - { text: "lost the plot", why_wrong: "\"Lose the plot\" means to start acting in a crazy way." }
+      - { text: "bit the bullet", why_wrong: "\"Bite the bullet\" means to do something hard that you can't avoid." }
+    explanation: "\"Spill the beans\" means to tell a secret. The driver told the police about the plan."
+    words: [spill-the-beans]

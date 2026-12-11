@@ -1,0 +1,117 @@
+slug: a1-hello-there
+lang: en
+level: A1
+version: 1
+title: Hello There
+theme: First meetings
+description: Names, jobs and where people come from. The first words you need with someone new.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: Lena, line: "Hi, I'm Lena. What's your name?" }
+      - { speaker: Omar, line: "Hi, Lena. ___ Omar." }
+    options:
+      - { text: "My name is", correct: true }
+      - { text: "Me name is", why_wrong: "We don't say \"me name\". Before \"name\", we use \"my\"." }
+      - { text: "I name is", why_wrong: "We don't put \"I\" before \"name\". We say \"my name\"." }
+      - { text: "Mine name is", why_wrong: "\"Mine\" stands alone, like \"It's mine\". Before \"name\", we use \"my\"." }
+      - { text: "I'm name is", why_wrong: "\"I'm\" means \"I am\". \"I am name is\" is not correct." }
+    explanation: "We use \"my\" for things that are ours. \"My name is Omar\" tells her what he is called."
+    words: [my-name-is]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Where are you from?" }
+      - { speaker: B, line: "I'm ___. And you?" }
+    options:
+      - { text: "from Brazil", correct: true }
+      - { text: "of Brazil", why_wrong: "We don't say \"I'm of Brazil\". We say \"I'm from Brazil\"." }
+      - { text: "in Brazil", why_wrong: "\"I'm in Brazil\" tells us where you are now, not where your home country is." }
+      - { text: "to Brazil", why_wrong: "\"To\" is for moving to a place, like \"I go to Brazil\"." }
+      - { text: "for Brazil", why_wrong: "\"For Brazil\" does not tell us where you come from." }
+    explanation: "We answer \"Where are you from?\" with \"I'm from\" and a country or a city."
+    words: [where-are-you-from]
+
+  - key: q3
+    kind: scene
+    scene: A small hotel late at night. A tired woman puts her bag on the floor in front of the desk.
+    context:
+      - { speaker: Woman, line: "Good evening. I ___ for two nights. My name is Ana Ruiz." }
+    options:
+      - { text: "have a room", correct: true }
+      - { text: "has a room", why_wrong: "\"Has\" is for he, she and it. With \"I\", we say \"have\"." }
+      - { text: "am a room", why_wrong: "\"I am a room\" means you are the room. You want to say the room is yours." }
+      - { text: "having a room", why_wrong: "We need \"have\" here, not \"having\". \"I having\" is not correct." }
+      - { text: "have room a", why_wrong: "The words are in the wrong order. We say \"a room\"." }
+    explanation: "\"I have a room\" tells the hotel that a room is ready for her. We use \"have\" with I, you, we and they."
+    words: [room]
+
+  - key: q4
+    kind: scene
+    scene: A school café at lunch. Mia sits down with a new classmate. A boy comes to the table with two drinks.
+    context:
+      - { speaker: Mia, line: "This is my brother. ___ name is Leo." }
+    options:
+      - { text: "His", correct: true }
+      - { text: "Her", why_wrong: "\"Her\" is for a woman or a girl. Leo is a boy." }
+      - { text: "Him", why_wrong: "We use \"him\" after a verb, like \"I know him\". Before \"name\", we use \"his\"." }
+      - { text: "Its", why_wrong: "\"Its\" is for a thing or an animal, not for a person." }
+      - { text: "Our", why_wrong: "\"Our\" means it is yours and mine. Here we talk about one boy." }
+    explanation: "We use \"his\" for things that a man or a boy has. \"His name\" means the name of her brother."
+    words: [his, brother]
+
+  - key: q5
+    kind: grammar
+    prompt: "My sister ___ in a big hospital."
+    options:
+      - { text: "is a doctor", correct: true }
+      - { text: "are a doctor", why_wrong: "\"Are\" goes with you, we and they. For one person, like \"my sister\", we use \"is\"." }
+      - { text: "am a doctor", why_wrong: "\"Am\" only goes with \"I\"." }
+      - { text: "be a doctor", why_wrong: "We need \"is\" here. \"My sister be\" is not correct." }
+      - { text: "a doctor is", why_wrong: "The words are in the wrong order. We say \"is a doctor\"." }
+    explanation: "We use \"is\" with he, she, it and one person, like \"my sister\". She works in a hospital."
+    grammar_tag: be-present
+    words: [doctor, hospital]
+
+  - key: q6
+    kind: grammar
+    prompt: "Paul makes and fixes machines. He is ___."
+    options:
+      - { text: "an engineer", correct: true }
+      - { text: "a engineer", why_wrong: "We use \"an\" when the next word starts with a sound like \"a\", \"e\" or \"o\"." }
+      - { text: "engineer", why_wrong: "We need \"a\" or \"an\" before a job: \"He is an engineer\"." }
+      - { text: "an engineers", why_wrong: "Paul is one person, so we say \"engineer\", with no \"s\"." }
+      - { text: "a engineers", why_wrong: "Paul is one person, and we need \"an\": \"an engineer\"." }
+    explanation: "We say \"a\" or \"an\" before a job. \"Engineer\" starts with an \"e\" sound, so we use \"an\"."
+    grammar_tag: articles-a-an
+    words: [engineer]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is your new teacher nice?" }
+      - { speaker: B, line: "Yes, she's lovely. She always helps us and she's very kind." }
+    prompt: "What does \"lovely\" mean here?"
+    options:
+      - { text: "very nice", correct: true }
+      - { text: "very old", why_wrong: "B does not talk about her age. B says she is kind." }
+      - { text: "very tall", why_wrong: "\"Lovely\" is not about size. B likes the teacher." }
+      - { text: "very angry", why_wrong: "B says the teacher helps and is kind, so she is not angry." }
+      - { text: "very quiet", why_wrong: "B does not talk about how much she speaks." }
+    explanation: "\"Lovely\" means very nice. We use it for people and things we like, such as a day or a room."
+    words: [lovely, kind]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: Dad, line: "It's very cold outside. Please ___ your coat." }
+    options:
+      - { text: "put on", correct: true }
+      - { text: "put in", why_wrong: "\"Put in\" means to place something inside a box or a bag." }
+      - { text: "put up", why_wrong: "\"Put up\" means to put something in a high place, like a picture on a wall." }
+      - { text: "take off", why_wrong: "\"Take off\" is the opposite. You take off a coat when you come inside." }
+      - { text: "get on", why_wrong: "We \"get on\" a bus or a train, not a coat." }
+    explanation: "\"Put on\" means to start to wear clothes, like a coat or shoes. It is cold, so you need your coat."
+    words: [put-on, cold]

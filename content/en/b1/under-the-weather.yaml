@@ -1,0 +1,122 @@
+slug: b1-under-the-weather
+lang: en
+level: B1
+version: 1
+title: Under the Weather
+theme: Health
+description: Colds, doctors and getting better. How to say how you feel, and understand what you hear back.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "You look a bit pale. Are you OK?" }
+      - { speaker: B, line: "I'm feeling a bit under the ___ today. I think I'll go home early." }
+    options:
+      - { text: "weather", correct: true }
+      - { text: "clouds", why_wrong: "\"Under the clouds\" is not a phrase about health." }
+      - { text: "storm", why_wrong: "We don't say \"under the storm\". The phrase is \"under the weather\"." }
+      - { text: "water", why_wrong: "\"Under the water\" is about swimming, not about feeling ill." }
+      - { text: "window", why_wrong: "\"Under the window\" is a place, not a feeling." }
+    explanation: "\"Under the weather\" means a little ill. B is pale and does not feel well today."
+    words: [under-the-weather, pale]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: Doctor, line: "How long have you had this cough?" }
+      - { speaker: Patient, line: "I've had it ___ now. It's worse at night." }
+    options:
+      - { text: "for a week", correct: true }
+      - { text: "since a week", why_wrong: "We use \"since\" with a start point, like \"since Monday\". With a length of time, we use \"for\"." }
+      - { text: "during a week", why_wrong: "\"During\" tells us when something happens. It does not give the length of time." }
+      - { text: "from a week", why_wrong: "We don't say \"from a week\". We say \"for a week\"." }
+      - { text: "a week ago", why_wrong: "\"A week ago\" goes with the past: \"It started a week ago\"." }
+    explanation: "With \"have had\", we use \"for\" and a length of time: \"for a week\", \"for two days\"."
+    grammar_tag: for-since
+    words: [cough]
+
+  - key: q3
+    kind: scene
+    scene: A football pitch in the rain. A player is lying on the grass, holding his ankle. The coach runs over.
+    context:
+      - { speaker: Coach, line: "Can you stand on it? I think you've ___ your ankle." }
+    options:
+      - { text: "twisted", correct: true }
+      - { text: "wrapped", why_wrong: "\"Wrap\" means to put paper or cloth around something." }
+      - { text: "folded", why_wrong: "We fold paper or clothes, not an ankle." }
+      - { text: "pulled", why_wrong: "We \"pull\" a muscle, not an ankle." }
+      - { text: "dropped", why_wrong: "\"Drop\" means to let something fall." }
+    explanation: "If you \"twist\" your ankle, you turn it the wrong way and hurt it. It often happens in sport."
+    words: [twist, ankle, coach]
+
+  - key: q4
+    kind: scene
+    scene: A quiet chemist's shop. A woman with a red nose and tired eyes stands at the counter.
+    context:
+      - { speaker: Woman, line: "Have you got anything for a cold? I can't stop ___." }
+    options:
+      - { text: "sneezing", correct: true }
+      - { text: "sneeze", why_wrong: "After \"stop\", we use the \"-ing\" form: \"stop sneezing\"." }
+      - { text: "to sneeze", why_wrong: "\"Stop to sneeze\" means you stop what you are doing so that you can do it." }
+      - { text: "sneezed", why_wrong: "After \"stop\", we need the \"-ing\" form, not the past." }
+      - { text: "sneezes", why_wrong: "After \"stop\", we don't use the form for he, she and it. We use \"sneezing\"." }
+    explanation: "We use \"stop\" and the \"-ing\" form for something we want to end. She can't make it end."
+    grammar_tag: stop-ing
+    words: [sneeze, have-a-cold]
+
+  - key: q5
+    kind: grammar
+    prompt: "You've got a high temperature. You ___ go to work today."
+    options:
+      - { text: "shouldn't", correct: true }
+      - { text: "don't should", why_wrong: "We don't use \"don't\" with \"should\". We say \"shouldn't\"." }
+      - { text: "not should", why_wrong: "The words are in the wrong order. We say \"should not\"." }
+      - { text: "shouldn't to", why_wrong: "We don't use \"to\" after \"should\"." }
+      - { text: "couldn't", why_wrong: "\"Couldn't\" is about what was possible. Here we give advice." }
+    explanation: "We use \"shouldn't\" to give advice. With a high temperature, it is better to stay in bed."
+    grammar_tag: should-advice
+    words: [temperature]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "If I would have more time, I would go to the gym more often." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "would have", correct: true }
+      - { text: "more time", why_wrong: "\"More time\" is correct. It tells us what the speaker needs." }
+      - { text: "I would go", why_wrong: "\"I would go\" is correct. We use \"would\" in the second half of this kind of sentence." }
+      - { text: "to the gym", why_wrong: "\"To the gym\" is correct. We go \"to\" a place." }
+      - { text: "more often", why_wrong: "\"More often\" is correct. It means \"more times\"." }
+    explanation: "In the \"if\" part, we use the past for a wish: \"If I had more time\". We don't use \"would\" there."
+    grammar_tag: second-conditional
+    words: [gym]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "How's your dad after the operation?" }
+      - { speaker: B, line: "Much better, thanks. He's recovering quickly." }
+    prompt: "What does \"recovering\" mean here?"
+    options:
+      - { text: "getting well again", correct: true }
+      - { text: "getting more ill", why_wrong: "B says \"much better\", so he is not getting worse." }
+      - { text: "staying in bed", why_wrong: "He may rest in bed, but \"recovering\" means his health is coming back." }
+      - { text: "going back to work", why_wrong: "B does not talk about work. \"Recovering\" is about health." }
+      - { text: "having more tests", why_wrong: "B does not talk about tests. B says he is much better." }
+    explanation: "\"Recover\" means to get well again after you were ill or hurt. The dad is getting better fast."
+    words: [recover, operation]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "I heard you were ill. How are you now?" }
+      - { speaker: B, line: "I was in bed all last week, but I'm ___ again now." }
+    options:
+      - { text: "back on my feet", correct: true }
+      - { text: "back on my toes", why_wrong: "\"On your toes\" means ready and careful. It is not about health." }
+      - { text: "on my last legs", why_wrong: "\"On your last legs\" means very tired or almost finished. That is the opposite." }
+      - { text: "under my feet", why_wrong: "\"Under my feet\" is about something on the floor near you." }
+      - { text: "off my feet", why_wrong: "\"Off my feet\" means sitting or lying down to rest." }
+    explanation: "\"Back on your feet\" means healthy and active again after an illness."
+    words: [back-on-your-feet]

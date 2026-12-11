@@ -1,0 +1,118 @@
+slug: a2-weekend-plans
+lang: en
+level: A2
+version: 1
+title: Weekend Plans
+theme: Free time
+description: Films, visits and rainy Sundays. How to make plans and talk about your free time.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Are you free on Saturday?" }
+      - { speaker: B, line: "Sorry, ___ my grandparents. Maybe Sunday?" }
+    options:
+      - { text: "I'm visiting", correct: true }
+      - { text: "I visiting", why_wrong: "We need \"am\" before \"visiting\": \"I'm visiting\"." }
+      - { text: "I'm visit", why_wrong: "After \"I'm\", we need the \"-ing\" form: \"visiting\"." }
+      - { text: "I'm visited", why_wrong: "\"I'm visited\" means someone visits you. Here B is the one who goes." }
+      - { text: "I'll visiting", why_wrong: "After \"I'll\", we use \"visit\", not \"visiting\"." }
+    explanation: "We use \"am\" and \"-ing\" for plans we have already made. B already has a plan for Saturday."
+    words: [visit]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Let's go to the cinema tonight." }
+      - { speaker: B, line: "Good ___! What do you want to see?" }
+    options:
+      - { text: "idea", correct: true }
+      - { text: "think", why_wrong: "\"Think\" is a verb. We say \"Good idea\"." }
+      - { text: "mind", why_wrong: "\"Good mind\" is not something we say to agree with a plan." }
+      - { text: "luck", why_wrong: "\"Good luck\" is what we say before a test or a hard job." }
+      - { text: "dream", why_wrong: "\"Good dream\" is about sleep. It is not a way to say yes." }
+    explanation: "We say \"Good idea!\" when we like a plan. B wants to go to the cinema too."
+    words: [good-idea, cinema]
+
+  - key: q3
+    kind: scene
+    scene: A small flat on a Sunday morning. Rain is falling hard. Two friends look out of the window.
+    context:
+      - { speaker: Friend, line: "We can't go to the beach in this weather. Let's ___ a film at home instead." }
+    options:
+      - { text: "watch", correct: true }
+      - { text: "look", why_wrong: "\"Look\" needs \"at\" after it. For a film or TV, we say \"watch\"." }
+      - { text: "show", why_wrong: "\"Show\" means to let someone else see something." }
+      - { text: "hear", why_wrong: "We hear music and sounds. For a film, we use \"watch\"." }
+      - { text: "read", why_wrong: "We read books, not films." }
+    explanation: "We \"watch\" films, TV and games. We use it for things that move and change in front of us."
+    words: [instead, weather]
+
+  - key: q4
+    kind: scene
+    scene: A dance class on a Wednesday night. A tall man is still a bit slow, but he smiles. The teacher claps.
+    context:
+      - { speaker: Teacher, line: "Well done, Max! You're getting ___ every week." }
+    options:
+      - { text: "better", correct: true }
+      - { text: "good", why_wrong: "\"Every week\" tells us this changes and grows. We need \"better\", not \"good\"." }
+      - { text: "best", why_wrong: "\"Best\" is for the top of a group. Here Max is compared with Max last week." }
+      - { text: "gooder", why_wrong: "\"Gooder\" is not a word. We say \"better\"." }
+      - { text: "well", why_wrong: "\"Getting well\" means you are not ill any more." }
+    explanation: "\"Better\" is the word we use to compare with \"good\". \"Getting better\" means Max is learning, and each week is a little easier."
+    words: [get-better]
+
+  - key: q5
+    kind: grammar
+    prompt: "Look at those dark clouds. It ___ rain."
+    options:
+      - { text: "is going to", correct: true }
+      - { text: "going to", why_wrong: "We need \"is\" before \"going to\": \"It is going to rain\"." }
+      - { text: "is go to", why_wrong: "After \"is\", we need \"going\", not \"go\"." }
+      - { text: "are going to", why_wrong: "\"Are\" goes with you, we and they. With \"it\", we say \"is\"." }
+      - { text: "is gone to", why_wrong: "\"Gone\" is not right here. We say \"is going to\"." }
+    explanation: "We use \"going to\" when we can see that something will happen soon. The dark clouds tell us rain is coming."
+    grammar_tag: going-to-future
+    words: [going-to]
+
+  - key: q6
+    kind: grammar
+    prompt: "Have you ever ___ to London?"
+    options:
+      - { text: "been", correct: true }
+      - { text: "gone", why_wrong: "If you have \"gone to London\", you are still there. We say \"been\" for a trip that is over." }
+      - { text: "went", why_wrong: "After \"have\", we need \"been\", not \"went\"." }
+      - { text: "visit", why_wrong: "After \"have\", we need \"been\" here, not \"visit\"." }
+      - { text: "being", why_wrong: "After \"have\", we need \"been\", not \"being\"." }
+    explanation: "We ask \"Have you ever been to ...?\" about trips at any time in your life."
+    grammar_tag: present-perfect-experience
+    words: [have-you-ever]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Do you want to come to my party on Friday?" }
+      - { speaker: B, line: "I'd love to, but I'm really busy this week. Maybe next time." }
+    prompt: "What does \"busy\" mean here?"
+    options:
+      - { text: "has things to do", correct: true }
+      - { text: "feels a bit ill", why_wrong: "B does not talk about being ill. B has other plans." }
+      - { text: "has no money", why_wrong: "B does not talk about money. B has other plans." }
+      - { text: "is very tired", why_wrong: "B does not say \"tired\". B has other things to do this week." }
+      - { text: "is not invited", why_wrong: "A is asking B to come, so B is invited." }
+    explanation: "\"Busy\" means you have a lot of things to do. B can't come because B has other plans."
+    words: [busy]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "I hurt my foot. Can we ___ our tennis game until next week?" }
+      - { speaker: B, line: "Of course. Get well soon." }
+    options:
+      - { text: "put off", correct: true }
+      - { text: "put out", why_wrong: "\"Put out\" means to stop a fire." }
+      - { text: "put away", why_wrong: "\"Put away\" means to put something back in its place." }
+      - { text: "call off", why_wrong: "\"Call off\" means to stop a plan for good. Here the game will still happen." }
+      - { text: "take off", why_wrong: "\"Take off\" is for clothes, or for a plane that leaves the ground." }
+    explanation: "\"Put off\" means to move a plan to a later time. The game will happen next week."
+    words: [put-off, get-well-soon]

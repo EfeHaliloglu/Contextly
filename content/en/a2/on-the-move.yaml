@@ -1,0 +1,118 @@
+slug: a2-on-the-move
+lang: en
+level: A2
+version: 1
+title: On the Move
+theme: Travel
+description: Stations, airports and long bus rides. The words that help you find your way.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Excuse me, how do I ___ the station?" }
+      - { speaker: B, line: "Go straight on and turn left at the bank. It's five minutes." }
+    options:
+      - { text: "get to", correct: true }
+      - { text: "arrive to", why_wrong: "We say \"arrive at\" a place, not \"arrive to\"." }
+      - { text: "reach to", why_wrong: "We say \"reach the station\", with no \"to\"." }
+      - { text: "get at", why_wrong: "\"Get at\" is not used for going to a place." }
+      - { text: "come in", why_wrong: "\"Come in\" means to go into a room or a house." }
+    explanation: "\"Get to\" means to arrive at a place. We ask \"How do I get to ...?\" when we need to find the way."
+    words: [get-to, straight-on, turn-left]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "How was your holiday?" }
+      - { speaker: B, line: "Great, thanks. We ___ in a little hotel by the sea." }
+    options:
+      - { text: "stayed", correct: true }
+      - { text: "lived", why_wrong: "\"Live\" is for your home, for a long time. A holiday is short." }
+      - { text: "kept", why_wrong: "\"Keep\" is for things, not for places where you sleep." }
+      - { text: "stood", why_wrong: "\"Stood\" means you were on your feet." }
+      - { text: "waited", why_wrong: "\"Wait\" means to stay until something happens. It is not for hotels." }
+    explanation: "\"Stay\" means to live in a place for a short time, like a hotel on holiday. \"Stayed\" is the past."
+    words: [stay, holiday]
+
+  - key: q3
+    kind: scene
+    scene: A busy airport. A long line of people with bags. A man looks up at the big screen and his face falls.
+    context:
+      - { speaker: Man, line: "Oh no. Our flight is ___. We have to wait three more hours." }
+    options:
+      - { text: "delayed", correct: true }
+      - { text: "cancelled", why_wrong: "\"Cancelled\" means the plane is not going at all. Here they will still fly, but later." }
+      - { text: "boarding", why_wrong: "\"Boarding\" means people are getting on the plane now. They don't have to wait." }
+      - { text: "on time", why_wrong: "If the flight is on time, they don't have to wait." }
+      - { text: "deleted", why_wrong: "We delete a file or a message. We don't use it for flights." }
+    explanation: "\"Delayed\" means later than planned. The plane will still leave, but three hours late."
+    words: [delayed, flight]
+
+  - key: q4
+    kind: scene
+    scene: A big train station. A girl of about eight is crying. A guard kneels down next to her.
+    context:
+      - { speaker: Guard, line: "Don't worry. What's wrong?" }
+      - { speaker: Girl, line: "I can't ___ my mum. She was right here." }
+    options:
+      - { text: "find", correct: true }
+      - { text: "look", why_wrong: "We say \"look for\" a person. \"I can't look my mum\" is not correct." }
+      - { text: "search", why_wrong: "We say \"search for\" a person. \"Search my mum\" means to look in her bags." }
+      - { text: "meet", why_wrong: "\"Meet\" is for when you plan to see someone. She does not know where her mum is." }
+      - { text: "lose", why_wrong: "She has already lost her mum. Now she wants to see her again." }
+    explanation: "\"Find\" means to see something or someone you were looking for. The girl does not know where her mum is."
+    words: [find]
+
+  - key: q5
+    kind: grammar
+    prompt: "Last summer we ___ to Greece for a week."
+    options:
+      - { text: "flew", correct: true }
+      - { text: "flied", why_wrong: "\"Flied\" is not a word. The past of \"fly\" is \"flew\"." }
+      - { text: "flown", why_wrong: "\"Flown\" needs \"have\" before it: \"We have flown\". Here we need \"flew\"." }
+      - { text: "flyed", why_wrong: "We don't add \"ed\" to \"fly\". The past is \"flew\"." }
+      - { text: "flys", why_wrong: "\"Last summer\" tells us this is the past. We need \"flew\"." }
+    explanation: "\"Fly\" has a special past form: \"flew\". We use it for a finished time, like \"last summer\"."
+    grammar_tag: past-simple-irregular
+    words: [fly]
+
+  - key: q6
+    kind: grammar
+    prompt: "The train is ___ than the bus, but the ticket costs more."
+    options:
+      - { text: "faster", correct: true }
+      - { text: "more fast", why_wrong: "For short words like \"fast\", we add \"er\": \"faster\"." }
+      - { text: "fastest", why_wrong: "\"Fastest\" is for one thing in a group. With \"than\", we need \"faster\"." }
+      - { text: "as fast", why_wrong: "We say \"as fast as\", not \"as fast than\"." }
+      - { text: "most fast", why_wrong: "We don't say \"most fast\". With \"than\", we need \"faster\"." }
+    explanation: "We use \"faster than\" to compare two things. For short words, we add \"er\": fast, faster."
+    grammar_tag: comparatives
+    words: [expensive]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did you enjoy the trip?" }
+      - { speaker: B, line: "Not really. The journey was so long. Nine hours on a bus!" }
+    prompt: "What does \"journey\" mean here?"
+    options:
+      - { text: "going to a place", correct: true }
+      - { text: "a place to sleep", why_wrong: "B talks about nine hours on a bus, not a hotel." }
+      - { text: "a kind of ticket", why_wrong: "A ticket is a paper you buy. B talks about time on the bus." }
+      - { text: "food on the bus", why_wrong: "B does not talk about food. B talks about how long it was." }
+      - { text: "a week by sea", why_wrong: "B was on a bus, not a boat." }
+    explanation: "A \"journey\" is when you go from one place to another, often far. The bus journey took nine hours."
+    words: [journey]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: Dad, line: "Our plane leaves at six, so we have to ___ very early. Go to bed now." }
+    options:
+      - { text: "set off", correct: true }
+      - { text: "set up", why_wrong: "\"Set up\" means to get something ready, like a new phone." }
+      - { text: "get off", why_wrong: "\"Get off\" means to leave a bus or a train." }
+      - { text: "put off", why_wrong: "\"Put off\" means to move a plan to a later time." }
+      - { text: "set in", why_wrong: "\"Set in\" is not used for people who leave home." }
+    explanation: "\"Set off\" means to start a journey. They need to leave home early to get to the plane."
+    words: [set-off, early]

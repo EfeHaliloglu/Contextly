@@ -1,0 +1,118 @@
+slug: b1-online-life
+lang: en
+level: B1
+version: 1
+title: Online Life
+theme: Technology
+description: Phones, links and videos that go viral. Everyday English for life on a screen.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Did you see my message last night?" }
+      - { speaker: B, line: "No, sorry. My phone ___ at nine. I forgot to charge it." }
+    options:
+      - { text: "died", correct: true }
+      - { text: "killed", why_wrong: "\"Killed\" needs a thing after it. We don't use it for a phone that stops." }
+      - { text: "slept", why_wrong: "Phones don't sleep. We say a phone \"died\" when the battery is empty." }
+      - { text: "fell", why_wrong: "\"Fell\" means it dropped to the floor. The problem is the battery." }
+      - { text: "lost", why_wrong: "\"Lost\" needs a thing after it here. And B talks about the battery." }
+    explanation: "In informal English, a phone \"dies\" when the battery is empty and it turns off."
+    words: [charge, battery]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "How do I join the meeting?" }
+      - { speaker: B, line: "Click on the ___ I sent you in the chat. It opens the call." }
+    options:
+      - { text: "link", correct: true }
+      - { text: "line", why_wrong: "A line is a long thin mark. You can't click on it to join a meeting." }
+      - { text: "chain", why_wrong: "A chain is made of metal rings. It is not something you send online." }
+      - { text: "rope", why_wrong: "A rope is thick and strong, for climbing. It is not online." }
+      - { text: "button", why_wrong: "You click a button inside an app, but you can't send one in a message." }
+    explanation: "A \"link\" is text you click to open a web page or a meeting. B sent it in a message."
+    words: [link]
+
+  - key: q3
+    kind: scene
+    scene: A bedroom at midnight. The only light comes from a laptop. A message from Mum appears on the screen.
+    context:
+      - { speaker: Mum, line: "It's really late. Please ___ and go to sleep. You have school tomorrow." }
+    options:
+      - { text: "log off", correct: true }
+      - { text: "log in", why_wrong: "\"Log in\" means to start using a website or an app. Mum wants the opposite." }
+      - { text: "sign up", why_wrong: "\"Sign up\" means to make a new account." }
+      - { text: "back up", why_wrong: "\"Back up\" means to make a copy of your files." }
+      - { text: "turn up", why_wrong: "\"Turn up\" means to make the sound louder, or to arrive." }
+    explanation: "\"Log off\" means to stop using a computer or a website. Mum wants her child to stop and sleep."
+    words: [log-off]
+
+  - key: q4
+    kind: scene
+    scene: A café. Two friends are looking at one phone. One of them can't stop laughing.
+    context:
+      - { speaker: Friend, line: "This cat video has ___ viral. Ten million people have watched it!" }
+    options:
+      - { text: "gone", correct: true }
+      - { text: "got", why_wrong: "We say \"go viral\", not \"get viral\"." }
+      - { text: "made", why_wrong: "\"Made viral\" is not an English phrase. A video \"goes viral\"." }
+      - { text: "run", why_wrong: "\"Run viral\" is not used. The phrase is \"go viral\"." }
+      - { text: "come", why_wrong: "\"Come viral\" is not an English phrase." }
+    explanation: "If a video \"goes viral\", it spreads very fast online and millions of people see it."
+    words: [go-viral]
+
+  - key: q5
+    kind: grammar
+    prompt: "My laptop is really slow. I need to get it ___."
+    options:
+      - { text: "fixed", correct: true }
+      - { text: "fixing", why_wrong: "After \"get it\", we need \"fixed\" to show that someone else does the work." }
+      - { text: "to fix", why_wrong: "\"Get it to fix\" is not correct. We say \"get it fixed\"." }
+      - { text: "fixes", why_wrong: "\"Fixes\" does not go after \"get it\". We say \"get it fixed\"." }
+      - { text: "fix up", why_wrong: "We need the past form here: \"get it fixed\"." }
+    explanation: "We use \"get something done\" when another person does the job for us. Someone else will fix the laptop."
+    grammar_tag: get-something-done
+    words: [get-something-fixed]
+
+  - key: q6
+    kind: grammar
+    prompt: "This is the app ___ I told you about. It's great for learning words."
+    options:
+      - { text: "that", correct: true }
+      - { text: "what", why_wrong: "We don't use \"what\" after a word like \"app\". We use \"that\" or \"which\"." }
+      - { text: "where", why_wrong: "\"Where\" is for places. An app is a thing." }
+      - { text: "whose", why_wrong: "\"Whose\" shows who has something, like \"the man whose car is red\"." }
+      - { text: "when", why_wrong: "\"When\" is for times, not things." }
+    explanation: "We use \"that\" or \"which\" to say more about a thing. Here it tells us which app."
+    grammar_tag: relative-that
+    words: [app]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Should I buy this phone? It's cheap." }
+      - { speaker: B, line: "I wouldn't. The reviews say the battery is unreliable." }
+    prompt: "What does \"unreliable\" mean here?"
+    options:
+      - { text: "you can't trust it", correct: true }
+      - { text: "it is very big", why_wrong: "\"Unreliable\" is not about size. It is about trust." }
+      - { text: "it is too new", why_wrong: "B does not talk about age. B says you can't be sure it will work." }
+      - { text: "it costs a lot", why_wrong: "\"Unreliable\" is not about money. A says the phone is cheap." }
+      - { text: "it is very slow", why_wrong: "\"Unreliable\" is not about speed. It means it does not always work well." }
+    explanation: "\"Unreliable\" means you can't trust it to work well every time. The battery may stop when you need it."
+    words: [unreliable, review]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: A, line: "It was great to meet you. I'm going back to Canada tomorrow." }
+      - { speaker: B, line: "Me too. Let's keep in ___! Send me a message sometimes." }
+    options:
+      - { text: "touch", correct: true }
+      - { text: "hand", why_wrong: "\"Keep in hand\" is not used for staying friends." }
+      - { text: "line", why_wrong: "\"Keep in line\" means to follow the rules." }
+      - { text: "mind", why_wrong: "\"Keep in mind\" means to remember something. It is not about staying friends." }
+      - { text: "talk", why_wrong: "We don't say \"keep in talk\". We say \"keep in touch\"." }
+    explanation: "\"Keep in touch\" means to keep talking or writing to someone after you say goodbye."
+    words: [keep-in-touch]

@@ -72,7 +72,7 @@ async def test_a_missed_word_comes_back_in_review_a_day_later(bank: AsyncSession
                 "learned": 0,
             }
             assert {e["word"]["id"] for e in lex["entries"]} == missed
-            assert all(e["source"] == "mistake" and e["tests"] == [B1] for e in lex["entries"])
+            assert all(e["source"] == "mistake" and B1 in e["tests"] for e in lex["entries"])
             assert B1 in lex["tests"]
             assert (await learner.get("/api/v1/notebook?due=true")).json()["entries"] == []
 

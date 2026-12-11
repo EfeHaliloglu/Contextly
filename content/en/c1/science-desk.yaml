@@ -1,0 +1,119 @@
+slug: c1-science-desk
+lang: en
+level: C1
+version: 1
+title: Science Desk
+theme: Science
+description: Studies, samples and big discoveries. How scientists and journalists talk about what we know.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Is the new drug safe?" }
+      - { speaker: B, line: "The early results are promising, but it's too soon to ___ any conclusions." }
+    options:
+      - { text: "draw", correct: true }
+      - { text: "pull", why_wrong: "\"Pull conclusions\" is not used. We say \"draw conclusions\"." }
+      - { text: "take", why_wrong: "We don't \"take\" conclusions. We \"draw\" them." }
+      - { text: "bring", why_wrong: "\"Bring conclusions\" is not an English phrase." }
+      - { text: "give", why_wrong: "We give an answer or an opinion, but we \"draw\" conclusions." }
+    explanation: "To \"draw a conclusion\" means to decide what is true after you look at the facts. It is too early to be sure."
+    words: [draw-a-conclusion, promising, drug]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "So does coffee cause heart problems?" }
+      - { speaker: B, line: "Not exactly. The study found a ___, but not a cause." }
+    options:
+      - { text: "correlation", correct: true }
+      - { text: "corporation", why_wrong: "A corporation is a big company." }
+      - { text: "collaboration", why_wrong: "A collaboration is when people work together." }
+      - { text: "correction", why_wrong: "A correction fixes a mistake." }
+      - { text: "coronation", why_wrong: "A \"coronation\" is the event when a king or queen gets the crown." }
+    explanation: "A \"correlation\" means two things often happen together. It does not prove that one causes the other."
+    words: [correlation, cause]
+
+  - key: q3
+    kind: scene
+    scene: A lab late at night. A young scientist stares at her screen. The numbers are not what anyone expected.
+    context:
+      - { speaker: Scientist, line: "Either the machine is broken, or we've just made a real ___." }
+    options:
+      - { text: "breakthrough", correct: true }
+      - { text: "breakdown", why_wrong: "A breakdown is when a machine stops working, or a person can't cope." }
+      - { text: "break-in", why_wrong: "A break-in is when someone enters a building to steal." }
+      - { text: "outbreak", why_wrong: "An outbreak is the sudden start of something bad, like a disease." }
+      - { text: "breakaway", why_wrong: "A \"breakaway\" is a group that leaves a bigger group." }
+    explanation: "A \"breakthrough\" is an important new discovery. The strange numbers might mean something big."
+    words: [breakthrough]
+
+  - key: q4
+    kind: scene
+    scene: A field of dry, cracked earth. A farmer and a climate scientist look up at an empty blue sky.
+    context:
+      - { speaker: Scientist, line: "If nothing changes, summers like this will become the ___, not the exception." }
+    options:
+      - { text: "norm", correct: true }
+      - { text: "form", why_wrong: "\"Form\" means shape or type. It does not mean \"what is normal\"." }
+      - { text: "storm", why_wrong: "A storm is wind and rain. The sentence compares normal and unusual events." }
+      - { text: "term", why_wrong: "A term is a word, or a part of the school year." }
+      - { text: "norms", why_wrong: "We say \"the norm\", with no \"s\", in this phrase." }
+    explanation: "\"The norm\" means what is normal and usual. \"The exception\" is something unusual. Dry summers will become usual."
+    words: [the-norm, exception]
+
+  - key: q5
+    kind: grammar
+    prompt: "All the samples ___ twice before the results were published."
+    options:
+      - { text: "had been tested", correct: true }
+      - { text: "had tested", why_wrong: "\"The samples had tested\" means the samples did the testing. Scientists tested them." }
+      - { text: "were testing", why_wrong: "\"Were testing\" means the samples were doing the tests." }
+      - { text: "had be tested", why_wrong: "After \"had\", we need \"been\", not \"be\"." }
+      - { text: "has been tested", why_wrong: "\"Samples\" is more than one, and this is before a past event. We need \"had been\"." }
+    explanation: "\"Had been tested\" shows two things: someone else did the testing, and it happened before the results came out."
+    grammar_tag: passive-past-perfect
+    words: [sample, publish]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "The new data clearly shows that less people are getting ill than ten years ago." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "The new data", why_wrong: "\"The new data\" is correct." }
+      - { text: "clearly shows", why_wrong: "\"Clearly shows\" is correct. Today we usually treat \"data\" as one thing." }
+      - { text: "less people", correct: true }
+      - { text: "are getting ill", why_wrong: "\"Are getting ill\" is correct. It is about a change happening now." }
+      - { text: "ten years ago", why_wrong: "\"Ten years ago\" is correct. It tells us the time we compare with." }
+    explanation: "We use \"fewer\" with things we can count, like people. We use \"less\" with things we can't count, like water or time."
+    grammar_tag: fewer-less
+    words: [fewer]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is there proof that the treatment works?" }
+      - { speaker: B, line: "Not yet. The evidence so far is only anecdotal." }
+    prompt: "What does \"anecdotal\" mean here?"
+    options:
+      - { text: "based on personal stories", correct: true }
+      - { text: "based on careful tests", why_wrong: "Careful tests would be strong evidence. B says there is no proof yet." }
+      - { text: "based on large numbers", why_wrong: "Large numbers would be strong evidence. B says it is weak." }
+      - { text: "based on old records", why_wrong: "\"Anecdotal\" is not about age. It is about where the evidence comes from." }
+      - { text: "based on expert advice", why_wrong: "\"Anecdotal\" is about stories from normal people, not experts." }
+    explanation: "\"Anecdotal\" evidence comes from personal stories, not from careful tests. So it is not strong proof."
+    words: [anecdotal, evidence, treatment]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { line: "Scientists still don't fully understand dreams, but a new study has ___ some light on them." }
+    options:
+      - { text: "shed", correct: true }
+      - { text: "spread", why_wrong: "We spread news or butter, not light, in this phrase." }
+      - { text: "poured", why_wrong: "We pour water, not light. The phrase is \"shed light on\"." }
+      - { text: "made", why_wrong: "\"Make light of\" means to treat something serious as if it is not important." }
+      - { text: "turned", why_wrong: "\"Turned some light on\" is not the phrase. We say \"shed light on\"." }
+    explanation: "To \"shed light on\" something means to help people understand it better."
+    words: [shed-light-on, dream]

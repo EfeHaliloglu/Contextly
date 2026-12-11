@@ -86,19 +86,20 @@ async def _take(learner: AsyncClient, bank: AsyncSession, right: bool) -> dict[s
 async def test_a_strong_learner_climbs(learner: AsyncClient, bank: AsyncSession) -> None:
     summary = await _take(learner, bank, right=True)
     result = summary["placement"]
-    # The sample bank has A2 and B1 questions: the walk climbs to B1 and stays there.
-    assert [s["level"] for s in result["steps"]][:2] == ["A2", "B1"]
+    # Always right: A2, B1, B2, then C1 until the end.
+    assert [s["level"] for s in result["steps"]] == ["A2", "B1", "B2"] + ["C1"] * 7
     assert all(s["is_correct"] for s in result["steps"])
-    assert result["level"] == "B1"
+    assert result["level"] == "C1"
     assert summary["added_words"] == []
-    assert (await learner.get("/api/v1/me")).json()["level"] == "B1"
+    assert (await learner.get("/api/v1/me")).json()["level"] == "C1"
     # Placement mistakes never fill the Lexicon.
     assert await bank.scalar(select(func.count()).select_from(NotebookEntry)) == 0
 
 
 async def test_a_beginner_stays_low(learner: AsyncClient, bank: AsyncSession) -> None:
     summary = await _take(learner, bank, right=False)
-    assert summary["placement"]["level"] == "A1"  # below the easiest level it missed
+    assert [s["level"] for s in summary["placement"]["steps"]] == ["A2"] + ["A1"] * 9
+    assert summary["placement"]["level"] == "A1"
     assert summary["score"] == 0
     assert await bank.scalar(select(func.count()).select_from(NotebookEntry)) == 0
 

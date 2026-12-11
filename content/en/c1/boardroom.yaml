@@ -1,0 +1,119 @@
+slug: c1-boardroom
+lang: en
+level: C1
+version: 1
+title: Boardroom
+theme: Business
+description: Deals, delays and difficult meetings. The careful, sharp English of people who run companies.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Are they going to accept our offer?" }
+      - { speaker: B, line: "They want a better price, but I think we can ___ a compromise." }
+    options:
+      - { text: "reach", correct: true }
+      - { text: "arrive", why_wrong: "We \"arrive at\" a compromise, with \"at\". Without it, we say \"reach\"." }
+      - { text: "catch", why_wrong: "We catch a ball or a bus, not a compromise." }
+      - { text: "touch", why_wrong: "\"Touch a compromise\" is not an English phrase." }
+      - { text: "grab", why_wrong: "\"Grab\" means to take something quickly with your hand." }
+    explanation: "To \"reach a compromise\" means to agree after each side gives up a little. Both sides get part of what they want."
+    words: [compromise]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Should we launch the product in March?" }
+      - { speaker: B, line: "I'm a bit ___ about it. I'm not sure the market is ready yet." }
+    options:
+      - { text: "hesitant", correct: true }
+      - { text: "adamant", why_wrong: "\"Adamant\" means very sure and not willing to change your mind. B is not sure." }
+      - { text: "content", why_wrong: "\"Content\" means happy with what you have. B is not happy with the plan." }
+      - { text: "ignorant", why_wrong: "\"Ignorant\" means not knowing about something. B knows the market well." }
+      - { text: "elated", why_wrong: "\"Elated\" means very happy and excited." }
+    explanation: "\"Hesitant\" means not sure, so you wait before you act. B thinks March is too early."
+    words: [hesitant, launch]
+
+  - key: q3
+    kind: scene
+    scene: A glass meeting room on the thirtieth floor. The boss puts down a report and looks slowly around the table.
+    context:
+      - { speaker: Boss, line: "Sales are down twenty percent. We need to ___ costs, starting today." }
+    options:
+      - { text: "slash", correct: true }
+      - { text: "splash", why_wrong: "\"Splash\" means to throw water around. It is not about money." }
+      - { text: "smash", why_wrong: "\"Smash\" means to break something into pieces." }
+      - { text: "flash", why_wrong: "\"Flash\" means to shine suddenly, like a light." }
+      - { text: "clash", why_wrong: "\"Clash\" means to fight or argue. It needs \"with\" after it." }
+    explanation: "In news and business English, \"slash\" means to cut something by a large amount, like prices or costs."
+    words: [slash, percent]
+
+  - key: q4
+    kind: scene
+    scene: Two companies sit on opposite sides of a long table. Nobody has spoken for a full minute.
+    context:
+      - { speaker: Lawyer, line: "Let's not beat around the ___. Are you selling the company or not?" }
+    options:
+      - { text: "bush", correct: true }
+      - { text: "tree", why_wrong: "We don't say \"beat around the tree\". The phrase uses \"bush\"." }
+      - { text: "hedge", why_wrong: "\"Beat around the hedge\" is not the phrase. We say \"beat around the bush\"." }
+      - { text: "house", why_wrong: "\"Beat around the house\" is not an English phrase." }
+      - { text: "field", why_wrong: "\"Beat around the field\" is not an English phrase." }
+    explanation: "\"Beat around the bush\" means to avoid saying something directly. The lawyer wants a clear answer."
+    words: [beat-around-the-bush]
+
+  - key: q5
+    kind: grammar
+    prompt: "___ the delays, the project was finished on budget."
+    options:
+      - { text: "Despite", correct: true }
+      - { text: "Although", why_wrong: "\"Although\" needs a full sentence after it, like \"Although there were delays\"." }
+      - { text: "In spite", why_wrong: "We need \"of\" after \"in spite\": \"In spite of the delays\"." }
+      - { text: "Whereas", why_wrong: "\"Whereas\" compares two facts, and it needs a full sentence after it." }
+      - { text: "However", why_wrong: "\"However\" starts a new idea. It can't go before \"the delays\" like this." }
+    explanation: "\"Despite\" goes before a noun, like \"the delays\". \"Although\" goes before a full sentence."
+    grammar_tag: despite-although
+    words: [despite, on-budget]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "The board has decided to postpone the launch until the problems will be solved." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "has decided", why_wrong: "\"Has decided\" is correct. \"The board\" is one group, so we use \"has\"." }
+      - { text: "to postpone", why_wrong: "\"To postpone\" is correct. We say \"decide to\" do something." }
+      - { text: "the launch", why_wrong: "\"The launch\" is correct. It is the start of a new product." }
+      - { text: "the problems", why_wrong: "\"The problems\" is correct." }
+      - { text: "will be solved", correct: true }
+    explanation: "After \"until\", \"when\" or \"before\", we use the present for the future: \"until the problems are solved\". We don't use \"will\"."
+    grammar_tag: future-time-clauses
+    words: [postpone, launch]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "What's the new manager like?" }
+      - { speaker: B, line: "Very pragmatic. She cares about what works, not about nice theories." }
+    prompt: "What does \"pragmatic\" mean here?"
+    options:
+      - { text: "practical and sensible", correct: true }
+      - { text: "kind and patient", why_wrong: "B does not talk about how she treats people. B talks about how she deals with problems." }
+      - { text: "strict and cold", why_wrong: "\"Pragmatic\" is not about being hard on people." }
+      - { text: "creative and wild", why_wrong: "A \"pragmatic\" person is not wild. She chooses what works." }
+      - { text: "proud and stubborn", why_wrong: "\"Pragmatic\" is not about pride. She will change her plan if it doesn't work." }
+    explanation: "\"Pragmatic\" means dealing with problems in a practical way. She chooses what really works, not what sounds nice."
+    words: [pragmatic, theory]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { line: "The deal looks good on paper, but we need to read the ___ print before we sign anything." }
+    options:
+      - { text: "fine", correct: true }
+      - { text: "thin", why_wrong: "\"Thin print\" is not the phrase. We say \"the fine print\"." }
+      - { text: "light", why_wrong: "\"Light print\" is not an English phrase." }
+      - { text: "soft", why_wrong: "\"Soft print\" is not an English phrase." }
+      - { text: "last", why_wrong: "\"The last print\" is not used for the details of a contract." }
+    explanation: "\"The fine print\" is the small text in a contract with important details. It can hide problems."
+    words: [fine-print, on-paper, contract]

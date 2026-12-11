@@ -1,0 +1,118 @@
+slug: b2-big-decisions
+lang: en
+level: B2
+version: 1
+title: Big Decisions
+theme: Life & career
+description: New jobs, new cities and choices you might regret. How people talk when life changes.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "So, are you taking the job in Berlin?" }
+      - { speaker: B, line: "I don't know yet. I need to ___ the pros and cons first." }
+    options:
+      - { text: "weigh up", correct: true }
+      - { text: "weigh in", why_wrong: "\"Weigh in\" means to give your opinion in a discussion." }
+      - { text: "write up", why_wrong: "\"Write up\" means to write a full report of something." }
+      - { text: "look up", why_wrong: "\"Look up\" means to find information, like a word in a dictionary." }
+      - { text: "set up", why_wrong: "\"Set up\" means to start or prepare something, like a company." }
+    explanation: "\"Weigh up\" means to think carefully about the good and bad sides before you decide."
+    words: [weigh-up, pros-and-cons]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Should I study medicine or music? My parents want medicine." }
+      - { speaker: B, line: "___. Don't let anyone else decide for you." }
+    options:
+      - { text: "It's up to you", correct: true }
+      - { text: "It's on you", why_wrong: "\"It's on you\" means it is your fault, or that you will pay." }
+      - { text: "It's over you", why_wrong: "\"It's over you\" is not an English phrase." }
+      - { text: "It's for you", why_wrong: "\"It's for you\" means it is a present or a call for you." }
+      - { text: "It's by you", why_wrong: "\"It's by you\" is not used to say who decides." }
+    explanation: "\"It's up to you\" means it is your choice. B thinks A should decide alone."
+    words: [up-to-you, medicine]
+
+  - key: q3
+    kind: scene
+    scene: A rooftop at sunset. Two old friends sit with their feet over the edge. One of them quit her job this morning.
+    context:
+      - { speaker: Friend, line: "Are you sure about this? You might ___ it later." }
+    options:
+      - { text: "regret", correct: true }
+      - { text: "resent", why_wrong: "\"Resent\" means to feel angry about something unfair." }
+      - { text: "repeat", why_wrong: "\"Repeat\" means to do or say something again." }
+      - { text: "remind", why_wrong: "\"Remind\" means to help someone remember. It needs a person after it." }
+      - { text: "refuse", why_wrong: "\"Refuse\" means to say no. She has already quit." }
+    explanation: "\"Regret\" means to feel sorry later about something you did. The friend thinks she might be sorry she quit."
+    words: [regret, quit]
+
+  - key: q4
+    kind: scene
+    scene: A job interview in a bright office. The young man is nervous, but he smiles.
+    context:
+      - { speaker: Interviewer, line: "Where do you see yourself in five years?" }
+      - { speaker: Man, line: "Ideally, ___ a team of my own." }
+    options:
+      - { text: "leading", correct: true }
+      - { text: "leaving", why_wrong: "\"Leaving\" a team means going away from it. He wants to be the boss." }
+      - { text: "lending", why_wrong: "\"Lend\" means to give something for a short time. We don't lend a team." }
+      - { text: "loading", why_wrong: "\"Load\" means to put things into a car or a machine." }
+      - { text: "landing", why_wrong: "\"Land\" is what a plane does. It does not mean to be in charge." }
+    explanation: "To \"lead\" a team means to be the person in charge of it. He hopes to be a manager."
+    words: [lead, ideally]
+
+  - key: q5
+    kind: grammar
+    prompt: "If I had taken that job in Tokyo, I ___ my wife."
+    options:
+      - { text: "would never have met", correct: true }
+      - { text: "would never meet", why_wrong: "This is about the past. We need \"would have met\"." }
+      - { text: "will never have met", why_wrong: "\"Will\" is for the real future. This is a past that did not happen." }
+      - { text: "would never had met", why_wrong: "After \"would\", we need \"have\", not \"had\": \"would have met\"." }
+      - { text: "never would met", why_wrong: "\"Would met\" is not correct. We say \"would have met\"." }
+    explanation: "For a past that did not happen, we use \"If I had ...\" and then \"would have ...\". He did not go to Tokyo, so he met his wife."
+    grammar_tag: third-conditional
+    words: [if-i-had-known]
+
+  - key: q6
+    kind: grammar
+    prompt: "I'd rather you ___ anyone about my plans yet."
+    options:
+      - { text: "didn't tell", correct: true }
+      - { text: "don't tell", why_wrong: "After \"I'd rather you\", we use the past form, even when we talk about now." }
+      - { text: "won't tell", why_wrong: "We don't use \"will\" after \"I'd rather you\". We need \"didn't tell\"." }
+      - { text: "not to tell", why_wrong: "We don't use \"to\" after \"I'd rather you\"." }
+      - { text: "hadn't told", why_wrong: "\"Hadn't told\" is for the past. The speaker means now and later." }
+    explanation: "\"I'd rather you\" takes the past form, even when we talk about now: \"I'd rather you didn't tell anyone\"."
+    grammar_tag: would-rather
+    words: [id-rather]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Was it hard to decide?" }
+      - { speaker: B, line: "Not at all. Moving closer to my family was a no-brainer." }
+    prompt: "What does \"a no-brainer\" mean here?"
+    options:
+      - { text: "a very easy choice", correct: true }
+      - { text: "a very hard choice", why_wrong: "B says \"Not at all\", so it was not hard." }
+      - { text: "a very silly idea", why_wrong: "A \"no-brainer\" is not stupid. It is so clear that you don't need to think." }
+      - { text: "a very big risk", why_wrong: "B does not talk about danger. B was sure." }
+      - { text: "a very sad day", why_wrong: "B does not talk about feelings. B says the choice was easy." }
+    explanation: "A \"no-brainer\" is a choice so easy that you hardly need to think. B was sure right away."
+    words: [no-brainer]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { line: "For years I wasn't sure about moving abroad. Then last spring, I finally decided to take the ___." }
+    options:
+      - { text: "plunge", correct: true }
+      - { text: "dive", why_wrong: "We don't say \"take the dive\" here. The phrase is \"take the plunge\"." }
+      - { text: "jump", why_wrong: "\"Take the jump\" is not the usual phrase. We say \"take the plunge\"." }
+      - { text: "fall", why_wrong: "\"Take the fall\" means to say a problem was your fault." }
+      - { text: "swim", why_wrong: "\"Take the swim\" is not an English phrase." }
+    explanation: "\"Take the plunge\" means to finally do something big or risky. You think about it for a long time first."
+    words: [take-the-plunge, abroad]

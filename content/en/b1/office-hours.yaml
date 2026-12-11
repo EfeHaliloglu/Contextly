@@ -1,0 +1,119 @@
+slug: b1-office-hours
+lang: en
+level: B1
+version: 1
+title: Office Hours
+theme: Work
+description: Meetings, deadlines and video calls. The English people really use at work.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Can we meet at three to talk about the project?" }
+      - { speaker: B, line: "Sorry, I'm ___ all afternoon. How about tomorrow morning?" }
+    options:
+      - { text: "tied up", correct: true }
+      - { text: "tied in", why_wrong: "\"Tied in\" means connected to something. It does not mean busy." }
+      - { text: "held up", why_wrong: "\"Held up\" means late because something stopped you, like traffic." }
+      - { text: "taken up", why_wrong: "We say time is \"taken up\", like \"My day is taken up\". A person is not \"taken up\"." }
+      - { text: "fed up", why_wrong: "\"Fed up\" means bored or unhappy with something. It does not mean busy." }
+    explanation: "\"Tied up\" means very busy, with no free time. B has no time this afternoon, so B can't meet at three."
+    words: [tied-up, project]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "When's the deadline for the report?" }
+      - { speaker: B, line: "Friday. And we've only done half of it, so we need to ___ a move on." }
+    options:
+      - { text: "get", correct: true }
+      - { text: "make", why_wrong: "\"Make a move\" means to leave a place. It is not about working faster." }
+      - { text: "take", why_wrong: "\"Take a move on\" is not an English phrase." }
+      - { text: "have", why_wrong: "\"Have a move on\" is not an English phrase." }
+      - { text: "put", why_wrong: "\"Put a move on\" is not an English phrase." }
+    explanation: "\"Get a move on\" means \"hurry up\". The deadline is Friday, so they need to work faster."
+    words: [get-a-move-on, deadline]
+
+  - key: q3
+    kind: scene
+    scene: A glass office on the tenth floor. The boss puts a thick file on Sara's desk and smiles a little too widely.
+    context:
+      - { speaker: Boss, line: "Sara, could you ___ this project while Tom is on holiday?" }
+    options:
+      - { text: "take over", correct: true }
+      - { text: "take up", why_wrong: "\"Take up\" means to start a new hobby, or to fill space or time." }
+      - { text: "take off", why_wrong: "\"Take off\" is for clothes, or for a plane that leaves the ground." }
+      - { text: "take after", why_wrong: "\"Take after\" means to look or act like an older person in your family." }
+      - { text: "take in", why_wrong: "\"Take in\" means to understand something, or to let someone live with you." }
+    explanation: "\"Take over\" means to start doing a job that someone else was doing. Sara will do the work while Tom is away."
+    words: [take-over]
+
+  - key: q4
+    kind: scene
+    scene: A video call with five people. One man's picture keeps freezing, and his voice comes and goes.
+    context:
+      - { speaker: Manager, line: "Sorry, Ahmed, you're ___. Can you say that again?" }
+    options:
+      - { text: "breaking up", correct: true }
+      - { text: "breaking down", why_wrong: "A machine or a car \"breaks down\" when it stops working. We don't say it about a voice." }
+      - { text: "cutting up", why_wrong: "\"Cut up\" means to cut something into small pieces." }
+      - { text: "falling apart", why_wrong: "\"Fall apart\" means to break into pieces, or to feel very upset." }
+      - { text: "breaking out", why_wrong: "\"Break out\" is for things that start suddenly, like a fire or a war." }
+    explanation: "On a call, if you are \"breaking up\", parts of your voice are lost because the connection is bad."
+    words: [break-up, freeze, connection]
+
+  - key: q5
+    kind: grammar
+    prompt: "At the interview, she asked me where ___ before."
+    options:
+      - { text: "I worked", correct: true }
+      - { text: "did I work", why_wrong: "When we report a question, we don't use \"did\". We say \"where I worked\"." }
+      - { text: "do I work", why_wrong: "This is the order of a direct question. When we report it, we say \"I worked\"." }
+      - { text: "worked I", why_wrong: "The words are in the wrong order. We say \"I worked\"." }
+      - { text: "I did work", why_wrong: "We don't need \"did\" here. We say \"where I worked\"." }
+    explanation: "When we report a question, we use normal order: \"she asked me where I worked\", not \"where did I work\"."
+    grammar_tag: reported-questions
+    words: [interview]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "When I arrived at the office, the meeting has already started without me." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "When I arrived", why_wrong: "\"When I arrived\" is correct. It tells us a finished time in the past." }
+      - { text: "at the office", why_wrong: "\"At the office\" is correct. We arrive \"at\" a building." }
+      - { text: "the meeting", why_wrong: "\"The meeting\" is correct. It is the meeting we all know about." }
+      - { text: "has already", correct: true }
+      - { text: "without me", why_wrong: "\"Without me\" is correct. The meeting started before I came." }
+    explanation: "We need \"had already started\" here, not \"has\". Both things are in the past, and the meeting started first."
+    grammar_tag: past-perfect
+    words: [already]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "How's the new manager?" }
+      - { speaker: B, line: "She's very approachable. You can ask her anything." }
+    prompt: "What does \"approachable\" mean here?"
+    options:
+      - { text: "easy to talk to", correct: true }
+      - { text: "hard to find", why_wrong: "B does not talk about where she is. B says you can ask her anything." }
+      - { text: "strict with people", why_wrong: "A strict person has hard rules. B says you can ask her anything, so she is friendly." }
+      - { text: "busy all day", why_wrong: "B does not talk about her time. B talks about how easy it is to talk to her." }
+      - { text: "new to the job", why_wrong: "A says she is new, but \"approachable\" is about how friendly she is." }
+    explanation: "\"Approachable\" means friendly and easy to talk to. People feel happy to ask her questions."
+    words: [approachable, manager]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { line: "Our team works well because everyone ___ their weight. Nobody leaves the hard jobs to others." }
+    options:
+      - { text: "pulls", correct: true }
+      - { text: "pushes", why_wrong: "\"Push your weight\" is not an English phrase." }
+      - { text: "lifts", why_wrong: "\"Lift your weight\" is about sport, not about work in a team." }
+      - { text: "throws", why_wrong: "\"Throw your weight around\" means to use your power in a rude way." }
+      - { text: "drops", why_wrong: "\"Drop your weight\" is not an English phrase here." }
+    explanation: "\"Pull your weight\" means to do your fair share of the work. Nobody in the team is lazy."
+    words: [pull-your-weight]

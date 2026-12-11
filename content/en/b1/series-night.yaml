@@ -1,7 +1,7 @@
 slug: b1-series-night
 lang: en
 level: B1
-version: 1
+version: 2
 title: Series Night
 theme: Film & TV
 description: Lines from detective shows, space dramas and late-night chats. Phrases you hear in series every day.
@@ -18,7 +18,7 @@ questions:
       - { text: "turn off", why_wrong: "\"Turn off\" means \"stop a machine\". It also needs a thing after it." }
       - { text: "turn out", why_wrong: "\"Turn out\" talks about how something ends: \"It turned out fine.\"" }
     explanation: "\"Turn in\" means \"go to bed\". B is very tired, so B wants to sleep early."
-    words: [turn-in, exhausted]
+    words: [turn-in, exhausted, episode]
 
   - key: q2
     kind: daily
@@ -32,7 +32,7 @@ questions:
       - { text: "head", why_wrong: "\"Head\" does not make a phrase here. We say \"give you a hand\"." }
       - { text: "back", why_wrong: "\"Give you a back\" has no meaning in English." }
     explanation: "\"Give someone a hand\" means \"help someone\". B wants to help carry the box."
-    words: [give-a-hand]
+    words: [give-a-hand, lift]
 
   - key: q3
     kind: scene

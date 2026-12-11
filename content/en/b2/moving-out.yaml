@@ -1,0 +1,119 @@
+slug: b2-moving-out
+lang: en
+level: B2
+version: 1
+title: Moving Out
+theme: Home & money
+description: Rent, landlords and flatmates. What you need to say when you live on your own for the first time.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "How's the new flat?" }
+      - { speaker: B, line: "I love it, but the rent is ___. I can hardly afford it." }
+    options:
+      - { text: "steep", correct: true }
+      - { text: "deep", why_wrong: "\"Deep\" is about how far down something goes, not about price." }
+      - { text: "tall", why_wrong: "\"Tall\" is for people, trees and buildings, not prices." }
+      - { text: "sharp", why_wrong: "A \"sharp\" rise is a sudden one, but we don't say a price \"is sharp\"." }
+      - { text: "heavy", why_wrong: "We don't say rent is \"heavy\". We say it is \"steep\" or \"high\"." }
+    explanation: "In informal English, a \"steep\" price is very high. B can hardly pay the rent."
+    words: [steep, afford, rent]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Do you get on with your new flatmates?" }
+      - { speaker: B, line: "Mostly. But one of them never washes up, and it's starting to ___." }
+    options:
+      - { text: "get on my nerves", correct: true }
+      - { text: "get on my side", why_wrong: "\"On my side\" means supporting me. It is not about being angry." }
+      - { text: "get in my way", why_wrong: "\"Get in my way\" means to stop me from moving or doing something." }
+      - { text: "get off my back", why_wrong: "\"Get off my back\" means \"stop telling me what I do wrong\"." }
+      - { text: "go to my head", why_wrong: "\"Go to your head\" is about feeling too proud after success." }
+    explanation: "If something \"gets on your nerves\", it makes you a little angry, and a bit more each day."
+    words: [get-on-my-nerves, flatmate]
+
+  - key: q3
+    kind: scene
+    scene: An empty flat full of boxes. The landlord walks slowly from room to room, looking at the walls.
+    context:
+      - { speaker: Landlord, line: "Everything looks fine. If there's no damage, you'll get your ___ back next week." }
+    options:
+      - { text: "deposit", correct: true }
+      - { text: "payment", why_wrong: "\"Payment\" is any money you pay. The money you get back here is a \"deposit\"." }
+      - { text: "receipt", why_wrong: "A receipt is a paper that shows you paid. You don't get it back." }
+      - { text: "salary", why_wrong: "A salary is money from your job, not from a landlord." }
+      - { text: "discount", why_wrong: "A discount is a lower price. You don't get it back later." }
+    explanation: "A \"deposit\" is money you pay at the start. You get it back at the end if you don't damage anything."
+    words: [deposit, landlord, damage]
+
+  - key: q4
+    kind: scene
+    scene: A small kitchen at night. Water is dripping from the ceiling into a bucket. Two flatmates look up at it.
+    context:
+      - { speaker: Flatmate, line: "That leak is getting worse. I've told the landlord three times, and he keeps ___ it." }
+    options:
+      - { text: "ignoring", correct: true }
+      - { text: "noticing", why_wrong: "He already knows about the leak. The problem is that he does nothing." }
+      - { text: "fixing", why_wrong: "If he kept fixing it, it would not get worse." }
+      - { text: "allowing", why_wrong: "\"Allow\" needs more words here, like \"allowing it to get worse\"." }
+      - { text: "missing", why_wrong: "\"Missing\" means not seeing or not catching. He knows about the leak." }
+    explanation: "To \"ignore\" a problem means to know about it but do nothing. The landlord does not fix the leak."
+    words: [ignore, leak]
+
+  - key: q5
+    kind: grammar
+    prompt: "By the time we move in, the builders ___ the kitchen."
+    options:
+      - { text: "will have finished", correct: true }
+      - { text: "are finishing", why_wrong: "\"Are finishing\" is for now. We need a point in the future." }
+      - { text: "have finished", why_wrong: "\"Have finished\" is about now. \"By the time we move in\" is in the future." }
+      - { text: "would have finished", why_wrong: "\"Would have finished\" is for a past that did not happen." }
+      - { text: "will be finished", why_wrong: "We can't put \"the kitchen\" after \"will be finished\" here." }
+    explanation: "We use \"will have\" and a past form for something that will be done before a future time. The kitchen will be ready first."
+    grammar_tag: future-perfect
+    words: [move-in]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "We are looking forward to move into our new house next month." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "are looking", why_wrong: "\"Are looking\" is correct. We often use \"look forward to\" with \"-ing\" like this." }
+      - { text: "forward to", why_wrong: "\"Forward to\" is correct. The phrase is \"look forward to\"." }
+      - { text: "move into", correct: true }
+      - { text: "our new house", why_wrong: "\"Our new house\" is correct." }
+      - { text: "next month", why_wrong: "\"Next month\" is correct. It tells us when." }
+    explanation: "After \"look forward to\", we use the \"-ing\" form: \"looking forward to moving\". Here \"to\" is not part of the verb."
+    grammar_tag: look-forward-to-ing
+    words: [look-forward-to]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is the flat far from everything?" }
+      - { speaker: B, line: "No, it's really convenient. The station, the shops and the gym are all five minutes away." }
+    prompt: "What does \"convenient\" mean here?"
+    options:
+      - { text: "easy and useful", correct: true }
+      - { text: "quiet and green", why_wrong: "B does not talk about noise or trees. B talks about how close things are." }
+      - { text: "old and pretty", why_wrong: "B does not talk about how the place looks." }
+      - { text: "cheap and small", why_wrong: "B does not talk about price or size." }
+      - { text: "safe and clean", why_wrong: "B does not talk about safety. B says everything is near." }
+    explanation: "\"Convenient\" means easy and useful for what you need. Everything B needs is close to the flat."
+    words: [convenient]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { line: "After I pay the rent and the bills, there's almost nothing left. It's hard to make ends ___." }
+    options:
+      - { text: "meet", correct: true }
+      - { text: "join", why_wrong: "We don't say \"make ends join\". The phrase is \"make ends meet\"." }
+      - { text: "touch", why_wrong: "\"Make ends touch\" is not an English phrase." }
+      - { text: "close", why_wrong: "\"Make ends close\" is not an English phrase." }
+      - { text: "match", why_wrong: "\"Make ends match\" is not an English phrase." }
+    explanation: "\"Make ends meet\" means to have only enough money for the things you need."
+    words: [make-ends-meet, rent, bill]

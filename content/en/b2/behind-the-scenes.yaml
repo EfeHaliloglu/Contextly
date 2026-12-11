@@ -1,0 +1,119 @@
+slug: b2-behind-the-scenes
+lang: en
+level: B2
+version: 1
+title: Behind the Scenes
+theme: Film & TV
+description: Long nights on set, tired actors and honest reviews. Original scenes from the world of film.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: Director, line: "That take was perfect. Let's ___ it a day." }
+      - { speaker: Actor, line: "Finally. I'm starving." }
+    options:
+      - { text: "call", correct: true }
+      - { text: "make", why_wrong: "\"Make it a day\" is not the phrase. We say \"call it a day\"." }
+      - { text: "stop", why_wrong: "We can \"stop for the day\", but we don't say \"stop it a day\"." }
+      - { text: "close", why_wrong: "\"Close it a day\" is not an English phrase." }
+      - { text: "name", why_wrong: "\"Name it a day\" is not an English phrase." }
+    explanation: "\"Call it a day\" means to stop working for today. The scene is done, so everyone can go home."
+    words: [call-it-a-day, starving]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Did you like the film?" }
+      - { speaker: B, line: "The acting was great, but the plot was so ___. I knew the ending after ten minutes." }
+    options:
+      - { text: "predictable", correct: true }
+      - { text: "unpredictable", why_wrong: "\"Unpredictable\" means you can't guess what happens. B guessed the ending, so it is the opposite." }
+      - { text: "remarkable", why_wrong: "\"Remarkable\" is strong praise. B is not happy with the plot." }
+      - { text: "complicated", why_wrong: "A complicated plot is hard to follow. B says the ending was easy to guess." }
+      - { text: "inspiring", why_wrong: "\"Inspiring\" means it gives you good ideas or feelings. B is not happy with the plot." }
+    explanation: "\"Predictable\" means easy to guess before it happens. B knew the ending very early, so the story was boring."
+    words: [predictable, plot]
+
+  - key: q3
+    kind: scene
+    scene: A film set at night. Fake snow is falling. An actor has forgotten his lines for the fifth time.
+    context:
+      - { speaker: Director, line: "Don't worry, it happens. Take a deep breath, and we'll ___ it from the top." }
+    options:
+      - { text: "take", correct: true }
+      - { text: "hold", why_wrong: "\"Hold it\" means \"stop and wait\". The director wants to start again." }
+      - { text: "have", why_wrong: "\"Have it from the top\" is not an English phrase." }
+      - { text: "pick", why_wrong: "We \"pick up\" from a point in the middle. \"From the top\" goes with \"take it\"." }
+      - { text: "bring", why_wrong: "\"Bring it from the top\" is not an English phrase." }
+    explanation: "\"Take it from the top\" means to start again from the beginning. People say it in music, theatre and film."
+    words: [from-the-top, deep-breath]
+
+  - key: q4
+    kind: scene
+    scene: A late-night radio show. A film critic is talking about a new film. She left the cinema halfway through.
+    context:
+      - { speaker: Critic, line: "It's two and a half hours long, and almost nothing happens. It really ___." }
+    options:
+      - { text: "drags", correct: true }
+      - { text: "draws", why_wrong: "\"Draw\" means to make a picture, or to bring people in. It is not about slow films." }
+      - { text: "pulls", why_wrong: "\"Pull\" is not used for a film that feels slow." }
+      - { text: "drops", why_wrong: "\"Drop\" means to fall. We don't say a slow film \"drops\"." }
+      - { text: "slides", why_wrong: "\"Slide\" means to move smoothly over something. It is not about slow films." }
+    explanation: "If a film or a meeting \"drags\", it feels slow and too long. Nothing happens, so the critic is bored."
+    words: [drag, critic]
+
+  - key: q5
+    kind: grammar
+    prompt: "The film was terrible. I wish I ___ to see it."
+    options:
+      - { text: "hadn't gone", correct: true }
+      - { text: "didn't go", why_wrong: "For a wish about the past, we need \"hadn't gone\", not \"didn't go\"." }
+      - { text: "haven't gone", why_wrong: "The film is in the past, so we need \"hadn't\", not \"haven't\"." }
+      - { text: "wouldn't go", why_wrong: "\"Wish ... would\" is for things we want other people to change now." }
+      - { text: "don't go", why_wrong: "After \"I wish\", we don't use the present. This is about the past." }
+    explanation: "We use \"I wish I had (not) ...\" when we feel sorry about the past. The speaker went to the film and is sorry now."
+    grammar_tag: wish-past-perfect
+    words: [i-wish-i-had]
+
+  - key: q6
+    kind: error_hunt
+    context:
+      - { line: "Despite of the bad reviews, the film made more money than anyone expected." }
+    prompt: "Which part of the sentence is wrong?"
+    options:
+      - { text: "Despite of", correct: true }
+      - { text: "bad reviews", why_wrong: "\"Bad reviews\" is correct. It is what the critics wrote." }
+      - { text: "made more", why_wrong: "\"Made more\" is correct. We \"make money\"." }
+      - { text: "than anyone", why_wrong: "\"Than anyone\" is correct. We use \"than\" after \"more\"." }
+      - { text: "expected", why_wrong: "\"Expected\" is correct. It is in the past, like the rest of the sentence." }
+    explanation: "We say \"despite\" or \"in spite of\", but never \"despite of\". \"Despite\" means \"even though there was\"."
+    grammar_tag: despite
+    words: [despite]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Is the new series any good?" }
+      - { speaker: B, line: "It's gripping. I watched all eight episodes in one night." }
+    prompt: "What does \"gripping\" mean here?"
+    options:
+      - { text: "so exciting you can't stop", correct: true }
+      - { text: "so slow you fall asleep", why_wrong: "B watched all eight episodes in one night, so it was not slow." }
+      - { text: "so sad you start crying", why_wrong: "\"Gripping\" is not about sadness. It is about how much it holds you." }
+      - { text: "so long you get tired", why_wrong: "B was not tired of it. B wanted to keep watching." }
+      - { text: "so funny you can't breathe", why_wrong: "\"Gripping\" is not about comedy. It is about how exciting it is." }
+    explanation: "\"Gripping\" means so exciting that it holds all your attention. B could not stop watching."
+    words: [gripping, episode]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { line: "On screen, the two stars look like best friends, but ___ they hardly speak to each other." }
+    options:
+      - { text: "behind the scenes", correct: true }
+      - { text: "behind the times", why_wrong: "\"Behind the times\" means old-fashioned. It is not about secrets." }
+      - { text: "out of the blue", why_wrong: "\"Out of the blue\" means suddenly, with no warning." }
+      - { text: "on the scene", why_wrong: "\"On the scene\" means in the place where something happens, like the police at a crime." }
+      - { text: "under the table", why_wrong: "\"Under the table\" is about secret and illegal payments." }
+    explanation: "\"Behind the scenes\" means in private, where the public can't see. The two stars are not really friends."
+    words: [behind-the-scenes]

@@ -1,0 +1,117 @@
+slug: a1-at-home
+lang: en
+level: A1
+version: 1
+title: At Home
+theme: Home and family
+description: Rooms, family and the small jobs of the day. Simple words for the place you live.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Do you have any brothers or sisters?" }
+      - { speaker: B, line: "Yes, ___ two sisters. They're both older than me." }
+    options:
+      - { text: "I have", correct: true }
+      - { text: "I has", why_wrong: "\"Has\" is for he, she and it. With \"I\", we say \"have\"." }
+      - { text: "I am", why_wrong: "\"I am two sisters\" means you are the sisters. We need \"I have\"." }
+      - { text: "I keep", why_wrong: "\"Keep\" means to not give something away. We don't use it for family." }
+      - { text: "I get", why_wrong: "\"Get\" means something comes to you now. For family, we say \"I have\"." }
+    explanation: "We use \"I have\" to talk about the people in our family. B has two sisters."
+    words: [sister]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "Is this your phone? It was on the sofa." }
+      - { speaker: B, line: "No, ___. It's my dad's." }
+    options:
+      - { text: "it isn't mine", correct: true }
+      - { text: "it isn't my", why_wrong: "\"My\" needs a word after it, like \"my phone\". Alone, we say \"mine\"." }
+      - { text: "it isn't me", why_wrong: "\"It isn't me\" talks about a person, not a thing that is yours." }
+      - { text: "it not mine", why_wrong: "We need \"is\" here: \"it isn't\" or \"it is not\"." }
+      - { text: "it isn't I", why_wrong: "\"I\" does not show that a thing is yours. We say \"mine\"." }
+    explanation: "\"Mine\" means \"my thing\". We use it alone, with no word after it. B says it is not his or her phone."
+    words: [mine, sofa]
+
+  - key: q3
+    kind: scene
+    scene: Saturday morning in a small kitchen. Dad is making pancakes. His son walks in, still in his pyjamas.
+    context:
+      - { speaker: Son, line: "Mmm! That ___. Can I have one?" }
+    options:
+      - { text: "smells good", correct: true }
+      - { text: "smell good", why_wrong: "\"That\" is one thing, so the verb needs an \"s\": \"smells\"." }
+      - { text: "smells well", why_wrong: "We say food \"smells good\". \"Good\" tells us about the food." }
+      - { text: "is smell good", why_wrong: "We don't put \"is\" before \"smell\" here. We say \"That smells good\"." }
+      - { text: "smelling good", why_wrong: "We need \"smells\" here. \"That smelling good\" is not correct." }
+    explanation: "\"Smells good\" means the food has a nice smell. With he, she, it or \"that\", the verb has an \"s\"."
+    words: [smell]
+
+  - key: q4
+    kind: scene
+    scene: A child's bedroom. There are toys and books all over the floor.
+    context:
+      - { speaker: Mum, line: "Your room is a mess. Please ___ your toys before dinner." }
+    options:
+      - { text: "pick up", correct: true }
+      - { text: "pick on", why_wrong: "\"Pick on\" means to say or do bad things to someone again and again." }
+      - { text: "pick out", why_wrong: "\"Pick out\" means to choose one thing from a group." }
+      - { text: "take up", why_wrong: "\"Take up\" means to start something new, like a sport." }
+      - { text: "put up", why_wrong: "\"Put up\" means to put something in a high place, like on a wall." }
+    explanation: "\"Pick up\" means to take something from the floor with your hand. Mum wants the toys off the floor."
+    words: [pick-up, mess, toy]
+
+  - key: q5
+    kind: grammar
+    prompt: "There ___ two beds and a small desk in my room."
+    options:
+      - { text: "are", correct: true }
+      - { text: "is", why_wrong: "\"There is\" is for one thing. There are two beds, so we say \"there are\"." }
+      - { text: "be", why_wrong: "We need \"are\" here. \"There be\" is not correct." }
+      - { text: "am", why_wrong: "\"Am\" only goes with \"I\"." }
+      - { text: "has", why_wrong: "We don't say \"there has\" here. We say \"there are\"." }
+    explanation: "We use \"there are\" to say that two or more things are in a place. For one thing, we say \"there is\"."
+    grammar_tag: there-is-are
+    words: [there-are, desk]
+
+  - key: q6
+    kind: grammar
+    prompt: "My dad ___ coffee every morning."
+    options:
+      - { text: "drinks", correct: true }
+      - { text: "drink", why_wrong: "With he, she or one person, like \"my dad\", the verb needs an \"s\"." }
+      - { text: "drinkes", why_wrong: "We add only \"s\" to \"drink\": \"drinks\"." }
+      - { text: "drank", why_wrong: "\"Drank\" is for the past. \"Every morning\" tells us this happens again and again." }
+      - { text: "drinked", why_wrong: "\"Drinked\" is not a word. The past of \"drink\" is \"drank\"." }
+    explanation: "For things we do often, we use the present. With he, she or one person, we add \"s\": \"he drinks\"."
+    grammar_tag: present-simple
+    words: [drink]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Do you like your new flat?" }
+      - { speaker: B, line: "Yes, but the bedroom is tiny. My bed is almost the whole room." }
+    prompt: "What does \"tiny\" mean here?"
+    options:
+      - { text: "very small", correct: true }
+      - { text: "very big", why_wrong: "The bed is \"almost the whole room\", so the room is not big." }
+      - { text: "very dark", why_wrong: "B does not talk about light. B talks about how big the room is." }
+      - { text: "very warm", why_wrong: "B does not talk about heat. B talks about how big the room is." }
+      - { text: "very clean", why_wrong: "B talks about how big the room is, not how clean it is." }
+    explanation: "\"Tiny\" means very small. The bed is almost as big as the room."
+    words: [tiny]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { speaker: Mum, line: "It's seven o'clock. Time to ___! You have school today." }
+    options:
+      - { text: "get up", correct: true }
+      - { text: "get on", why_wrong: "We \"get on\" a bus or a train." }
+      - { text: "get in", why_wrong: "We \"get in\" a car or a taxi." }
+      - { text: "stand by", why_wrong: "\"Stand by\" means to wait and be ready." }
+      - { text: "sit up", why_wrong: "\"Sit up\" means to move from lying down to sitting. You can do it in bed." }
+    explanation: "\"Get up\" means to get out of bed after you sleep. Mum says it is time to start the day."
+    words: [get-up, school]

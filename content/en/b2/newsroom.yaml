@@ -1,0 +1,117 @@
+slug: b2-newsroom
+lang: en
+level: B2
+version: 1
+title: Newsroom
+theme: News & media
+description: Breaking stories, live TV and headlines you shouldn't trust. The language of the news.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: A, line: "Have you heard? They're building a new airport next to the lake." }
+      - { speaker: B, line: "I'd take that with a pinch of ___. That website isn't very reliable." }
+    options:
+      - { text: "salt", correct: true }
+      - { text: "sugar", why_wrong: "We don't say \"a pinch of sugar\" here. The phrase uses \"salt\"." }
+      - { text: "pepper", why_wrong: "\"A pinch of pepper\" is for cooking. The phrase is \"a pinch of salt\"." }
+      - { text: "spice", why_wrong: "\"Spice\" is not part of this phrase. We say \"a pinch of salt\"." }
+      - { text: "flour", why_wrong: "\"Flour\" is for baking. The phrase is \"a pinch of salt\"." }
+    explanation: "To take something \"with a pinch of salt\" means not to believe all of it. B doesn't trust the website."
+    words: [pinch-of-salt, reliable]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "What's the big story today?" }
+      - { speaker: B, line: "The health minister has finally ___ after the scandal. It's on every channel." }
+    options:
+      - { text: "resigned", correct: true }
+      - { text: "retired", why_wrong: "\"Retire\" means to stop work because you are old. This is about a scandal." }
+      - { text: "rejected", why_wrong: "\"Reject\" means to say no to something. It needs a thing after it." }
+      - { text: "removed", why_wrong: "\"Remove\" needs a thing after it, like \"removed his name\"." }
+      - { text: "replied", why_wrong: "\"Replied\" means answered. It does not tell us the minister left the job." }
+    explanation: "\"Resign\" means to leave your job, often because of a problem. After the scandal, the minister had to go."
+    words: [resign, scandal, minister]
+
+  - key: q3
+    kind: scene
+    scene: A busy newsroom at eleven at night. A young reporter runs to the editor's desk with a phone in her hand.
+    context:
+      - { speaker: Reporter, line: "I've got the story! Two people have ___ it. It's true." }
+    options:
+      - { text: "confirmed", correct: true }
+      - { text: "conformed", why_wrong: "\"Conform\" means to follow the rules of a group. It is a different word." }
+      - { text: "convinced", why_wrong: "\"Convince\" means to make someone believe something. We need \"confirmed\"." }
+      - { text: "concerned", why_wrong: "\"Concerned\" means worried, or about something. It does not mean \"said it is true\"." }
+      - { text: "consumed", why_wrong: "\"Consume\" means to eat or use something up." }
+    explanation: "\"Confirm\" means to say or show that something is true. Two people say the story is true."
+    words: [confirm, reporter, editor]
+
+  - key: q4
+    kind: scene
+    scene: A TV studio. The news is live. The sound from the reporter outside suddenly stops, and the presenter turns to the camera.
+    context:
+      - { speaker: Presenter, line: "We seem to have lost the connection. We'll ___ to that story later." }
+    options:
+      - { text: "come back", correct: true }
+      - { text: "come over", why_wrong: "\"Come over\" means to visit someone at their home." }
+      - { text: "come across", why_wrong: "\"Come across\" means to find something by chance." }
+      - { text: "come round", why_wrong: "\"Come round\" means to visit someone, or to change your opinion." }
+      - { text: "come along", why_wrong: "\"Come along\" means to go somewhere with someone." }
+    explanation: "To \"come back to\" a story means to return to it later. The connection is lost for now."
+    words: [come-back-to, live]
+
+  - key: q5
+    kind: grammar
+    prompt: "According to the police, the fire ___ by a cigarette."
+    options:
+      - { text: "was caused", correct: true }
+      - { text: "has caused", why_wrong: "\"The fire has caused\" means the fire did something. Here something started the fire." }
+      - { text: "was causing", why_wrong: "\"The fire was causing\" means the fire did the action. The cigarette did it." }
+      - { text: "is causing", why_wrong: "This is about the past, and the fire did not do the action." }
+      - { text: "had caused", why_wrong: "\"Had caused\" means the fire did the action, and before something else." }
+    explanation: "The fire did not do the action. The cigarette did, so we say \"was caused by\"."
+    grammar_tag: passive-past
+    words: [according-to, cause]
+
+  - key: q6
+    kind: grammar
+    prompt: "The spokesperson said the company ___ the problem the week before."
+    options:
+      - { text: "had fixed", correct: true }
+      - { text: "has fixed", why_wrong: "After \"said\", with \"the week before\", we move back in time: \"had fixed\"." }
+      - { text: "is fixing", why_wrong: "\"Is fixing\" is about now. The fixing happened before the speaking." }
+      - { text: "would fix", why_wrong: "\"Would fix\" is for a time after the speaking. \"The week before\" is earlier." }
+      - { text: "was fixed", why_wrong: "\"The company was fixed\" means someone fixed the company." }
+    explanation: "When we report what someone said, an action that was already done goes back to \"had\": \"had fixed\"."
+    grammar_tag: reported-speech
+    words: [spokesperson]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Did you read that article about the new hospital?" }
+      - { speaker: B, line: "Yes, but it was quite biased. It only gave the government's side." }
+    prompt: "What does \"biased\" mean here?"
+    options:
+      - { text: "unfair to one side", correct: true }
+      - { text: "full of mistakes", why_wrong: "A biased article can be correct, but it shows only one side." }
+      - { text: "very hard to read", why_wrong: "\"Biased\" is not about how easy the text is." }
+      - { text: "short and simple", why_wrong: "B does not talk about length. B says it gave only one side." }
+      - { text: "very old news", why_wrong: "\"Biased\" is not about time. It is about fairness." }
+    explanation: "\"Biased\" means it gives an unfair view, because it supports one side more than the other."
+    words: [biased]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { line: "The story broke at midnight. By the next morning, it was ___. Everyone was talking about it." }
+    options:
+      - { text: "the talk of the town", correct: true }
+      - { text: "the life of the party", why_wrong: "\"The life of the party\" is a person who makes a party fun." }
+      - { text: "the apple of my eye", why_wrong: "\"The apple of my eye\" is a person you love very much." }
+      - { text: "the tip of the iceberg", why_wrong: "\"The tip of the iceberg\" is a small part of a much bigger problem." }
+      - { text: "the name of the game", why_wrong: "\"The name of the game\" is the most important thing in a situation." }
+    explanation: "\"The talk of the town\" is something that everyone is talking about. The story spread very fast."
+    words: [talk-of-the-town]

@@ -1,7 +1,7 @@
 slug: a2-coffee-break
 lang: en
 level: A2
-version: 1
+version: 2
 title: Coffee Break
 theme: Everyday life
 description: Cafés, buses, shops and friends. Small words that make everyday English sound natural.
@@ -47,7 +47,7 @@ questions:
       - { text: "put off", why_wrong: "\"Put off\" means to move a plan to a later time." }
       - { text: "take off", why_wrong: "\"Take off\" is for planes leaving the ground, or for clothes." }
     explanation: "When an alarm \"goes off\", it starts to ring. Sam did not hear it, so he is late."
-    words: [go-off]
+    words: [go-off, alarm]
 
   - key: q4
     kind: scene

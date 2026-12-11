@@ -492,7 +492,19 @@ async def answer(
     ).one()
     word_ids = [w.id for w in question.words]
     if attempt.kind == AttemptKind.REVIEW:  # the schedule moves with every review answer
-        await lexicon.apply_review(db, user.id, word_ids, correct=chosen.is_correct, now=now)
+        # A word taught by two questions of this review moves once: on its first answer.
+        seen = set(
+            await db.scalars(
+                select(question_words.c.word_id)
+                .join(AttemptAnswer, AttemptAnswer.question_id == question_words.c.question_id)
+                .where(
+                    AttemptAnswer.attempt_id == attempt.id,
+                    AttemptAnswer.question_id != question.id,
+                )
+            )
+        )
+        fresh = [w for w in word_ids if w not in seen]
+        await lexicon.apply_review(db, user.id, fresh, correct=chosen.is_correct, now=now)
     nxt = None
     if attempt.kind == AttemptKind.PLACEMENT:
         nxt = await _placement_next(db, attempt, question, chosen.is_correct, answered)

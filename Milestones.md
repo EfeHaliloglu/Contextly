@@ -465,14 +465,16 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 **Amaç:** Gerçek kullanıma yetecek, denetlenmiş soru bankası.
 
-- [ ] **M10.1** Kelime listesi: yaklaşık 250 kelime, basit İngilizce tanım, IPA, örnek cümle, seviye
-- [ ] **M10.2** 160 soru: 5 seviye × 4 test × 8 soru. Tür dağılımı her testte: 2 sahne, 2 günlük konuşma, 2 gramer, 1 kelime, 1 deyim/phrasal verb (B1+ testlerde bir soru "Error hunt" olabilir)
-- [ ] **M10.3** Bütün açıklamalar §2 kurallarına uyar; denetçi yeşil
-- [ ] **M10.4** Seviye testi için seviye başına en az 6 soruluk havuz
-- [ ] **M10.5** Film/dizi içeriği: özgün sahneler. Gerçek replik en çok bir satırdır ve kaynağı yazılır
+- [x] **M10.1** Kelime listesi: yaklaşık 250 kelime, basit İngilizce tanım, IPA, örnek cümle, seviye
+- [x] **M10.2** 160 soru: 5 seviye × 4 test × 8 soru. Tür dağılımı her testte: 2 sahne, 2 günlük konuşma, 2 gramer, 1 kelime, 1 deyim/phrasal verb (B1+ testlerde bir soru "Error hunt" olabilir)
+- [x] **M10.3** Bütün açıklamalar §2 kurallarına uyar; denetçi yeşil
+- [x] **M10.4** Seviye testi için seviye başına en az 6 soruluk havuz
+- [x] **M10.5** Film/dizi içeriği: özgün sahneler. Gerçek replik en çok bir satırdır ve kaynağı yazılır
 - [ ] **M10.6** Son onay: sen (taslakları Claude yazar, denetçi süzer)
 
 **Kapı:** `contextly content check` 160 soruda yeşildir. Banka geneli denge raporu sınırların içindedir.
+
+*Uygulama notları: 20 test (seviye başına 4), 160 soru, 248 kelime; denetçi 0 hata, 0 uyarı. Doğru şıkkın tek başına en uzun olduğu sorular %12.5, en kısa olduğu sorular %5 (sınır %25). Her testte 2 sahne, 2 günlük konuşma, 2 gramer, 1 kelime anlamı ve 1 deyim var; B1 ve üstünde 7 testte gramer sorularından biri "Error hunt". Film/dizi sahnelerinin hepsi özgün; gerçek replik yok. Seviye testi havuzu yayındaki testlerden geliyor; her seviyede 32 soru var. Kelimelerin değiştiği iki eski test (Coffee Break, Series Night) sürüm 2 oldu. `tests/content/test_bank.py` bu kapıyı koruyor (boyut, tür dağılımı, havuz, kelime kullanımı). Bu sırada bir hata bulundu ve düzeltildi: iki soruda geçen bir kelime, aynı tekrar oturumunda iki kez cezalandırılıyordu; artık oturumdaki ilk cevap sayılıyor. M10.6 (son onay) senin kontrolünü bekliyor.*
 
 ---
 

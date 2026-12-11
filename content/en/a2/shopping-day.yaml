@@ -1,0 +1,117 @@
+slug: a2-shopping-day
+lang: en
+level: A2
+version: 1
+title: Shopping Day
+theme: Shopping
+description: Sizes, prices and taking things back. What to say in shops and at the till.
+questions:
+  - key: q1
+    kind: daily
+    context:
+      - { speaker: Assistant, line: "Hi there. Can I help you?" }
+      - { speaker: Customer, line: "Yes, please. Do you have this shirt in a ___ size?" }
+    options:
+      - { text: "bigger", correct: true }
+      - { text: "biggest", why_wrong: "\"Biggest\" is for the top of a group. Here we compare with this shirt, so we say \"bigger\"." }
+      - { text: "more big", why_wrong: "We don't say \"more big\". For short words, we add \"er\"." }
+      - { text: "much big", why_wrong: "\"Much\" goes before \"bigger\", not \"big\": \"much bigger\"." }
+      - { text: "bigest", why_wrong: "This is not the right word. We need \"bigger\", with two \"g\"s." }
+    explanation: "We use \"bigger\" to ask for the next size up. For short words like \"big\", we add \"er\"."
+    words: [size]
+
+  - key: q2
+    kind: daily
+    context:
+      - { speaker: A, line: "These shoes are really nice. How much are they?" }
+      - { speaker: B, line: "They're on ___. Only twenty pounds today." }
+    options:
+      - { text: "sale", correct: true }
+      - { text: "sell", why_wrong: "\"Sell\" is what the shop does. The phrase is \"on sale\"." }
+      - { text: "sold", why_wrong: "\"Sold\" means someone bought them. Then you can't buy them." }
+      - { text: "shop", why_wrong: "We don't say \"on shop\". We say \"on sale\"." }
+      - { text: "cheap", why_wrong: "We say \"They're cheap\", not \"They're on cheap\"." }
+    explanation: "\"On sale\" means the price is lower than before for a short time. Today the shoes cost less."
+    words: [on-sale, cheap]
+
+  - key: q3
+    kind: scene
+    scene: A clothes shop. A man comes out of the changing room in a new jacket. The arms are much too long.
+    context:
+      - { speaker: Man, line: "It doesn't ___ me. Do you have a smaller one?" }
+    options:
+      - { text: "fit", correct: true }
+      - { text: "suit", why_wrong: "\"Suit\" is about how it looks on you, not the size." }
+      - { text: "hold", why_wrong: "\"Hold\" means to have something in your hands." }
+      - { text: "wear", why_wrong: "You wear clothes. The jacket does not wear you." }
+      - { text: "feel", why_wrong: "\"It doesn't feel me\" is not English." }
+    explanation: "If clothes \"fit\" you, they are the right size. The arms are too long, so it doesn't fit."
+    words: [fit]
+
+  - key: q4
+    kind: scene
+    scene: A supermarket on a busy Saturday. A man puts his food on the belt. The young woman at the till smiles.
+    context:
+      - { speaker: Woman, line: "That's sixteen pounds forty. Do you want to pay by card or in ___?" }
+    options:
+      - { text: "cash", correct: true }
+      - { text: "money", why_wrong: "We don't say \"pay in money\". A card is money too. We say \"in cash\"." }
+      - { text: "change", why_wrong: "\"Change\" is the money you get back when you pay too much." }
+      - { text: "bank", why_wrong: "You keep money in a bank, but you don't pay \"in bank\"." }
+      - { text: "price", why_wrong: "The price is how much it costs, not how you pay." }
+    explanation: "\"Cash\" is money in notes and coins. The man can pay with a card or with cash."
+    words: [cash, pay-by-card]
+
+  - key: q5
+    kind: grammar
+    prompt: "I ___ a new phone last week. It was half price."
+    options:
+      - { text: "bought", correct: true }
+      - { text: "buyed", why_wrong: "\"Buyed\" is not a word. The past of \"buy\" is \"bought\"." }
+      - { text: "brought", why_wrong: "\"Brought\" is the past of \"bring\", not \"buy\". They sound alike." }
+      - { text: "was buy", why_wrong: "We don't use \"was\" here. The past of \"buy\" is \"bought\"." }
+      - { text: "buying", why_wrong: "\"I buying\" is not correct. \"Last week\" tells us we need the past." }
+    explanation: "\"Bought\" is the past of \"buy\". Be careful: \"brought\" is the past of \"bring\"."
+    grammar_tag: past-simple-irregular
+    words: [bargain]
+
+  - key: q6
+    kind: grammar
+    prompt: "I can't buy this coat. It's ___ for me."
+    options:
+      - { text: "too expensive", correct: true }
+      - { text: "expensive enough", why_wrong: "\"Expensive enough\" means it costs as much as you want. That is not the problem." }
+      - { text: "enough expensive", why_wrong: "\"Enough\" comes after a word like \"big\": \"big enough\". And here we need \"too\"." }
+      - { text: "too much expensive", why_wrong: "We don't use \"much\" here. We say \"too expensive\"." }
+      - { text: "so expensive than", why_wrong: "We use \"than\" to compare two things. Here there is only one coat." }
+    explanation: "\"Too\" means more than you want or can have. The coat costs more than I can pay."
+    grammar_tag: too-enough
+    words: [expensive, coat]
+
+  - key: q7
+    kind: vocab
+    context:
+      - { speaker: A, line: "Can I take these jeans back? They're too small." }
+      - { speaker: B, line: "Yes, of course. Do you have the receipt?" }
+    prompt: "What is a \"receipt\"?"
+    options:
+      - { text: "proof that you paid", correct: true }
+      - { text: "a bag from the shop", why_wrong: "B does not ask for a bag. B wants to see that you paid." }
+      - { text: "a card to pay with", why_wrong: "You don't pay again when you take things back." }
+      - { text: "the price of the jeans", why_wrong: "B does not ask about the price. B wants to see that you paid." }
+      - { text: "a box for the jeans", why_wrong: "B does not need a box. B needs to see that you paid." }
+    explanation: "A \"receipt\" is a small paper from the shop. It shows what you bought and how much you paid."
+    words: [receipt]
+
+  - key: q8
+    kind: idiom
+    context:
+      - { line: "These jeans are too small for me. I need to take them ___ to the shop." }
+    options:
+      - { text: "back", correct: true }
+      - { text: "off", why_wrong: "\"Take off\" is for clothes you are wearing. Here you return the jeans." }
+      - { text: "out", why_wrong: "\"Take them out\" means to take them from a bag or a box." }
+      - { text: "away", why_wrong: "\"Take them away\" means to move them to some other place, not to the shop." }
+      - { text: "down", why_wrong: "\"Take them down\" means to move them to a lower place." }
+    explanation: "\"Take back\" means to return something to the shop. You can often get your money back."
+    words: [take-back]
