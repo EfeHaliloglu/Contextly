@@ -177,6 +177,7 @@ export const copy = {
 		lead: 'A few questions a day keep new words in your head.',
 		wordOfDay: 'Word of the day',
 		start: 'Choose a test',
+		mix: 'Quick mix',
 		level: (level: string) => `Level ${level}`,
 		next: 'Up next',
 		nextWhy: (skill: string) => `It practises ${skill.toLowerCase()}, your weakest skill so far.`,
@@ -372,6 +373,18 @@ export const copy = {
 		removeConfirm: 'Remove',
 		reviewNow: 'Review now',
 		notFound: 'That word is not in your Lexicon.'
+	},
+	mix: {
+		title: 'Quick mix',
+		lead: 'Eight random questions from all our tests. A new set every time, so you can keep going.',
+		from: 'Questions from',
+		all: 'All levels',
+		start: 'Start a mix',
+		label: (level: string | null) => `Quick mix · ${level ?? 'All levels'}`,
+		again: 'Another mix',
+		emptyTitle: 'Nothing to mix yet',
+		emptyBody: 'There are no questions here yet. Please try another level.',
+		toTests: 'All tests'
 	},
 	review: {
 		title: 'Review',

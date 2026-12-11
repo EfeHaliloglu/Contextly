@@ -19,6 +19,7 @@
 	import WordCard from '#lib/components/WordCard.svelte';
 	import { toasts } from '#lib/components/toasts.svelte.ts';
 	import { copy } from '#lib/copy/en.ts';
+	import { mixHref } from '#lib/mix.ts';
 	import { shareCard, type CardData } from '#lib/share/card.ts';
 	import { relativeDay } from '#lib/time.ts';
 	import type { Summary, TestSummary } from '#lib/types/quiz.ts';
@@ -57,8 +58,8 @@
 					site
 				}
 			: {
-					eyebrow: copy.share.testEyebrow(s.test?.level ?? ''),
-					title: s.test?.title ?? copy.results.title,
+					eyebrow: copy.share.testEyebrow(s.test?.level ?? s.level ?? copy.mix.all),
+					title: s.test?.title ?? (s.kind === 'mix' ? copy.mix.title : copy.results.title),
 					big: `${s.score}/${s.total}`,
 					progress: s.total ? s.score / s.total : 0,
 					line: copy.share.testLine(s.score, s.total),
@@ -66,7 +67,7 @@
 				};
 		sharing = true;
 		try {
-			const how = await shareCard(data, `contextly-${s.test?.slug ?? 'level'}.png`, copy.share.text);
+			const how = await shareCard(data, `contextly-${s.test?.slug ?? (s.kind === 'mix' ? 'mix' : 'level')}.png`, copy.share.text);
 			if (how === 'downloaded') toasts.push(copy.share.saved);
 		} catch {
 			toasts.push(copy.share.failed);
@@ -91,6 +92,7 @@
 		</GlassPanel>
 	{:then s}
 		{@const review = s.kind === 'review'}
+		{@const mixed = s.kind === 'mix'}
 		{#if s.placement}
 		<PageHeader eyebrow={copy.placement.eyebrow} title={copy.placement.title} />
 		<PlacementResult result={s.placement} />
@@ -103,7 +105,8 @@
 		{:else}
 		<PageHeader
 			eyebrow={copy.results.title}
-			title={s.test?.title ?? (review ? copy.review.title : copy.results.title)}
+			title={s.test?.title ??
+				(review ? copy.review.title : mixed ? copy.mix.label(s.level) : copy.results.title)}
 			lead={verdict(s)}
 		/>
 
@@ -125,13 +128,19 @@
 								<ArrowRight weight="bold" aria-hidden="true" />
 							</Button>
 						{/if}
+						{#if mixed}
+							<Button onclick={() => goto(mixHref(s.level))} size="lg">
+								{#snippet icon()}<ArrowClockwise weight="bold" />{/snippet}
+								{copy.mix.again}
+							</Button>
+						{/if}
 						{#if s.test}
 							<Button onclick={() => goto(`/test/${s.test!.slug}`)} size="lg">
 								{#snippet icon()}<ArrowClockwise weight="bold" />{/snippet}
 								{copy.results.again}
 							</Button>
 						{/if}
-						{#if !review}
+						{#if !review && !mixed}
 						{#await tests then list}
 							{@const n = nextTest(list, s.test?.slug)}
 							{#if n}
@@ -143,7 +152,7 @@
 						{/await}
 						{/if}
 						<Button href="/tests" variant="ghost" size="lg">{copy.results.allTests}</Button>
-						{#if s.test && !review}
+						{#if (s.test || mixed) && !review}
 							<Button onclick={() => share(s)} variant="ghost" size="lg" disabled={sharing}>
 								{#snippet icon()}<ShareNetwork weight="bold" />{/snippet}
 								{sharing ? copy.share.working : copy.share.action}

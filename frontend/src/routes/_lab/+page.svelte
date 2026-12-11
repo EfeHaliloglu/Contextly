@@ -18,6 +18,7 @@
 	import QuestionCard from '#lib/components/QuestionCard.svelte';
 	import Segmented from '#lib/components/Segmented.svelte';
 	import Skeleton from '#lib/components/Skeleton.svelte';
+	import MixPanel from '#lib/components/quiz/MixPanel.svelte';
 	import PlacementResult from '#lib/components/quiz/PlacementResult.svelte';
 	import SkillRadar from '#lib/components/SkillRadar.svelte';
 	import StreakOrb from '#lib/components/StreakOrb.svelte';
@@ -309,6 +310,11 @@
 				<SkillRadar skills={sample.skills} />
 			</GlassPanel>
 		</div>
+	</section>
+
+	<section aria-labelledby="s-mix">
+		<h2 id="s-mix" class="mono section">Quick mix</h2>
+		<MixPanel levels={['A1', 'A2', 'B1', 'B2', 'C1']} />
 	</section>
 
 	<section aria-labelledby="s-placement">

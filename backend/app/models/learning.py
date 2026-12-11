@@ -20,15 +20,16 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, created_at_column, str_enum
-from app.models.enums import AttemptKind, AttemptStatus, NotebookSource
+from app.models.enums import AttemptKind, AttemptStatus, Level, NotebookSource
 
 
 class Attempt(Base):
-    """One run through a test, a placement test or a review session."""
+    """One run through a test, a placement test, a review session or a mix."""
 
     __tablename__ = "attempts"
     __table_args__ = (
         CheckConstraint("kind <> 'normal' OR test_id IS NOT NULL", name="normal_has_test"),
+        CheckConstraint("kind = 'mix' OR level IS NULL", name="only_mix_has_level"),
         Index("ix_attempts_user_started", "user_id", "started_at"),
     )
 
@@ -38,6 +39,8 @@ class Attempt(Base):
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     test_id: Mapped[int | None] = mapped_column(ForeignKey("tests.id", ondelete="SET NULL"))
     kind: Mapped[AttemptKind] = mapped_column(str_enum(AttemptKind, "attempt_kind"))
+    # A mix draws from this level; None means every level. Other kinds leave it empty.
+    level: Mapped[Level | None] = mapped_column(str_enum(Level, "level"))
     status: Mapped[AttemptStatus] = mapped_column(
         str_enum(AttemptStatus, "attempt_status"),
         default=AttemptStatus.IN_PROGRESS,

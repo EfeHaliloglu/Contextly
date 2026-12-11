@@ -1,9 +1,10 @@
-<!-- Tests: filter by level and question type (kept in the URL), resume a test in progress. -->
+<!-- Tests: a quick mix, filters by level and question type (kept in the URL), resume a test in progress. -->
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { api } from '#lib/api/client.ts';
 	import GlassPanel from '#lib/components/GlassPanel.svelte';
+	import MixPanel from '#lib/components/quiz/MixPanel.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import ResumeCard from '#lib/components/quiz/ResumeCard.svelte';
 	import TestCard from '#lib/components/quiz/TestCard.svelte';
@@ -62,6 +63,8 @@
 {:else}
 	<div class="stack-lg">
 		{#if inProgress}<ResumeCard test={inProgress} />{/if}
+
+		{#if levels.length}<MixPanel {levels} />{/if}
 
 		<div class="filters">
 			<Segmented

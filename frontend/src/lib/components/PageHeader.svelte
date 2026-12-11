@@ -32,6 +32,12 @@
 		gap: var(--sp-5);
 		margin-bottom: var(--sp-6);
 	}
+	.extra {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--sp-3);
+	}
 	.eyebrow {
 		color: var(--ion);
 		margin-bottom: var(--sp-3);

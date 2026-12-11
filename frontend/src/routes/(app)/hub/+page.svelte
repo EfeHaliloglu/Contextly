@@ -9,6 +9,7 @@
 	import ArrowRight from 'phosphor-svelte/lib/ArrowRight';
 	import BookOpenText from 'phosphor-svelte/lib/BookOpenText';
 	import Hourglass from 'phosphor-svelte/lib/HourglassMedium';
+	import Shuffle from 'phosphor-svelte/lib/Shuffle';
 	import Stairs from 'phosphor-svelte/lib/Stairs';
 	import { api } from '#lib/api/client.ts';
 	import { session } from '#lib/auth/session.svelte.ts';
@@ -22,6 +23,7 @@
 	import Tag from '#lib/components/Tag.svelte';
 	import WordCard from '#lib/components/WordCard.svelte';
 	import { copy } from '#lib/copy/en.ts';
+	import { mixHref, mixLevel } from '#lib/mix.ts';
 	import { spotlight } from '#lib/motion/motion.ts';
 	import { timeZone } from '#lib/time.ts';
 	import type { Stats } from '#lib/types/me.ts';
@@ -63,6 +65,10 @@
 	<Button href="/tests" size="lg" variant="secondary">
 		{copy.hub.start}
 		<ArrowRight weight="bold" aria-hidden="true" />
+	</Button>
+	<Button href={mixHref(mixLevel(session.user?.level))} size="lg" variant="ghost">
+		{#snippet icon()}<Shuffle weight="bold" />{/snippet}
+		{copy.hub.mix}
 	</Button>
 </PageHeader>
 

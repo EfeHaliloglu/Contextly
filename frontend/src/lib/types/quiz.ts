@@ -81,9 +81,11 @@ export type AttemptTest = { slug: string; title: string; level: Level };
 
 export type Attempt = {
 	id: string;
-	kind: 'normal' | 'placement' | 'review';
+	kind: 'normal' | 'placement' | 'review' | 'mix';
 	status: 'in_progress' | 'finished';
 	test: AttemptTest | null;
+	/** A mix: the level it draws from (null: every level). */
+	level: Level | null;
 	started_at: string;
 	/** Placement adds questions one by one, so this can be more than questions.length. */
 	total: number;
@@ -95,6 +97,8 @@ export type Summary = {
 	attempt_id: string;
 	kind: Attempt['kind'];
 	test: AttemptTest | null;
+	/** A mix: the level it drew from (null: every level). */
+	level: Level | null;
 	score: number;
 	total: number;
 	best_before: number | null;

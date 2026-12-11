@@ -55,6 +55,7 @@ class AttemptKind(StrEnum):
     NORMAL = "normal"
     PLACEMENT = "placement"
     REVIEW = "review"
+    MIX = "mix"  # 8 random questions from every test, at one level or all of them
 
 
 class AttemptStatus(StrEnum):

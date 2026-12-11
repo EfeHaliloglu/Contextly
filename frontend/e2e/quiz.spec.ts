@@ -125,11 +125,11 @@ test('filter tests by level and type', async ({ page }) => {
 	await expect(page.getByRole('heading', { name: 'Coffee Break' })).toBeVisible();
 	await expect(page.getByRole('heading', { name: 'Series Night' })).toBeVisible();
 
-	await page.getByRole('radio', { name: 'A2' }).check();
+	await page.getByRole('group', { name: 'Level' }).getByRole('radio', { name: 'A2' }).check();
 	await expect(page).toHaveURL(/level=A2/);
 	await expect(page.getByRole('heading', { name: 'Series Night' })).toBeHidden();
 	await expect(page.getByRole('heading', { name: 'Coffee Break' })).toBeVisible();
 
-	await page.getByRole('radio', { name: 'All' }).first().check();
+	await page.getByRole('group', { name: 'Level' }).getByRole('radio', { name: 'All' }).check();
 	await expect(page.getByRole('heading', { name: 'Series Night' })).toBeVisible();
 });

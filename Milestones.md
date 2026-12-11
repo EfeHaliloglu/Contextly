@@ -518,6 +518,21 @@ Her milestone'un sonunda: kapı ölçütü çalıştırılır, sonuç raporlanı
 
 ---
 
+### M13 — Quick mix (karışık mod)
+
+Test test çözmenin yanında, tüm testlerden rastgele 8 soru getiren ve bitince hemen yeniden başlatılabilen bir mod.
+
+- [x] **M13.1** Backend: yeni deneme türü `mix` ve denemede karışığın seviyesi (`attempts.level`; boş = tüm seviyeler). Migrasyon `2cff118f037d`.
+  - `POST /api/v1/mix?level=B1` (seviye verilmezse tüm seviyeler). Her seviye seçiminin yarım kalan karışığı ayrı tutulur ve kaldığı yerden devam eder (200); yoksa yeni karışık açılır (201).
+  - Seçim (`app/services/mix.py`): önce hiç cevaplanmamış sorular, onlar bitince en uzun süre önce cevaplananlar. Böylece arka arkaya karışıklar bütün bankayı dolaşmadan soru tekrarlamaz (seviye başına 100 soru = 12 karışık). Sorular gruplara yayılır: tek seviyede soru türlerine (error hunt grammar sayılır), tüm seviyelerde seviyelere (her seviyeden en az 1, en çok 2). Sonra sıra karıştırılır.
+  - Yanlış cevaplanan kelimeler normal testteki gibi Lexicon'a eklenir. Testlerin en iyi skorunu etkilemez.
+- [x] **M13.2** Arayüz: Testler sayfasında "Quick mix" paneli (seviye seçimi, öğrencinin seviyesiyle başlar), Hub başlığında "Quick mix" düğmesi, `/mix` sayfası (aynı AttemptRunner), sonuç sayfasında "Another mix" ve paylaşma kartı.
+- [x] **M13.3** Testler: `backend/tests/test_mix.py` (yayılma, tazelik, devam etme, Lexicon, kurallar), `frontend/src/lib/mix.test.ts`, `frontend/e2e/mix.spec.ts`; `/mix` sayfası axe denetiminde. Görsel baseline'lar (yerel, win32) Hub ve Testler için yenilendi.
+
+**Kapı:** Bir öğrenci seviyesini seçip 8 soruluk karışığı çözer, "Another mix" ile yeni sorularla devam eder; "All levels" her seviyeden soru getirir.
+
+---
+
 ## 7. Genel "tamamlandı" tanımı (her milestone için)
 
 - Testler ve lint yeşil, CI yeşil.

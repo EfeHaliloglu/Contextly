@@ -49,7 +49,7 @@ from app.schemas.quiz import (
     TestSummaryOut,
     WordCardOut,
 )
-from app.services import lens, lexicon, placement
+from app.services import lens, lexicon, mix, placement
 
 SECONDS_PER_QUESTION = 25
 FIRST_REVIEW_AFTER = timedelta(days=1)
@@ -243,6 +243,7 @@ async def _attempt_out(db: AsyncSession, attempt: Attempt) -> AttemptOut:
         kind=attempt.kind,
         status=attempt.status,
         test=_attempt_test(test),
+        level=attempt.level,
         started_at=attempt.started_at,
         total=attempt.total,
         questions=[
@@ -270,11 +271,13 @@ async def create_attempt(
     kind: AttemptKind,
     test: Test | None = None,
     total: int | None = None,
+    level: Level | None = None,
 ) -> Attempt:
     attempt = Attempt(
         user_id=user.id,
         test_id=test.id if test else None,
         kind=kind,
+        level=level,
         question_ids=[q.id for q in questions],
         option_order={str(q.id): shuffled_option_ids(q) for q in questions},
         total=total or len(questions),
@@ -393,6 +396,60 @@ async def start_placement(db: AsyncSession, user: User) -> tuple[AttemptOut, boo
         raise NO_QUESTIONS
     attempt = await create_attempt(
         db, user, [first], kind=AttemptKind.PLACEMENT, total=placement.QUESTIONS
+    )
+    await db.commit()
+    return await _attempt_out(db, attempt), True
+
+
+async def start_mix(db: AsyncSession, user: User, level: Level | None) -> tuple[AttemptOut, bool]:
+    """Start a mix of 8 questions at `level` (None: every level), or resume the open one.
+
+    Each level choice keeps its own unfinished mix. Returns (attempt, created).
+    """
+    existing = await db.scalar(
+        select(Attempt)
+        .where(
+            Attempt.user_id == user.id,
+            Attempt.kind == AttemptKind.MIX,
+            Attempt.status == AttemptStatus.IN_PROGRESS,
+            Attempt.level.is_not_distinct_from(level),
+        )
+        .order_by(Attempt.started_at.desc())
+        .limit(1)
+    )
+    if existing is not None:
+        return await _attempt_out(db, existing), False
+
+    query = (
+        select(Question, Test.level)
+        .join(Test, Test.id == Question.test_id)
+        .where(Test.is_published.is_(True), Question.retired_at.is_(None))
+        .options(selectinload(Question.options))
+    )
+    if level is not None:
+        query = query.where(Test.level == level)
+    pool = [(question, lv) for question, lv in await db.execute(query)]
+    if not pool:
+        raise NO_QUESTIONS
+
+    seen = dict(
+        (
+            await db.execute(
+                select(AttemptAnswer.question_id, func.max(AttemptAnswer.answered_at))
+                .join(Attempt, Attempt.id == AttemptAnswer.attempt_id)
+                .where(Attempt.user_id == user.id)
+                .group_by(AttemptAnswer.question_id)
+            )
+        ).all()
+    )
+    chosen = mix.pick(
+        pool,
+        # One level: spread over the kinds. Every level: spread over the levels.
+        group=(lambda p: mix.kind_group(p[0].kind)) if level else (lambda p: p[1]),
+        last_seen=lambda p: seen.get(p[0].id),
+    )
+    attempt = await create_attempt(
+        db, user, [q for q, _ in chosen], kind=AttemptKind.MIX, level=level
     )
     await db.commit()
     return await _attempt_out(db, attempt), True
@@ -596,7 +653,8 @@ async def finish(db: AsyncSession, user: User, attempt_id: uuid.UUID, now: datet
         attempt.score = sum(a.is_correct for a in answers.values())
         attempt.status = AttemptStatus.FINISHED
         attempt.finished_at = now
-        if attempt.kind == AttemptKind.NORMAL:  # reviews schedule words as they are answered
+        # Reviews schedule words as they are answered; a placement adds none (see above).
+        if attempt.kind in (AttemptKind.NORMAL, AttemptKind.MIX):
             await add_to_lexicon(db, user.id, wrong_words, now, NotebookSource.MISTAKE)
         if result is not None:
             user.level = result.level
@@ -620,6 +678,7 @@ async def finish(db: AsyncSession, user: User, attempt_id: uuid.UUID, now: datet
         attempt_id=attempt.id,
         kind=attempt.kind,
         test=_attempt_test(test),
+        level=attempt.level,
         score=attempt.score,
         total=attempt.total,
         best_before=best_before,

@@ -70,6 +70,10 @@ for (const theme of ['dark', 'light'] as const) {
 		await page.goto('/tests');
 		await page.getByRole('heading', { name: 'Coffee Break' }).waitFor();
 		expect(await audit(page)).toEqual([]);
+
+		await page.goto('/mix?level=B1');
+		await expect(page.getByRole('group', { name: 'Choose an answer' })).toBeVisible();
+		expect({ page: 'mix', violations: await audit(page) }).toEqual({ page: 'mix', violations: [] });
 	});
 
 	test(`placement, its result, a busy Hub and the profile have no axe violations (${theme})`, async ({

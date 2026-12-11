@@ -24,6 +24,7 @@ from app.routers import (
     demo,
     health,
     me,
+    mix,
     notebook,
     placement,
     testing,
@@ -99,7 +100,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     install_error_handlers(app)
 
     app.include_router(health.router, prefix=API_PREFIX)
-    for module in (auth, me, tests, attempts, placement, words, demo, notebook):
+    for module in (auth, me, tests, attempts, placement, mix, words, demo, notebook):
         app.include_router(module.router, prefix=API_PREFIX)
     if settings.app_env == "test":
         app.include_router(testing.router, prefix=API_PREFIX)
